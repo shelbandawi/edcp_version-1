@@ -1,0 +1,555 @@
+/* =============================================================
+   Episcopal Diocese of Central Philippines — Ministries Page
+   ministries.css  |  Design System · Clean Cards · Tables
+   ============================================================= */
+
+:root {
+  --min-red: #A6192E;
+  --min-red-dark: #7A0010;
+  --min-red-tint: #FDF2F4;
+  --min-gold: #C8972A;
+  --min-gold-light: #FAF3E0;
+  --min-cream: #FAF8F5;
+  --min-cream-light: #FFFDFB;
+  --min-dark-burgundy: #2B0D14;
+  --min-ink: #1A0F0F;
+  --min-ink-muted: #5C4A4D;
+  --min-gray-light: #F2ECE9;
+  --min-white: #FFFFFF;
+
+  --min-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --min-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --min-max-w: 1240px;
+  --min-radius-sm: 6px;
+  --min-radius-md: 12px;
+  --min-radius-lg: 20px;
+  --min-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base resets & overflow handling */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--min-cream);
+  color: var(--min-ink);
+  font-family: var(--min-font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -------------------------------------------------------
+   HERO HEADER SECTION (No background images)
+------------------------------------------------------- */
+
+.min-hero {
+  background: linear-gradient(135deg, var(--min-dark-burgundy) 0%, #3D121C 60%, #1F070E 100%);
+  color: var(--min-white);
+  padding: 70px 24px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 3px solid var(--min-gold);
+}
+
+.min-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(circle, rgba(200, 151, 42, 0.12) 0%, rgba(0,0,0,0) 70%);
+  pointer-events: none;
+}
+
+.min-hero__inner {
+  max-width: 860px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.min-hero__badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--min-gold);
+  background: rgba(200, 151, 42, 0.14);
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 151, 42, 0.35);
+  margin-bottom: 20px;
+}
+
+.min-hero__title {
+  font-family: var(--min-font-serif);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 700;
+  color: var(--min-white);
+  margin: 0 0 16px;
+  line-height: 1.1;
+}
+
+.min-hero__subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0 0 36px;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Quick Metrics Ribbon */
+.min-metrics {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 16px 36px;
+  border-radius: 999px;
+  flex-wrap: wrap;
+}
+
+.min-metric-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.min-metric-num {
+  font-family: var(--min-font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--min-gold);
+  line-height: 1;
+}
+
+.min-metric-label {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.min-metric-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@media (max-width: 640px) {
+  .min-metrics {
+    border-radius: var(--min-radius-md);
+    padding: 16px;
+    gap: 16px;
+  }
+  .min-metric-divider {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------
+   STICKY NAV TABS
+------------------------------------------------------- */
+
+.min-nav-bar {
+  background: var(--min-white);
+  border-bottom: 1px solid rgba(166,25,46,0.10);
+  padding: 12px 24px;
+}
+
+.min-nav-bar__inner {
+  max-width: var(--min-max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.min-nav-link {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--min-ink-muted);
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--min-cream);
+  border: 1px solid rgba(166,25,46,0.12);
+  transition: all 0.18s var(--min-ease);
+}
+
+.min-nav-link:hover {
+  background: var(--min-red-tint);
+  color: var(--min-red);
+}
+
+.min-nav-link--active {
+  background: var(--min-red) !important;
+  color: var(--min-white) !important;
+  border-color: var(--min-red) !important;
+}
+
+/* -------------------------------------------------------
+   MAIN CONTAINER & SECTIONS
+------------------------------------------------------- */
+
+.min-container {
+  max-width: var(--min-max-w);
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+}
+
+.min-section {
+  margin-bottom: 70px;
+}
+
+.min-section-header {
+  margin-bottom: 36px;
+  text-align: left;
+}
+
+.min-section-tag {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: var(--min-red);
+  background: var(--min-red-tint);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.min-section-title {
+  font-family: var(--min-font-serif);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--min-dark-burgundy);
+  margin: 0 0 10px;
+}
+
+.min-section-desc {
+  font-size: 1rem;
+  color: var(--min-ink-muted);
+  margin: 0;
+  max-width: 68ch;
+}
+
+/* -------------------------------------------------------
+   SECTION 1: MINISTRY CARDS GRID
+------------------------------------------------------- */
+
+.min-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 420px) {
+  .min-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.min-card {
+  background: var(--min-white);
+  border: 1px solid rgba(166,25,46,0.12);
+  border-radius: var(--min-radius-md);
+  padding: 28px;
+  box-shadow: 0 4px 18px rgba(26, 15, 15, 0.04);
+  transition: transform 0.22s var(--min-ease), box-shadow 0.22s var(--min-ease), border-color 0.22s var(--min-ease);
+  display: flex;
+  flex-direction: column;
+}
+
+.min-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(166,25,46,0.10);
+  border-color: rgba(166,25,46,0.30);
+}
+
+.min-card__header {
+  margin-bottom: 16px;
+}
+
+.min-card__tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--min-gold);
+}
+
+.min-card__name {
+  font-family: var(--min-font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--min-dark-burgundy);
+  margin: 2px 0 0;
+  line-height: 1.25;
+}
+
+.min-card__desc {
+  font-size: 0.94rem;
+  color: var(--min-ink-muted);
+  line-height: 1.6;
+  margin: 0 0 20px;
+  flex-grow: 1;
+}
+
+.min-card__contacts {
+  border-top: 1px solid var(--min-gray-light);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.min-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: var(--min-ink);
+}
+
+.min-contact-row svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--min-red);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.min-contact-row a {
+  color: var(--min-red);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.min-contact-row a:hover {
+  color: var(--min-red-dark);
+  text-decoration: underline;
+}
+
+/* -------------------------------------------------------
+   SECTIONS 2 & 3: TABLES (SCHOOLS & HOSPITALS)
+------------------------------------------------------- */
+
+.min-table-wrapper {
+  background: var(--min-white);
+  border-radius: var(--min-radius-md);
+  border: 1px solid rgba(166,25,46,0.14);
+  box-shadow: 0 4px 20px rgba(26, 15, 15, 0.04);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.min-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 760px;
+}
+
+.min-table th {
+  background: var(--min-dark-burgundy);
+  color: var(--min-white);
+  font-family: var(--min-font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 16px 20px;
+  border-bottom: 2px solid var(--min-gold);
+}
+
+.min-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--min-gray-light);
+  font-size: 0.90rem;
+  color: var(--min-ink);
+  vertical-align: top;
+}
+
+.min-table tbody tr {
+  transition: background 0.15s;
+}
+
+.min-table tbody tr:nth-child(even) {
+  background: var(--min-cream-light);
+}
+
+.min-table tbody tr:hover {
+  background: var(--min-red-tint);
+}
+
+.min-table__title strong {
+  display: block;
+  font-family: var(--min-font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--min-dark-burgundy);
+  margin-bottom: 4px;
+}
+
+/* Category Badges in Tables */
+.min-badge {
+  display: inline-block;
+  font-size: 0.70rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.min-badge--gold {
+  background: var(--min-gold-light);
+  color: #7A580D;
+  border: 1px solid rgba(200,151,42,0.30);
+}
+
+.min-badge--red {
+  background: var(--min-red-tint);
+  color: var(--min-red);
+  border: 1px solid rgba(166,25,46,0.25);
+}
+
+.min-badge--blue {
+  background: #EBF3FA;
+  color: #1B5E91;
+  border: 1px solid rgba(27,94,145,0.20);
+}
+
+.min-badge--green {
+  background: #E8F5E9;
+  color: #2E7D32;
+  border: 1px solid rgba(46,125,50,0.20);
+}
+
+.min-link {
+  color: var(--min-red);
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 2px;
+}
+
+.min-link:hover {
+  text-decoration: underline;
+}
+
+.min-na {
+  font-size: 0.80rem;
+  color: var(--min-ink-muted);
+  font-style: italic;
+}
+
+/* -------------------------------------------------------
+   SECTION 4: CALL TO ACTION BOX
+------------------------------------------------------- */
+
+.min-cta {
+  background: linear-gradient(135deg, var(--min-dark-burgundy) 0%, #3D121C 100%);
+  border-radius: var(--min-radius-lg);
+  padding: 48px 36px;
+  text-align: center;
+  color: var(--min-white);
+  border: 1px solid rgba(200, 151, 42, 0.30);
+  box-shadow: 0 10px 30px rgba(26, 15, 15, 0.12);
+}
+
+.min-cta__inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.min-cta__title {
+  font-family: var(--min-font-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--min-white);
+  margin: 0 0 12px;
+}
+
+.min-cta__text {
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0 0 28px;
+  line-height: 1.6;
+}
+
+.min-cta__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.min-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-family: var(--min-font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.20s var(--min-ease);
+}
+
+.min-cta-btn--primary {
+  background: var(--min-gold);
+  color: var(--min-dark-burgundy);
+  box-shadow: 0 4px 14px rgba(200, 151, 42, 0.35);
+}
+
+.min-cta-btn--primary:hover {
+  background: #D8A534;
+  transform: translateY(-2px);
+}
+
+.min-cta-btn--secondary {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--min-white);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.min-cta-btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.20);
+  border-color: var(--min-white);
+}
+
+/* -------------------------------------------------------
+   SCROLL ANIMATIONS
+------------------------------------------------------- */
+
+.min-animate {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s var(--min-ease), transform 0.55s var(--min-ease);
+}
+
+.min-animate.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}

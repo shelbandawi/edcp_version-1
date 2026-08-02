@@ -1,0 +1,101 @@
+<!--
+  STANDALONE PREVIEW FILE.
+  When embedding this component into a larger site/CMS template, copy only
+  the <header class="ecp-nav">…</header> block below into the page body,
+  and move the <link>/<script> tags into the page's single shared <head>
+  (don't paste a second <html>/<head>/<body> — and load navbar.css /
+  navbar.js and the Google Fonts link only once per page, even if the
+  footer partial also references them).
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Episcopal Diocese of Central Philippines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+
+<header class="ecp-nav">
+  <div class="ecp-nav__inner">
+
+    <a href="#" class="ecp-brand">
+      <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-brand__seal">
+      <span class="ecp-brand__text">
+        <span class="ecp-brand__name">Episcopal Diocese of<br>Central Philippines</span>
+      </span>
+    </a>
+
+    <button class="ecp-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="ecp-menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="ecp-menu" id="ecp-menu">
+      <ul class="ecp-menu__list">
+
+        <li class="ecp-menu__item">
+          <a href="#" class="ecp-menu__link">Home</a>
+        </li>
+
+        <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+          <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+            About Us <span class="ecp-caret" aria-hidden="true"></span>
+          </button>
+          <ul class="ecp-dropdown">
+            <li><a href="history.html" class="ecp-dropdown__link">History of the Diocese</a></li>
+            <li><a href="#" class="ecp-dropdown__link">Vision and Mission</a></li>
+            <li><a href="#" class="ecp-dropdown__link">Bishop's Profile</a></li>
+            <li><a href="#" class="ecp-dropdown__link">Succession of Bishops</a></li>
+          </ul>
+        </li>
+
+        <li class="ecp-menu__item">
+          <a href="churches.html" class="ecp-menu__link">Churches</a>
+        </li>
+
+        <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+          <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+            Announcements <span class="ecp-caret" aria-hidden="true"></span>
+          </button>
+          <ul class="ecp-dropdown">
+            <li><a href="#" class="ecp-dropdown__link">News</a></li>
+            <li><a href="#" class="ecp-dropdown__link">Events</a></li>
+          </ul>
+        </li>
+
+        <li class="ecp-menu__item">
+          <a href="#" class="ecp-menu__link">Ministries &amp; Programs</a>
+        </li>
+
+        <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+          <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+            Resources <span class="ecp-caret" aria-hidden="true"></span>
+          </button>
+          <ul class="ecp-dropdown">
+            <li><a href="constitution_canons.html" class="ecp-dropdown__link">ECP Constitution and Canons</a></li>
+            <li><a href="catechism.html" class="ecp-dropdown__link">Catechism</a></li>
+            <li><a href="#" class="ecp-dropdown__link">Downloadable Forms</a></li>
+          </ul>
+        </li>
+
+        <li class="ecp-menu__item">
+          <a href="#" class="ecp-menu__link">Gallery</a>
+        </li>
+
+        <li class="ecp-menu__item ecp-menu__item--cta">
+          <a href="contact.html" class="ecp-btn">Contact Us</a>
+        </li>
+
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<script src="navbar.js"></script>
+</body>
+</html>

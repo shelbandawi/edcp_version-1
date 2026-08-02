@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Admin User — Episcopal Diocese of Central Philippines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="admin_history.css">
+  <style>
+    .usr-card {
+      background: var(--hist-card-bg, #FAF7F2);
+      border: 1px solid var(--hist-border, rgba(166, 25, 46, 0.12));
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+      margin-bottom: 28px;
+    }
+
+    .usr-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .usr-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .usr-form-group--full {
+      grid-column: span 2;
+    }
+
+    .usr-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #2B0D14;
+    }
+
+    .usr-input, .usr-select {
+      background: #F2EDE4;
+      border: 1px solid rgba(166, 25, 46, 0.18);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.90rem;
+      font-family: inherit;
+      color: #2B0D14;
+      outline: none;
+      transition: border-color 0.20s ease;
+    }
+
+    .usr-input:focus, .usr-select:focus {
+      border-color: #A6192E;
+      background: #FFFFFF;
+    }
+
+    .usr-input[readonly] {
+      background: rgba(200, 151, 42, 0.12);
+      border-color: rgba(200, 151, 42, 0.35);
+      color: #821021;
+      font-weight: 600;
+      cursor: not-allowed;
+    }
+
+    .usr-pwd-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .usr-pwd-wrapper .usr-input {
+      width: 100%;
+      padding-right: 44px;
+    }
+
+    .usr-pwd-toggle {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #665659;
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.18s ease;
+    }
+
+    .usr-pwd-toggle:hover {
+      color: #A6192E;
+    }
+
+    .usr-help {
+      font-size: 0.74rem;
+      color: #665659;
+    }
+
+    .usr-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .usr-badge--super {
+      background: rgba(166, 25, 46, 0.14);
+      color: #A6192E;
+    }
+
+    .usr-badge--admin {
+      background: rgba(200, 151, 42, 0.16);
+      color: #9E7216;
+    }
+
+    .usr-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+    }
+
+    .usr-table th, .usr-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(166, 25, 46, 0.10);
+      font-size: 0.86rem;
+    }
+
+    .usr-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #665659;
+      background: #F2EDE4;
+    }
+
+    .usr-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .usr-btn-primary {
+      background: #A6192E;
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(166, 25, 46, 0.30);
+      transition: all 0.18s ease;
+    }
+
+    .usr-btn-primary:hover {
+      background: #821021;
+    }
+
+    .usr-btn-secondary {
+      background: #2B0D14;
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .usr-btn-secondary:hover {
+      background: #A6192E;
+    }
+
+    .usr-btn-sm {
+      background: #2B0D14;
+      color: #FFFFFF;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .usr-btn-sm:hover {
+      background: #A6192E;
+    }
+
+    .usr-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    .usr-pwd-meter {
+      height: 4px;
+      background: rgba(166, 25, 46, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .usr-pwd-bar {
+      height: 100%;
+      width: 0%;
+      background: #dc3545;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    /* Change Password Modal */
+    .usr-modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(43, 13, 20, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .usr-modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .usr-modal-dialog {
+      background: #FAF7F2;
+      border: 1px solid rgba(166, 25, 46, 0.2);
+      border-radius: 20px;
+      width: 90%;
+      max-width: 520px;
+      padding: 28px;
+      box-shadow: 0 12px 36px rgba(43, 13, 20, 0.25);
+      transform: translateY(20px);
+      transition: transform 0.25s ease;
+    }
+
+    .usr-modal-backdrop.active .usr-modal-dialog {
+      transform: translateY(0);
+    }
+
+    .usr-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(166, 25, 46, 0.12);
+    }
+
+    .usr-modal-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #2B0D14;
+      margin: 0;
+    }
+
+    .usr-modal-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: #665659;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .usr-modal-close:hover {
+      color: #A6192E;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       RESPONSIVE — MOBILE & IPAD PRO
+    ═══════════════════════════════════════════════════ */
+
+    /* iPad Pro & Tablets (≤ 1024px) */
+    @media (max-width: 1024px) {
+      .usr-card {
+        padding: 22px 18px;
+      }
+    }
+
+    /* Mobile (≤ 768px) */
+    @media (max-width: 768px) {
+      .usr-card {
+        padding: 20px 16px;
+        border-radius: 16px;
+        margin-bottom: 20px;
+      }
+
+      /* Form grid → single column */
+      .usr-form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .usr-form-group--full {
+        grid-column: span 1;
+      }
+
+      /* Action buttons → full width stacked */
+      .usr-actions {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .usr-btn-primary,
+      .usr-btn-secondary {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+
+      /* ── USERS TABLE → CARD STACK ── */
+      .usr-table thead {
+        display: none;
+      }
+
+      .usr-table,
+      .usr-table tbody,
+      .usr-table tr {
+        display: block;
+        width: 100%;
+      }
+
+      .usr-table tr {
+        background: #FFFFFF;
+        border: 1px solid rgba(166, 25, 46, 0.12);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 8px rgba(43, 13, 20, 0.04);
+        position: relative;
+      }
+
+      .usr-table tr:last-child {
+        margin-bottom: 0;
+      }
+
+      .usr-table td {
+        display: block;
+        padding: 4px 0;
+        border-bottom: none;
+        font-size: 0.85rem;
+        word-break: break-word;
+      }
+
+      /* Label prefix from data-label attr */
+      .usr-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.69rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: #665659;
+        margin-bottom: 2px;
+      }
+
+      /* ID cell — small, top-left */
+      .usr-table td:first-child {
+        font-size: 0.78rem;
+        color: #A6192E;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      /* Status cell — pin top right */
+      .usr-table td:last-child {
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        padding: 0;
+      }
+
+      .usr-table td:last-child::before {
+        display: none;
+      }
+
+      /* Modal — tighten on mobile */
+      .usr-modal-dialog {
+        width: 94%;
+        padding: 20px 16px;
+        border-radius: 16px;
+      }
+
+      .usr-modal-title {
+        font-size: 1.2rem;
+      }
+    }
+
+    /* Small Mobile (≤ 480px) */
+    @media (max-width: 480px) {
+      .usr-card {
+        padding: 16px 12px;
+        border-radius: 14px;
+      }
+
+      .usr-table tr {
+        padding: 12px 14px;
+      }
+
+      .usr-table td:last-child {
+        top: 12px;
+        right: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Mobile / iPad Pro Sticky Top Bar (visible <= 1024px) -->
+  <header class="sb-mobile-header">
+    <a href="admin_dashboard.html" class="sb-mobile-brand">
+      <img src="seal.png" alt="EDCP Seal" class="sb-mobile-seal">
+      <span class="sb-mobile-title">edcp.admin</span>
+    </a>
+    <button class="sb-mobile-toggle" id="sbMobileToggle" title="Open Navigation Menu" aria-label="Open Navigation Menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </header>
+
+  <div class="adm-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sb-sidebar" id="sbSidebar">
+
+      <!-- Top Brand Card -->
+      <a href="admin_dashboard.html" class="sb-brand-card">
+        <div class="sb-brand-left">
+          <img src="seal.png" alt="EDCP Seal" class="sb-brand-seal">
+          <div class="sb-brand-text">
+            <span class="sb-brand-title">edcp.admin</span>
+            <span class="sb-brand-domain">Central Philippines</span>
+          </div>
+        </div>
+        <span class="sb-key-badge">A</span>
+      </a>
+
+      <!-- Navigation Groups Scroll Container -->
+      <div class="sb-scroll-area">
+
+        <!-- Group 1: GENERAL -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">GENERAL</span>
+          <a href="admin_dashboard.html" class="sb-nav-item" data-page="dashboard">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span class="sb-nav-label">Dashboard</span>
+            </div>
+            <span class="sb-key-badge">D</span>
+          </a>
+          <a href="admin_general_info.html" class="sb-nav-item" data-page="general">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span class="sb-nav-label">General Information</span>
+            </div>
+            <span class="sb-key-badge">I</span>
+          </a>
+          <a href="admin_users.html" class="sb-nav-item sb-nav-item--active" data-page="users">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">User Management</span>
+            </div>
+            <span class="sb-key-badge">U</span>
+          </a>
+        </div>
+
+        <!-- Group 2: ABOUT THE DIOCESE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ABOUT THE DIOCESE</span>
+          <a href="admin_history.html" class="sb-nav-item" data-page="history">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="sb-nav-label">History of the Diocese</span>
+            </div>
+            <span class="sb-key-badge">H</span>
+          </a>
+          <a href="admin_vision_mission.html" class="sb-nav-item" data-page="vision_mission">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span class="sb-nav-label">Mission and Vision</span>
+            </div>
+            <span class="sb-key-badge">V</span>
+          </a>
+          <a href="admin_bishop.html" class="sb-nav-item" data-page="bishop">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span class="sb-nav-label">Bishop's Profile</span>
+            </div>
+            <span class="sb-key-badge">B</span>
+          </a>
+          <a href="admin_succession.html" class="sb-nav-item" data-page="succession">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Succession of Bishops</span>
+            </div>
+            <span class="sb-key-badge">S</span>
+          </a>
+          <a href="admin_churches.html" class="sb-nav-item" data-page="churches">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span class="sb-nav-label">Churches</span>
+            </div>
+            <span class="sb-key-badge">C</span>
+          </a>
+          <a href="admin_ministries.html" class="sb-nav-item" data-page="ministries">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Ministries and Programs</span>
+            </div>
+            <span class="sb-key-badge">M</span>
+          </a>
+        </div>
+
+        <!-- Group 3: ANNOUNCEMENTS & MEDIA -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ANNOUNCEMENTS &amp; MEDIA</span>
+          <a href="admin_news.html" class="sb-nav-item" data-page="news">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              <span class="sb-nav-label">News</span>
+            </div>
+            <span class="sb-key-badge">N</span>
+          </a>
+          <a href="admin_events.html" class="sb-nav-item" data-page="events">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span class="sb-nav-label">Events</span>
+            </div>
+            <span class="sb-key-badge">E</span>
+          </a>
+          <a href="admin_gallery.html" class="sb-nav-item" data-page="gallery">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span class="sb-nav-label">Gallery</span>
+            </div>
+            <span class="sb-key-badge">G</span>
+          </a>
+        </div>
+
+        <!-- Group 4: FAITH & GOVERNANCE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">FAITH &amp; GOVERNANCE</span>
+          <a href="admin_constitution_canons.html" class="sb-nav-item" data-page="constitution">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span class="sb-nav-label">ECP Constitution &amp; Canons</span>
+            </div>
+            <span class="sb-key-badge">K</span>
+          </a>
+          <a href="admin_catechism.html" class="sb-nav-item" data-page="catechism">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span class="sb-nav-label">Catechism</span>
+            </div>
+            <span class="sb-key-badge">T</span>
+          </a>
+        </div>
+
+        <!-- Group 5: COMMUNICATIONS -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">COMMUNICATIONS</span>
+          <a href="admin_messages.html" class="sb-nav-item" data-page="messages">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span class="sb-nav-label">Contact Us (Messages)</span>
+            </div>
+            <span class="sb-unread-badge">3</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer Actions (Stacked Cleanly) -->
+      <div class="sb-footer-section">
+
+        <!-- User Profile Card -->
+        <a href="admin_profile.html" class="sb-user-card" style="text-decoration:none;" title="Click to View Profile">
+          <div class="sb-user-avatar">DS</div>
+          <div class="sb-user-info">
+            <span class="sb-user-name" style="color:var(--sb-gold); font-weight:700;">Diocesan Admin</span>
+            <span class="sb-user-role">Secretariat &bull; View Profile</span>
+          </div>
+        </a>
+
+        <!-- Separate Dedicated Logout Button -->
+        <button class="sb-logout-btn" id="sbLogoutBtn" title="Logout of Admin">
+          <div class="sb-logout-left">
+            <svg class="sb-logout-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span class="sb-logout-label">Logout</span>
+          </div>
+          <span class="sb-key-badge">L</span>
+        </button>
+
+        <!-- Collapse / Expand Toggle Button -->
+        <button class="sb-toggle-btn" id="sbToggleBtn" title="Toggle Sidebar">
+          <svg class="sb-toggle-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          <span class="sb-toggle-text">Collapse Sidebar</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- ================= MAIN CANVAS ================= -->
+    <main class="adm-main">
+
+      <!-- Header Bar -->
+      <header class="db-header">
+        <div class="db-header__title-group">
+          <h1 class="db-header__title">User &amp; Password Management</h1>
+          <span class="db-header__sub">Manage administrator access accounts, roles, and password credentials</span>
+        </div>
+        <div class="db-header__actions">
+          <a href="admin_dashboard.html" class="db-action-btn db-action-btn--dark">&larr; Back to Dashboard</a>
+        </div>
+      </header>
+
+      <!-- Add User Form Card -->
+      <div class="usr-card">
+        <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.4rem; font-weight:700; color:#2B0D14; margin:0 0 6px 0;">Create New User Account</h3>
+        <p style="font-size:0.80rem; color:#665659; margin:0 0 20px 0;">Fill in the account credentials below. New users are assigned the standard initial default password.</p>
+
+        <form id="addUserForm" onsubmit="event.preventDefault(); handleAddUser();">
+          <div class="usr-form-grid">
+            
+            <!-- Full Name -->
+            <div class="usr-form-group">
+              <label class="usr-label" for="fullName">Full Name</label>
+              <input type="text" id="fullName" class="usr-input" placeholder="e.g. Fr. Joseph Ramos" required>
+            </div>
+
+            <!-- Username -->
+            <div class="usr-form-group">
+              <label class="usr-label" for="username">Username</label>
+              <input type="text" id="username" class="usr-input" placeholder="e.g. jramos" required>
+            </div>
+
+            <!-- Email Address -->
+            <div class="usr-form-group">
+              <label class="usr-label" for="email">Email Address</label>
+              <input type="email" id="email" class="usr-input" placeholder="e.g. jramos@edcp.ph" required>
+            </div>
+
+            <!-- Access Role -->
+            <div class="usr-form-group">
+              <label class="usr-label" for="accessRole">Access Role</label>
+              <select id="accessRole" class="usr-select" required>
+                <option value="Admin">Admin</option>
+                <option value="Super Admin">Super Admin</option>
+              </select>
+            </div>
+
+            <!-- Default Password (Read-only) -->
+            <div class="usr-form-group usr-form-group--full">
+              <label class="usr-label" for="defaultPassword">Default Initial Password</label>
+              <input type="text" id="defaultPassword" class="usr-input" value="Edcpuser123" readonly>
+              <span class="usr-help">Notice: New users can update their initial password using the Change Password section below or on initial login.</span>
+            </div>
+
+          </div>
+
+          <div class="usr-actions">
+            <button type="reset" class="usr-btn-secondary">Clear Form</button>
+            <button type="submit" class="usr-btn-primary">+ Save &amp; Create User</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Change Password Section Card -->
+      <div class="usr-card">
+        <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.4rem; font-weight:700; color:#2B0D14; margin:0 0 6px 0;">🔑 Change My Password</h3>
+        <p style="font-size:0.80rem; color:#665659; margin:0 0 20px 0;">Update security credentials and access password for your currently logged-in account.</p>
+
+        <form id="changePasswordForm" onsubmit="event.preventDefault(); handleChangePassword();">
+          <div class="usr-form-grid">
+            
+            <!-- Logged-in Account Display -->
+            <div class="usr-form-group usr-form-group--full">
+              <label class="usr-label">Active Logged-In Account</label>
+              <input type="text" class="usr-input" value="Diocesan Administrator (edcpadmin)" readonly>
+              <span class="usr-help">Security Notice: You can only update the password for your own logged-in session account.</span>
+            </div>
+
+            <!-- Current Password -->
+            <div class="usr-form-group usr-form-group--full">
+              <label class="usr-label" for="currentPassword">Current Password</label>
+              <div class="usr-pwd-wrapper">
+                <input type="password" id="currentPassword" class="usr-input" placeholder="Enter your current password" required>
+                <button type="button" class="usr-pwd-toggle" onclick="togglePasswordVisibility('currentPassword', this)" title="Show/Hide Password">👁</button>
+              </div>
+            </div>
+
+            <!-- New Password -->
+            <div class="usr-form-group">
+              <label class="usr-label" for="newPassword">New Password</label>
+              <div class="usr-pwd-wrapper">
+                <input type="password" id="newPassword" class="usr-input" placeholder="Enter new password" required oninput="checkPasswordStrength(this.value)">
+                <button type="button" class="usr-pwd-toggle" onclick="togglePasswordVisibility('newPassword', this)" title="Show/Hide Password">👁</button>
+              </div>
+              <div class="usr-pwd-meter"><div id="pwdBar" class="usr-pwd-bar"></div></div>
+              <span id="pwdHint" class="usr-help" style="margin-top:4px;">Min. 8 characters with letters, numbers or symbols.</span>
+            </div>
+
+            <!-- Confirm New Password -->
+            <div class="usr-form-group">
+              <label class="usr-label" for="confirmPassword">Confirm New Password</label>
+              <div class="usr-pwd-wrapper">
+                <input type="password" id="confirmPassword" class="usr-input" placeholder="Re-enter new password" required>
+                <button type="button" class="usr-pwd-toggle" onclick="togglePasswordVisibility('confirmPassword', this)" title="Show/Hide Password">👁</button>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="usr-actions">
+            <button type="reset" class="usr-btn-secondary" onclick="resetPasswordForm()">Reset</button>
+            <button type="submit" class="usr-btn-primary">🔑 Update My Password</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Current Admin Accounts Table Card -->
+      <div class="usr-card">
+        <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.4rem; font-weight:700; color:#2B0D14; margin:0 0 16px 0;">Existing Admin Accounts</h3>
+        <table class="usr-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full Name</th>
+              <th>Username</th>
+              <th>Email Address</th>
+              <th>Access Level</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="sidebar.js"></script>
+  <script>
+    var usersList = [
+      { id: 1, name: 'Diocesan Administrator', username: 'edcpadmin', email: 'admin@edcp.ph', role: 'Super Admin', status: 'Active' },
+      { id: 2, name: 'Secretariat Admin', username: 'edcpadmin2026', email: 'secretariat@edcp.ph', role: 'Admin', status: 'Active' }
+    ];
+    var currentId = 3;
+
+    function renderUsersTable() {
+      var tbody = document.getElementById('usersTableBody');
+      tbody.innerHTML = '';
+
+      usersList.forEach(function(u) {
+        var badgeClass = u.role === 'Super Admin' ? 'usr-badge--super' : 'usr-badge--admin';
+        var statusColor = u.status === 'Active' ? '#228B22' : '#A6192E';
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td data-label="ID">#' + u.id + '</td>' +
+          '<td data-label="Full Name"><strong>' + escapeHtml(u.name) + '</strong></td>' +
+          '<td data-label="Username">' + escapeHtml(u.username) + '</td>' +
+          '<td data-label="Email">' + escapeHtml(u.email) + '</td>' +
+          '<td data-label="Access Level"><span class="usr-badge ' + badgeClass + '">' + escapeHtml(u.role) + '</span></td>' +
+          '<td data-label="Status"><span style="color:' + statusColor + '; font-weight:700;">' + escapeHtml(u.status) + '</span></td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, function(m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+      });
+    }
+
+    function handleAddUser() {
+      var name = document.getElementById('fullName').value.trim();
+      var username = document.getElementById('username').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var role = document.getElementById('accessRole').value;
+
+      if (!name || !username || !email) {
+        alert('Please complete all required fields.');
+        return;
+      }
+
+      usersList.push({
+        id: currentId,
+        name: name,
+        username: username,
+        email: email,
+        role: role,
+        status: 'Active'
+      });
+      currentId++;
+
+      renderUsersTable();
+      alert('User account created successfully!\n\nName: ' + name + '\nUsername: ' + username + '\nDefault Password: Edcpuser123\nAccess Level: ' + role);
+      document.getElementById('addUserForm').reset();
+      document.getElementById('defaultPassword').value = 'Edcpuser123';
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      var input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🔒';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁';
+      }
+    }
+
+    function checkPasswordStrength(val) {
+      var bar = document.getElementById('pwdBar');
+      var hint = document.getElementById('pwdHint');
+      if (!val) {
+        bar.style.width = '0%';
+        hint.textContent = 'Min. 8 characters with letters, numbers or symbols.';
+        hint.style.color = '#665659';
+        return;
+      }
+
+      var score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      if (score <= 1) {
+        bar.style.width = '25%';
+        bar.style.backgroundColor = '#dc3545';
+        hint.textContent = 'Weak Password';
+        hint.style.color = '#dc3545';
+      } else if (score === 2 || score === 3) {
+        bar.style.width = '65%';
+        bar.style.backgroundColor = '#ffc107';
+        hint.textContent = 'Moderate Password';
+        hint.style.color = '#9E7216';
+      } else {
+        bar.style.width = '100%';
+        bar.style.backgroundColor = '#28a745';
+        hint.textContent = 'Strong Password';
+        hint.style.color = '#28a745';
+      }
+    }
+
+    function handleChangePassword() {
+      var currentPass = document.getElementById('currentPassword').value;
+      var newPass = document.getElementById('newPassword').value;
+      var confirmPass = document.getElementById('confirmPassword').value;
+
+      if (!currentPass) {
+        alert('Please enter your current password.');
+        return;
+      }
+
+      if (!newPass || !confirmPass) {
+        alert('Please enter and confirm your new password.');
+        return;
+      }
+
+      if (newPass !== confirmPass) {
+        alert('New passwords do not match. Please re-enter.');
+        return;
+      }
+
+      if (newPass.length < 8) {
+        alert('New password must be at least 8 characters long.');
+        return;
+      }
+
+      alert('Password updated successfully for Diocesan Administrator (edcpadmin)!');
+      resetPasswordForm();
+    }
+
+    function resetPasswordForm() {
+      document.getElementById('changePasswordForm').reset();
+      checkPasswordStrength('');
+    }
+
+    // Initialize Table
+    renderUsersTable();
+  </script>
+</body>
+
+</html>

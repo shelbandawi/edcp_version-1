@@ -1,0 +1,1067 @@
+/* =============================================================
+   Episcopal Diocese of Central Philippines — Admin Gallery CSS
+   admin_gallery.css | Visual Album Grid & Photo Gallery Manager
+   ============================================================= */
+
+:root {
+  /* EDCP Brand Colors */
+  --ag-crimson: #A6192E;
+  --ag-crimson-dark: #821021;
+  --ag-crimson-light: rgba(166, 25, 46, 0.08);
+  --ag-gold: #C8972A;
+  --ag-gold-light: rgba(200, 151, 42, 0.15);
+  --ag-dark-maroon: #2B0D14;
+
+  /* Surfaces */
+  --ag-bg: #ECE8E1;
+  --ag-card-bg: #FAF7F2;
+  --ag-card-sub: #F2EDE4;
+  --ag-border: rgba(166, 25, 46, 0.14);
+  --ag-text: #2B0D14;
+  --ag-text-muted: #665659;
+
+  --ag-radius: 20px;
+  --ag-radius-sm: 12px;
+  --ag-radius-pill: 999px;
+  --ag-transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--ag-bg);
+  color: var(--ag-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+.adm-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.adm-main {
+  flex: 1;
+  padding: 24px 32px 32px 336px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  box-sizing: border-box;
+  transition: padding var(--ag-transition);
+}
+
+.adm-main--collapsed {
+  padding-left: 104px;
+}
+
+/* =========================================================
+   1. PAGE HEADER BAR
+========================================================= */
+
+.ag-header {
+  background: var(--ag-card-bg);
+  border: 1px solid var(--ag-border);
+  border-radius: var(--ag-radius);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+}
+
+.ag-header__title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.ag-header__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--ag-dark-maroon);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.ag-header__sub {
+  font-size: 0.82rem;
+  color: var(--ag-text-muted);
+  margin-top: 4px;
+}
+
+/* =========================================================
+   2. UPLOAD FORM CARD
+========================================================= */
+
+.ag-form-card {
+  background: var(--ag-card-bg);
+  border: 1px solid var(--ag-border);
+  border-radius: var(--ag-radius);
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ag-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ag-border);
+  padding-bottom: 14px;
+}
+
+.ag-card-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ag-dark-maroon);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ag-card-title svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--ag-crimson);
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Form Grid */
+.ag-form-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+.ag-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ag-col-4 { grid-column: span 4; }
+.ag-col-6 { grid-column: span 6; }
+.ag-col-8 { grid-column: span 8; }
+.ag-col-12 { grid-column: span 12; }
+
+@media (max-width: 900px) {
+  .ag-col-4, .ag-col-6, .ag-col-8 { grid-column: span 12; }
+}
+
+.ag-label {
+  font-size: 0.80rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ag-dark-maroon);
+}
+
+.ag-input, .ag-select {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: var(--ag-radius-sm);
+  border: 1px solid var(--ag-border);
+  background: var(--ag-card-sub);
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--ag-text);
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.ag-input:focus, .ag-select:focus {
+  background: #FFFFFF;
+  border-color: var(--ag-crimson);
+  box-shadow: 0 0 0 3px rgba(166, 25, 46, 0.12);
+}
+
+/* Photo Upload Box */
+.ag-photo-upload-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--ag-card-sub);
+  padding: 16px;
+  border-radius: var(--ag-radius-sm);
+  border: 1px solid var(--ag-border);
+}
+
+.ag-photo-preview-box {
+  width: 130px;
+  height: 90px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid var(--ag-crimson);
+  background: #FFFFFF;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(166, 25, 46, 0.15);
+}
+
+.ag-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ag-photo-dropzone {
+  position: relative;
+  flex: 1;
+  border: 2px dashed var(--ag-border);
+  border-radius: 12px;
+  background: #FFFFFF;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ag-photo-dropzone:hover {
+  border-color: var(--ag-crimson);
+  background: var(--ag-crimson-light);
+}
+
+.ag-file-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ag-dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.ag-dropzone-content svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--ag-crimson);
+  fill: none;
+  stroke-width: 2;
+}
+
+.ag-multi-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.ag-strip-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--ag-crimson);
+}
+
+.ag-strip-more {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background: var(--ag-dark-maroon);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Existing Photos Manager (On Edit) */
+.ag-existing-wrap {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--ag-card-sub);
+  border: 1px solid var(--ag-border);
+  border-radius: var(--ag-radius-sm);
+  padding: 18px;
+  margin-top: 12px;
+  box-sizing: border-box;
+}
+
+.ag-existing-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ag-border);
+}
+
+.ag-existing-title-text {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ag-dark-maroon);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ag-existing-title-text svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--ag-crimson);
+  fill: none;
+  stroke-width: 2;
+}
+
+.ag-existing-subtitle {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ag-text-muted);
+}
+
+.ag-existing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 14px;
+  padding: 10px 10px 12px 10px;
+  max-height: 320px;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.60);
+  border: 1px solid rgba(166, 25, 46, 0.08);
+  box-sizing: border-box;
+}
+
+/* Custom Scrollbar for Grid */
+.ag-existing-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ag-existing-grid::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 999px;
+}
+
+.ag-existing-grid::-webkit-scrollbar-thumb {
+  background: rgba(166, 25, 46, 0.25);
+  border-radius: 999px;
+}
+
+.ag-existing-grid::-webkit-scrollbar-thumb:hover {
+  background: var(--ag-crimson);
+}
+
+.ag-existing-item {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: visible;
+  border: 1px solid var(--ag-border);
+  box-shadow: 0 2px 8px rgba(43, 13, 20, 0.08);
+  background: #FFFFFF;
+}
+
+.ag-existing-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  display: block;
+}
+
+.ag-remove-photo-btn {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ag-crimson);
+  color: #FFFFFF;
+  border: 1.5px solid #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.30);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+  z-index: 3;
+}
+
+.ag-remove-photo-btn:hover {
+  transform: scale(1.20);
+  background: var(--ag-crimson-dark);
+}
+
+.ag-remove-photo-btn svg {
+  width: 12px;
+  height: 12px;
+  stroke: #FFFFFF;
+  fill: none;
+  stroke-width: 2.5;
+}
+
+
+/* Action Buttons Container with Spacing */
+.ag-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--ag-border);
+}
+
+.ag-btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ag-crimson);
+  color: #FFFFFF;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--ag-radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: 0 4px 14px rgba(166, 25, 46, 0.30);
+}
+
+.ag-btn-submit:hover {
+  background: var(--ag-crimson-dark);
+  transform: translateY(-1px);
+}
+
+.ag-btn-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--ag-text-muted);
+  border: 1px solid var(--ag-border);
+  padding: 11px 20px;
+  border-radius: var(--ag-radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ag-btn-reset:hover {
+  background: rgba(43, 13, 20, 0.06);
+  color: var(--ag-dark-maroon);
+}
+
+/* =========================================================
+   3. VISUAL ALBUM CARD GRID ARCHIVE SECTION
+========================================================= */
+
+.ag-grid-card {
+  background: var(--ag-card-bg);
+  border: 1px solid var(--ag-border);
+  border-radius: var(--ag-radius);
+  padding: 24px 28px;
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ag-grid-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ag-grid-search {
+  position: relative;
+  width: 320px;
+}
+
+.ag-grid-search input {
+  width: 100%;
+  padding: 9px 14px 9px 38px;
+  border-radius: var(--ag-radius-pill);
+  border: 1px solid var(--ag-border);
+  background: var(--ag-card-sub);
+  font-family: inherit;
+  font-size: 0.86rem;
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.ag-grid-search input:focus {
+  background: #FFFFFF;
+  border-color: var(--ag-crimson);
+}
+
+.ag-grid-search svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  stroke: var(--ag-text-muted);
+  fill: none;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+/* Responsive Album Cards Grid */
+.ag-albums-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+/* Album Card Element */
+.ag-album-card {
+  background: #FFFFFF;
+  border: 1px solid var(--ag-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.24s ease;
+  box-shadow: 0 2px 10px rgba(43, 13, 20, 0.04);
+  position: relative;
+}
+
+.ag-album-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(43, 13, 20, 0.10);
+  border-color: var(--ag-crimson);
+}
+
+/* Card Cover Image & Multi-Photo Count Badge */
+.ag-album-cover-wrap {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: var(--ag-dark-maroon);
+}
+
+.ag-album-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.ag-album-card:hover .ag-album-cover-img {
+  transform: scale(1.05);
+}
+
+/* Photo Count Badge Overlay */
+.ag-album-count-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(43, 13, 20, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(200, 151, 42, 0.40);
+  color: var(--ag-gold);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--ag-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Category Tag Overlay */
+.ag-album-cat-tag {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: var(--ag-crimson);
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(166, 25, 46, 0.4);
+}
+
+/* Album Card Body Content */
+.ag-album-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.ag-album-card-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ag-dark-maroon);
+  line-height: 1.25;
+  margin: 0;
+}
+
+/* Date & Location Metadata */
+.ag-album-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--ag-text-muted);
+}
+
+.ag-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ag-meta-item svg {
+  width: 15px;
+  height: 15px;
+  stroke: var(--ag-crimson);
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+/* Card Action Footer */
+.ag-album-card-actions {
+  padding: 14px 20px;
+  border-top: 1px solid var(--ag-border);
+  background: var(--ag-card-sub);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ag-btn-view-photos {
+  background: var(--ag-crimson-light);
+  color: var(--ag-crimson);
+  border: 1px solid rgba(166, 25, 46, 0.25);
+  padding: 6px 14px;
+  border-radius: var(--ag-radius-pill);
+  font-size: 0.80rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.18s ease;
+}
+
+.ag-btn-view-photos:hover {
+  background: var(--ag-crimson);
+  color: #FFFFFF;
+  border-color: var(--ag-crimson);
+}
+
+.ag-card-icon-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ag-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--ag-border);
+  background: #FFFFFF;
+  color: var(--ag-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ag-icon-btn:hover {
+  background: var(--ag-crimson);
+  color: #FFFFFF;
+  border-color: var(--ag-crimson);
+}
+
+.ag-icon-btn--danger:hover {
+  background: #C026D3;
+  border-color: #C026D3;
+}
+
+.ag-icon-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Pagination Right-aligned */
+.ag-pagination-wrap {
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ag-pagination-info {
+  font-size: 0.82rem;
+  color: var(--ag-text-muted);
+  font-weight: 500;
+}
+
+.ag-pagination-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.ag-pagination-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ag-page-btn {
+  background: var(--ag-card-sub);
+  border: 1px solid var(--ag-border);
+  color: var(--ag-dark-maroon);
+  padding: 6px 14px;
+  border-radius: var(--ag-radius-pill);
+  font-family: inherit;
+  font-size: 0.80rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ag-page-btn:hover:not(:disabled) {
+  background: var(--ag-crimson);
+  color: #FFFFFF;
+  border-color: var(--ag-crimson);
+}
+
+.ag-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ag-page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ag-num-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--ag-border);
+  background: var(--ag-card-sub);
+  color: var(--ag-dark-maroon);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+}
+
+.ag-num-btn:hover {
+  background: var(--ag-crimson-light);
+  color: var(--ag-crimson);
+}
+
+.ag-num-btn--active {
+  background: var(--ag-crimson) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ag-crimson) !important;
+  box-shadow: 0 2px 8px rgba(166, 25, 46, 0.35);
+}
+
+/* Lightbox Modal */
+.ag-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(43, 13, 20, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.ag-modal-card {
+  background: var(--ag-card-bg);
+  border-radius: var(--ag-radius);
+  border: 1px solid var(--ag-border);
+  width: 100%;
+  max-width: 880px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.ag-modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--ag-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ag-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.ag-modal-img {
+  width: 100%;
+  height: 115px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--ag-border);
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.ag-modal-img:hover {
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   4. RESPONSIVE MEDIA QUERIES (IPAD PRO & MOBILE)
+========================================================= */
+
+/* iPad Pro & Tablets (<= 1024px) */
+@media (max-width: 1024px) {
+  .adm-main,
+  .adm-main--collapsed {
+    padding: 84px 20px 32px 20px !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  .ag-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 20px;
+  }
+
+  .ag-grid-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .ag-grid-search {
+    width: 100%;
+  }
+}
+
+/* Mobile & Standard Tablets (<= 768px) */
+@media (max-width: 768px) {
+  .adm-main {
+    padding: 80px 14px 28px 14px !important;
+    gap: 18px;
+  }
+
+  .ag-header__title {
+    font-size: 1.45rem;
+  }
+
+  .ag-form-card,
+  .ag-grid-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .ag-photo-upload-wrap {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .ag-photo-preview-box {
+    width: 150px;
+    height: 100px;
+  }
+
+  .ag-photo-dropzone {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Existing Photos Manager Grid on Mobile */
+  .ag-existing-wrap {
+    padding: 14px 12px;
+  }
+
+  .ag-existing-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .ag-existing-grid {
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 12px;
+    padding: 8px 8px 10px 8px;
+    max-height: 260px;
+  }
+
+  /* Form inputs 16px font to prevent iOS Safari auto-zoom */
+  .ag-input, .ag-select {
+
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  /* Form actions -> full width stacked */
+  .ag-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ag-btn-submit,
+  .ag-btn-reset {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+  }
+
+  /* ── ALBUMS GRID -> 1-COLUMN CARDS ── */
+  .ag-albums-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ag-album-card-body {
+    padding: 16px;
+    text-align: center;
+    align-items: center;
+  }
+
+  .ag-album-card-title {
+    font-size: 1.25rem;
+    text-align: center;
+  }
+
+  .ag-album-meta {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ag-meta-item {
+    justify-content: center;
+  }
+
+  .ag-album-card-actions {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  /* Modal Lightbox Responsive Adjustments */
+  .ag-modal {
+    padding: 12px;
+  }
+
+  .ag-modal-card {
+    max-height: 90vh;
+    border-radius: 16px;
+  }
+
+  .ag-modal-header {
+    padding: 14px 16px;
+  }
+
+  .ag-modal-body {
+    padding: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+  }
+
+  .ag-modal-img {
+    height: 80px;
+  }
+
+  /* Pagination stack */
+  .ag-pagination-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .ag-pagination-right {
+    margin-left: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Small Mobile Devices (<= 480px) */
+@media (max-width: 480px) {
+  .adm-main {
+    padding: 76px 10px 24px 10px !important;
+  }
+
+  .ag-header__title {
+    font-size: 1.3rem;
+  }
+
+  .ag-card-title {
+    font-size: 1.2rem;
+  }
+
+  .ag-form-card,
+  .ag-grid-card {
+    padding: 16px 12px;
+    border-radius: 14px;
+  }
+
+  .ag-album-cover-wrap {
+    height: 170px;
+  }
+}
+

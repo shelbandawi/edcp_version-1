@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ministries &amp; Programs Manager — Episcopal Diocese of Central Philippines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="admin_history.css">
+  <style>
+    /* ── Card Container ── */
+    .mn-card {
+      background: #FAF7F2;
+      border: 1px solid rgba(166, 25, 46, 0.12);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+      margin-bottom: 28px;
+    }
+
+    /* ── Category Filter Tab Bar ── */
+    .mn-tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+      padding-bottom: 0;
+    }
+
+    .mn-tab-btn {
+      background: #F7F3ED;
+      border: 1.5px solid rgba(166, 25, 46, 0.16);
+      color: #665659;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .mn-tab-btn:hover {
+      background: rgba(166, 25, 46, 0.07);
+      border-color: rgba(166, 25, 46, 0.30);
+      color: #2B0D14;
+    }
+
+    .mn-tab-btn--active {
+      background: #2B0D14;
+      color: #E8D5A0;
+      border-color: #2B0D14;
+      box-shadow: 0 4px 16px rgba(43, 13, 20, 0.22);
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Form Grid ── */
+    .mn-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .mn-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mn-form-group--full {
+      grid-column: span 2;
+    }
+
+    /* ── Labels ── */
+    .mn-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #2B0D14;
+    }
+
+    /* ── Inputs & Selects ── */
+    .mn-input, .mn-select, .mn-textarea {
+      width: 100%;
+      background: #F2EDE4;
+      border: 1px solid rgba(166, 25, 46, 0.18);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.90rem;
+      font-family: inherit;
+      color: #2B0D14;
+      outline: none;
+      box-sizing: border-box;
+      transition: border-color 0.20s ease, background 0.20s ease, box-shadow 0.20s ease;
+    }
+
+    .mn-input:focus, .mn-select:focus, .mn-textarea:focus {
+      border-color: #A6192E;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(166, 25, 46, 0.12);
+    }
+
+    .mn-textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.6;
+    }
+
+    /* ── Action Buttons ── */
+    .mn-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(166, 25, 46, 0.15);
+    }
+
+    .mn-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #A6192E;
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 32px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(166, 25, 46, 0.30);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      min-height: 48px;
+    }
+
+    .mn-btn-primary:hover {
+      background: #821021;
+      transform: translateY(-1px);
+    }
+
+    /* ── Data Table ── */
+    .mn-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+    }
+
+    .mn-table th, .mn-table td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid rgba(166, 25, 46, 0.10);
+      font-size: 0.88rem;
+    }
+
+    .mn-table th {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #665659;
+      background: #F2EDE4;
+      border-bottom: 1px solid rgba(166, 25, 46, 0.18);
+    }
+
+    /* ── Badges ── */
+    .mn-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mn-badge--gold { background: rgba(200, 151, 42, 0.16); color: #9E7216; border: 1px solid rgba(200, 151, 42, 0.30); }
+    .mn-badge--red { background: rgba(166, 25, 46, 0.14); color: #A6192E; border: 1px solid rgba(166, 25, 46, 0.28); }
+    .mn-badge--blue { background: rgba(30, 144, 255, 0.14); color: #1E90FF; border: 1px solid rgba(30, 144, 255, 0.28); }
+
+    /* ── Action Icon Buttons ── */
+    .mn-action-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mn-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(166, 25, 46, 0.18);
+      background: #FFFFFF;
+      color: #665659;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mn-icon-btn:hover {
+      background: #A6192E;
+      color: #FFFFFF;
+      border-color: #A6192E;
+    }
+
+    .mn-icon-btn--danger:hover {
+      background: #C026D3;
+      border-color: #C026D3;
+    }
+
+    .mn-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .mn-btn-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: #665659;
+      border: 1px solid rgba(166, 25, 46, 0.18);
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-height: 48px;
+      justify-content: center;
+    }
+
+    .mn-btn-reset:hover {
+      background: rgba(43, 13, 20, 0.06);
+      color: #2B0D14;
+    }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE — iPad Pro & Mobile
+    ══════════════════════════════════════════ */
+
+    /* iPad Pro (≤ 1024px) */
+    @media (max-width: 1024px) {
+      .adm-main,
+      .adm-main--collapsed {
+        padding: 84px 20px 32px 20px !important;
+        margin-left: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box;
+      }
+
+      .mn-card {
+        padding: 24px 20px;
+      }
+
+      .db-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 20px;
+        flex-wrap: wrap;
+      }
+
+      .db-header__title {
+        font-size: 1.5rem;
+      }
+
+      .db-action-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+    }
+
+    /* Tablet & Mobile (≤ 768px) */
+    @media (max-width: 768px) {
+      .adm-main {
+        padding: 80px 14px 28px 14px !important;
+      }
+
+      .mn-card {
+        padding: 20px 16px;
+        border-radius: 16px;
+      }
+
+      /* Single column form grid */
+      .mn-form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .mn-form-group--full {
+        grid-column: span 1;
+      }
+
+      /* 16px font-size on mobile prevents auto-zoom on iOS */
+      .mn-input, .mn-select, .mn-textarea {
+        font-size: 16px;
+        padding: 12px;
+      }
+
+      /* Full-width stacked buttons */
+      .mn-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .mn-btn-primary,
+      .mn-btn-reset {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* ── TABLE TO CARD STACK CONVERSION ── */
+      .mn-table thead {
+        display: none;
+      }
+
+      .mn-table,
+      .mn-table tbody,
+      .mn-table tr {
+        display: block;
+        width: 100%;
+      }
+
+      .mn-table tr {
+        background: #FFFFFF;
+        border: 1px solid rgba(166, 25, 46, 0.14);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 10px rgba(43, 13, 20, 0.04);
+        position: relative;
+        box-sizing: border-box;
+      }
+
+      .mn-table tr:last-child {
+        margin-bottom: 0;
+      }
+
+      .mn-table td {
+        display: block;
+        padding: 6px 0;
+        border-bottom: none;
+        font-size: 0.86rem;
+        word-break: break-word;
+        text-align: center;
+      }
+
+      .mn-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.70rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #665659;
+        margin-bottom: 3px;
+        text-align: center;
+      }
+
+      /* Category Badge Centered */
+      .mn-table td[data-label="Category Tag"] {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 6px 0;
+      }
+
+      .mn-badge {
+        margin: 0 auto;
+      }
+
+      /* Title & Contact Info centered with safe side padding to avoid top-right action buttons */
+      .mn-table td[data-label="Title / Name"] {
+        padding-left: 70px;
+        padding-right: 70px;
+        padding-top: 6px;
+      }
+
+      .mn-table td[data-label="Title / Name"] strong {
+        font-size: 1.05rem;
+        color: #2B0D14;
+        display: inline-block;
+        max-width: 100%;
+        line-height: 1.3;
+      }
+
+      /* Actions td - float top right corner */
+      .mn-table td:last-child {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        padding: 0;
+        z-index: 2;
+      }
+
+      .mn-table td:last-child::before {
+        display: none;
+      }
+    }
+
+    /* Small Mobile (≤ 480px) */
+    @media (max-width: 480px) {
+      .mn-card {
+        padding: 16px 12px;
+        border-radius: 14px;
+      }
+
+      .mn-tab-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .mn-tab-btn {
+        padding: 10px 14px;
+        font-size: 0.82rem;
+      }
+
+      .mn-table tr {
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Mobile / iPad Pro Sticky Top Bar (visible <= 1024px) -->
+  <header class="sb-mobile-header">
+    <a href="admin_dashboard.html" class="sb-mobile-brand">
+      <img src="seal.png" alt="EDCP Seal" class="sb-mobile-seal">
+      <span class="sb-mobile-title">edcp.admin</span>
+    </a>
+    <button class="sb-mobile-toggle" id="sbMobileToggle" title="Open Navigation Menu" aria-label="Open Navigation Menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </header>
+
+  <div class="adm-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sb-sidebar" id="sbSidebar">
+
+      <!-- Top Brand Card -->
+      <a href="admin_dashboard.html" class="sb-brand-card">
+        <div class="sb-brand-left">
+          <img src="seal.png" alt="EDCP Seal" class="sb-brand-seal">
+          <div class="sb-brand-text">
+            <span class="sb-brand-title">edcp.admin</span>
+            <span class="sb-brand-domain">Central Philippines</span>
+          </div>
+        </div>
+        <span class="sb-key-badge">A</span>
+      </a>
+
+      <!-- Navigation Groups Scroll Container -->
+      <div class="sb-scroll-area">
+
+        <!-- Group 1: GENERAL -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">GENERAL</span>
+          <a href="admin_dashboard.html" class="sb-nav-item" data-page="dashboard">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span class="sb-nav-label">Dashboard</span>
+            </div>
+            <span class="sb-key-badge">D</span>
+          </a>
+          <a href="admin_general_info.html" class="sb-nav-item" data-page="general">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span class="sb-nav-label">General Information</span>
+            </div>
+            <span class="sb-key-badge">I</span>
+          </a>
+          <a href="admin_users.html" class="sb-nav-item" data-page="users">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">User Management</span>
+            </div>
+            <span class="sb-key-badge">U</span>
+          </a>
+        </div>
+
+        <!-- Group 2: ABOUT THE DIOCESE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ABOUT THE DIOCESE</span>
+          <a href="admin_history.html" class="sb-nav-item" data-page="history">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="sb-nav-label">History of the Diocese</span>
+            </div>
+            <span class="sb-key-badge">H</span>
+          </a>
+          <a href="admin_vision_mission.html" class="sb-nav-item" data-page="vision_mission">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span class="sb-nav-label">Mission and Vision</span>
+            </div>
+            <span class="sb-key-badge">V</span>
+          </a>
+          <a href="admin_bishop.html" class="sb-nav-item" data-page="bishop">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span class="sb-nav-label">Bishop's Profile</span>
+            </div>
+            <span class="sb-key-badge">B</span>
+          </a>
+          <a href="admin_succession.html" class="sb-nav-item" data-page="succession">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Succession of Bishops</span>
+            </div>
+            <span class="sb-key-badge">S</span>
+          </a>
+          <a href="admin_churches.html" class="sb-nav-item" data-page="churches">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span class="sb-nav-label">Churches</span>
+            </div>
+            <span class="sb-key-badge">C</span>
+          </a>
+          <a href="admin_ministries.html" class="sb-nav-item sb-nav-item--active" data-page="ministries">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Ministries and Programs</span>
+            </div>
+            <span class="sb-key-badge">M</span>
+          </a>
+        </div>
+
+        <!-- Group 3: ANNOUNCEMENTS & MEDIA -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ANNOUNCEMENTS &amp; MEDIA</span>
+          <a href="admin_news.html" class="sb-nav-item" data-page="news">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              <span class="sb-nav-label">News</span>
+            </div>
+            <span class="sb-key-badge">N</span>
+          </a>
+          <a href="admin_events.html" class="sb-nav-item" data-page="events">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span class="sb-nav-label">Events</span>
+            </div>
+            <span class="sb-key-badge">E</span>
+          </a>
+          <a href="admin_gallery.html" class="sb-nav-item" data-page="gallery">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span class="sb-nav-label">Gallery</span>
+            </div>
+            <span class="sb-key-badge">G</span>
+          </a>
+        </div>
+
+        <!-- Group 4: FAITH & GOVERNANCE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">FAITH &amp; GOVERNANCE</span>
+          <a href="admin_constitution_canons.html" class="sb-nav-item" data-page="constitution">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span class="sb-nav-label">ECP Constitution &amp; Canons</span>
+            </div>
+            <span class="sb-key-badge">K</span>
+          </a>
+          <a href="admin_catechism.html" class="sb-nav-item" data-page="catechism">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 1 3-3h7z"/></svg>
+              <span class="sb-nav-label">Catechism</span>
+            </div>
+            <span class="sb-key-badge">T</span>
+          </a>
+        </div>
+
+        <!-- Group 5: COMMUNICATIONS -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">COMMUNICATIONS</span>
+          <a href="admin_messages.html" class="sb-nav-item" data-page="messages">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span class="sb-nav-label">Contact Us (Messages)</span>
+            </div>
+            <span class="sb-unread-badge">3</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer Actions -->
+      <div class="sb-footer-section">
+
+        <!-- User Profile Card -->
+        <a href="admin_profile.html" class="sb-user-card" style="text-decoration:none;" title="Click to View Profile">
+          <div class="sb-user-avatar">DS</div>
+          <div class="sb-user-info">
+            <span class="sb-user-name" style="color:var(--sb-gold); font-weight:700;">Diocesan Admin</span>
+            <span class="sb-user-role">Secretariat &bull; View Profile</span>
+          </div>
+        </a>
+
+        <!-- Separate Dedicated Logout Button -->
+        <button class="sb-logout-btn" id="sbLogoutBtn" title="Logout of Admin">
+          <div class="sb-logout-left">
+            <svg class="sb-logout-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span class="sb-logout-label">Logout</span>
+          </div>
+          <span class="sb-key-badge">L</span>
+        </button>
+
+        <!-- Collapse / Expand Toggle Button -->
+        <button class="sb-toggle-btn" id="sbToggleBtn" title="Toggle Sidebar">
+          <svg class="sb-toggle-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          <span class="sb-toggle-text">Collapse Sidebar</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- ================= MAIN CANVAS ================= -->
+    <main class="adm-main">
+
+      <!-- Header Bar -->
+      <header class="db-header">
+        <div class="db-header__title-group">
+          <h1 class="db-header__title">Ministries &amp; Programs Manager</h1>
+          <span class="db-header__sub">Manage Diocesan Organizations, Educational Institutions, and Hospitals &amp; Healthcare Facilities</span>
+        </div>
+        <div class="db-header__actions">
+          <a href="ministries.html" target="_blank" class="db-action-btn db-action-btn--dark">View Public Page &nearr;</a>
+        </div>
+      </header>
+
+      <!-- Category Filter Tabs -->
+      <div class="mn-tab-bar">
+        <button class="mn-tab-btn mn-tab-btn--active" onclick="switchCategory('organizations', this)">Diocesan Organizations</button>
+        <button class="mn-tab-btn" onclick="switchCategory('schools', this)">Educational Institutions</button>
+        <button class="mn-tab-btn" onclick="switchCategory('hospitals', this)">Hospitals &amp; Healthcare</button>
+      </div>
+
+      <!-- Add / Edit Entry Form Card -->
+      <div class="mn-card">
+        <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.4rem; font-weight:700; color:#2B0D14; margin:0 0 6px 0;" id="formTitle">Add New Diocesan Organization</h3>
+        <p style="font-size:0.80rem; color:#665659; margin:0 0 20px 0;">Fill in the entry details below to publish to the public Ministries &amp; Programs page.</p>
+
+        <form id="ministryForm" onsubmit="event.preventDefault(); handleSaveEntry();">
+          
+          <div class="mn-form-grid">
+            
+            <!-- Category Selector -->
+            <div class="mn-form-group">
+              <label class="mn-label" for="entryCategory">Module Category</label>
+              <select id="entryCategory" class="mn-select" onchange="handleCategoryChange(this.value)" required>
+                <option value="organizations">Diocesan Organizations &amp; Commissions</option>
+                <option value="schools">Educational Institutions</option>
+                <option value="hospitals">Hospitals &amp; Healthcare Facilities</option>
+              </select>
+            </div>
+
+            <!-- Tag / Sub-type -->
+            <div class="mn-form-group">
+              <label class="mn-label" for="entryTag">Sub-category / Tag *</label>
+              <input type="text" id="entryTag" class="mn-input" placeholder="e.g. Youth Fellowship, University, Hospital..." required>
+            </div>
+
+            <!-- Name / Title -->
+            <div class="mn-form-group mn-form-group--full">
+              <label class="mn-label" for="entryName">Name / Title of Institution or Ministry *</label>
+              <input type="text" id="entryName" class="mn-input" placeholder="e.g. Episcopal Youth Movement (EYM)" required>
+            </div>
+
+            <!-- Description / Mission -->
+            <div class="mn-form-group mn-form-group--full">
+              <label class="mn-label" for="entryDesc">Description &amp; Purpose Statement *</label>
+              <textarea id="entryDesc" class="mn-textarea" placeholder="Enter detailed description..." required></textarea>
+            </div>
+
+            <!-- Location / Address -->
+            <div class="mn-form-group mn-form-group--full">
+              <label class="mn-label" for="entryAddress">Address / Location</label>
+              <input type="text" id="entryAddress" class="mn-input" placeholder="e.g. Cathedral Heights, 275 E. Rodriguez Sr. Ave, Quezon City">
+            </div>
+
+            <!-- Phone -->
+            <div class="mn-form-group">
+              <label class="mn-label" for="entryPhone">Contact Phone Number</label>
+              <input type="text" id="entryPhone" class="mn-input" placeholder="e.g. (+63 2) 8722-6180">
+            </div>
+
+            <!-- Email -->
+            <div class="mn-form-group">
+              <label class="mn-label" for="entryEmail">Contact Email Address</label>
+              <input type="email" id="entryEmail" class="mn-input" placeholder="e.g. youth@ecphilippines.org">
+            </div>
+
+            <!-- Website -->
+            <div class="mn-form-group mn-form-group--full">
+              <label class="mn-label" for="entryWebsite">Website Link URL</label>
+              <input type="url" id="entryWebsite" class="mn-input" placeholder="e.g. https://ecphilippines.org/ministries/eym">
+            </div>
+
+          </div>
+
+          <div class="mn-actions">
+            <button type="reset" class="usr-btn-secondary" style="background:#2B0D14; color:#FFF; border:none; padding:12px 24px; border-radius:999px; font-size:0.88rem; font-weight:600; cursor:pointer;">Clear Form</button>
+            <button type="submit" class="mn-btn-primary">+ Save Entry to Page</button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Published Entries Data Table Card -->
+      <div class="mn-card">
+        <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.4rem; font-weight:700; color:#2B0D14; margin:0 0 16px 0;" id="tableTitle">Published Diocesan Organizations</h3>
+        
+        <table class="mn-table">
+          <thead>
+            <tr>
+              <th>Title / Name</th>
+              <th>Category Tag</th>
+              <th>Contact Info</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="entriesTableBody">
+            <!-- Row 1 -->
+            <tr>
+              <td data-label="Title / Name"><strong>Episcopal Youth Movement (EYM)</strong><br><span style="font-size:0.76rem; color:#665659;">Official youth arm of the Episcopal Church...</span></td>
+              <td data-label="Category Tag"><span class="mn-badge mn-badge--gold">Youth Fellowship</span></td>
+              <td data-label="Contact Info">Phone: (+63 2) 8722-6180<br>Email: youth@ecphilippines.org</td>
+              <td data-label="Actions">
+                <div class="mn-action-btns">
+                  <button class="mn-icon-btn btn-edit" title="Edit Entry" onclick="alert('Edit entry');"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="mn-icon-btn mn-icon-btn--danger btn-delete" title="Delete Entry" onclick="alert('Delete entry');"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <!-- Row 2 -->
+            <tr>
+              <td data-label="Title / Name"><strong>Episcopal Church Women (ECW)</strong><br><span style="font-size:0.76rem; color:#665659;">Empowers women across all archdeaconries...</span></td>
+              <td data-label="Category Tag"><span class="mn-badge mn-badge--red">Women's Ministry</span></td>
+              <td data-label="Contact Info">Phone: (+63 2) 8722-6181<br>Email: ecw@ecphilippines.org</td>
+              <td data-label="Actions">
+                <div class="mn-action-btns">
+                  <button class="mn-icon-btn btn-edit" title="Edit Entry" onclick="alert('Edit entry');"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="mn-icon-btn mn-icon-btn--danger btn-delete" title="Delete Entry" onclick="alert('Delete entry');"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <!-- Row 3 -->
+            <tr>
+              <td data-label="Title / Name"><strong>Brotherhood of St. Andrew (BSA)</strong><br><span style="font-size:0.76rem; color:#665659;">Lay fellowship dedicated to bringing men...</span></td>
+              <td data-label="Category Tag"><span class="mn-badge mn-badge--blue">Men's Ministry</span></td>
+              <td data-label="Contact Info">Phone: (+63 2) 8722-6182<br>Email: bsa@ecphilippines.org</td>
+              <td data-label="Actions">
+                <div class="mn-action-btns">
+                  <button class="mn-icon-btn btn-edit" title="Edit Entry" onclick="alert('Edit entry');"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="mn-icon-btn mn-icon-btn--danger btn-delete" title="Delete Entry" onclick="alert('Delete entry');"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="sidebar.js"></script>
+  <script>
+    function switchCategory(cat, btn) {
+      var btns = document.querySelectorAll('.mn-tab-btn');
+      btns.forEach(function(b) { b.classList.remove('mn-tab-btn--active'); });
+      btn.classList.add('mn-tab-btn--active');
+
+      document.getElementById('entryCategory').value = cat;
+      handleCategoryChange(cat);
+    }
+
+    function handleCategoryChange(cat) {
+      if (cat === 'organizations') {
+        document.getElementById('formTitle').textContent = 'Add New Diocesan Organization';
+        document.getElementById('tableTitle').textContent = 'Published Diocesan Organizations';
+      } else if (cat === 'schools') {
+        document.getElementById('formTitle').textContent = 'Add New Educational Institution';
+        document.getElementById('tableTitle').textContent = 'Published Educational Institutions';
+      } else if (cat === 'hospitals') {
+        document.getElementById('formTitle').textContent = 'Add New Hospital / Healthcare Facility';
+        document.getElementById('tableTitle').textContent = 'Published Hospitals & Healthcare Facilities';
+      }
+    }
+
+    function handleSaveEntry() {
+      var name = document.getElementById('entryName').value;
+      alert('Entry "' + name + '" saved successfully!');
+      document.getElementById('ministryForm').reset();
+    }
+  </script>
+</body>
+
+</html>

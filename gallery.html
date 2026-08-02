@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Gallery — Episcopal Diocese of Central Philippines</title>
+  <meta name="description"
+    content="Explore photographs documenting the worship, conventions, outreach programs, youth ministries, and community life of the Episcopal Diocese of Central Philippines.">
+  <meta name="keywords"
+    content="Photo Gallery, Episcopal Diocese, Central Philippines, ECP, Church Photos, Diocesan Events, Ministries">
+  <meta property="og:title" content="Photo Gallery — Episcopal Diocese of Central Philippines">
+  <meta property="og:description"
+    content="Documenting the life, worship, and mission of the Episcopal Diocese of Central Philippines.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="ecp-nav">
+    <div class="ecp-nav__inner">
+      <a href="index.html" class="ecp-brand">
+        <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-brand__seal">
+        <span class="ecp-brand__text">
+          <span class="ecp-brand__name">Episcopal Diocese of<br>Central Philippines</span>
+        </span>
+      </a>
+
+      <button class="ecp-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="ecp-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="ecp-menu" id="ecp-menu">
+        <ul class="ecp-menu__list">
+          <li class="ecp-menu__item">
+            <a href="index.html" class="ecp-menu__link ecp-menu__link--active">Home</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              About Us <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="history.html" class="ecp-dropdown__link">History of the Diocese</a></li>
+              <li><a href="vision_mission.html" class="ecp-dropdown__link">Vision and Mission</a></li>
+              <li><a href="bishop.html" class="ecp-dropdown__link">Bishop's Profile</a></li>
+              <li><a href="bishop_succession.html" class="ecp-dropdown__link">Succession of Bishops</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="churches.html" class="ecp-menu__link">Churches</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              Announcements <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="news.html" class="ecp-dropdown__link">News</a></li>
+              <li><a href="events.html" class="ecp-dropdown__link">Events</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="ministries.html" class="ecp-menu__link">Ministries &amp; Programs</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              Resources <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="constitution_canons.html" class="ecp-dropdown__link">ECP Constitution and Canons</a></li>
+              <li><a href="catechism.html" class="ecp-dropdown__link">Catechism</a></li>
+              <li><a href="#" class="ecp-dropdown__link">Downloadable Forms</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="gallery.html" class="ecp-menu__link">Gallery</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--cta">
+            <a href="contact.html" class="ecp-btn">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main id="main-content">
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="gy-hero" aria-label="Gallery header">
+      <div class="gy-hero__bg" style="background-image: url('vision_mission_hero.png');" aria-hidden="true">
+        <div class="gy-hero__overlay" aria-hidden="true"></div>
+      </div>
+      <div class="gy-hero__inner">
+        <nav class="gy-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">Gallery</li>
+          </ol>
+        </nav>
+        <p class="gy-hero__eyebrow">Visual Archives</p>
+        <h1 class="gy-hero__title">Diocesan Photo Gallery</h1>
+        <p class="gy-hero__subtitle">Documenting the life, worship, outreach, and fellowship of the Episcopal Diocese of
+          Central Philippines.</p>
+      </div>
+    </section>
+
+    <!-- ===== ALBUM NAVIGATION & GALLERY CONTROLS ===== -->
+    <section class="gy-nav-section" aria-label="Gallery album filters">
+      <div class="gy-nav-section__inner">
+
+        <!-- Filter Tabs Bar -->
+        <div class="gy-filter-bar" role="tablist" aria-label="Photo album categories">
+          <button class="gy-tab gy-tab--active" role="tab" aria-selected="true" data-album="all">
+            <span>All Photos</span>
+            <span class="gy-tab__badge" id="count-all">12</span>
+          </button>
+          <button class="gy-tab" role="tab" aria-selected="false" data-album="conventions">
+            <span>Diocesan Conventions</span>
+            <span class="gy-tab__badge" id="count-conventions">3</span>
+          </button>
+          <button class="gy-tab" role="tab" aria-selected="false" data-album="worship">
+            <span>Worship &amp; Liturgy</span>
+            <span class="gy-tab__badge" id="count-worship">3</span>
+          </button>
+          <button class="gy-tab" role="tab" aria-selected="false" data-album="outreach">
+            <span>Outreach &amp; Service</span>
+            <span class="gy-tab__badge" id="count-outreach">2</span>
+          </button>
+          <button class="gy-tab" role="tab" aria-selected="false" data-album="youth">
+            <span>Youth &amp; Education</span>
+            <span class="gy-tab__badge" id="count-youth">2</span>
+          </button>
+          <button class="gy-tab" role="tab" aria-selected="false" data-album="parish">
+            <span>Parish Life</span>
+            <span class="gy-tab__badge" id="count-parish">2</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== ALBUMS FEATURED CARDS SECTION ===== -->
+    <section class="gy-albums-section" id="albumsOverviewSection" aria-labelledby="albumsHeading">
+      <div class="gy-albums-section__inner">
+        <div class="gy-section-header">
+          <div>
+            <p class="gy-label">Featured Collections</p>
+            <h2 class="gy-heading" id="albumsHeading">Photo Albums</h2>
+          </div>
+          <p class="gy-section-sub">Select an album below or use the filter tabs above to browse specific photographic
+            archives.</p>
+        </div>
+
+        <div class="gy-albums-grid">
+
+          <!-- Album 1: Conventions -->
+          <article class="gy-album-card" data-target-album="conventions">
+            <div class="gy-album-card__cover">
+              <img src="gallery_convention.png" alt="Diocesan Conventions album cover" class="gy-album-card__img"
+                loading="lazy">
+              <div class="gy-album-card__badge">3 Photos</div>
+            </div>
+            <div class="gy-album-card__info">
+              <span class="gy-album-card__category">Diocesan Governance</span>
+              <h3 class="gy-album-card__title">Annual Diocesan Conventions</h3>
+              <p class="gy-album-card__desc">Highlights and official proceedings from the annual gathering of delegates,
+                clergy, and diocesan leadership.</p>
+              <span class="gy-album-card__action">Browse Album &rarr;</span>
+            </div>
+          </article>
+
+          <!-- Album 2: Worship -->
+          <article class="gy-album-card" data-target-album="worship">
+            <div class="gy-album-card__cover">
+              <img src="gallery_worship.png" alt="Worship and Liturgy album cover" class="gy-album-card__img"
+                loading="lazy">
+              <div class="gy-album-card__badge">3 Photos</div>
+            </div>
+            <div class="gy-album-card__info">
+              <span class="gy-album-card__category">Liturgical Life</span>
+              <h3 class="gy-album-card__title">Worship &amp; Sacred Celebrations</h3>
+              <p class="gy-album-card__desc">Solemn Eucharist celebrations, consecrations, feast days, and liturgical
+                rites across Central Philippines.</p>
+              <span class="gy-album-card__action">Browse Album &rarr;</span>
+            </div>
+          </article>
+
+          <!-- Album 3: Outreach -->
+          <article class="gy-album-card" data-target-album="outreach">
+            <div class="gy-album-card__cover">
+              <img src="gallery_outreach.png" alt="Outreach and Service album cover" class="gy-album-card__img"
+                loading="lazy">
+              <div class="gy-album-card__badge">2 Photos</div>
+            </div>
+            <div class="gy-album-card__info">
+              <span class="gy-album-card__category">Community Service</span>
+              <h3 class="gy-album-card__title">Outreach &amp; Medical Missions</h3>
+              <p class="gy-album-card__desc">Community health missions, relief work, and compassionate service to rural
+                and underserved villages.</p>
+              <span class="gy-album-card__action">Browse Album &rarr;</span>
+            </div>
+          </article>
+
+          <!-- Album 4: Youth -->
+          <article class="gy-album-card" data-target-album="youth">
+            <div class="gy-album-card__cover">
+              <img src="gallery_youth.png" alt="Youth and Education album cover" class="gy-album-card__img"
+                loading="lazy">
+              <div class="gy-album-card__badge">2 Photos</div>
+            </div>
+            <div class="gy-album-card__info">
+              <span class="gy-album-card__category">Youth Ministry</span>
+              <h3 class="gy-album-card__title">Youth Fellowship &amp; Formation</h3>
+              <p class="gy-album-card__desc">Youth camps, leadership conferences, Bible studies, and vibrant gatherings
+                of young Episcopalians.</p>
+              <span class="gy-album-card__action">Browse Album &rarr;</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PHOTO GRID SECTION ===== -->
+    <section class="gy-photos-section" id="photosGridSection" aria-labelledby="photosHeading">
+      <div class="gy-photos-section__inner">
+        <div class="gy-section-header gy-section-header--split">
+          <div>
+            <p class="gy-label" id="currentAlbumLabel">All Photographs</p>
+            <h2 class="gy-heading" id="photosHeading">Diocesan Image Archive</h2>
+          </div>
+          <div class="gy-count-status">
+            Showing <span id="visibleCount">12</span> of <span id="totalCount">12</span> photographs
+          </div>
+        </div>
+
+        <!-- Main Photo Grid -->
+        <div class="gy-grid" id="galleryGrid">
+
+          <!-- Item 1 (Conventions) -->
+          <figure class="gy-card gy-animate" data-album="conventions" data-id="1">
+            <div class="gy-card__img-wrap">
+              <img src="gallery_convention.png" alt="Delegates assembled at the 45th Annual Diocesan Convention"
+                class="gy-card__img" loading="lazy">
+              <div class="gy-card__overlay">
+                <button class="gy-card__zoom-btn" aria-label="Enlarge photo: 45th Annual Diocesan Convention">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </button>
+              </div>
+              <span class="gy-card__tag">Diocesan Conventions</span>
+            </div>
+            <figcaption class="gy-card__caption">
+              <h3 class="gy-card__title">45th Annual Diocesan Convention</h3>
+              <p class="gy-card__meta">
+                <span>Nov 14, 2025</span> &bull; <span>Cathedral Auditorium, Iloilo</span>
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Item 2 (Worship) -->
+          <figure class="gy-card gy-animate" data-album="worship" data-id="2">
+            <div class="gy-card__img-wrap">
+              <img src="gallery_worship.png" alt="Easter Sunday Solemn High Mass celebration" class="gy-card__img"
+                loading="lazy">
+              <div class="gy-card__overlay">
+                <button class="gy-card__zoom-btn" aria-label="Enlarge photo: Easter Sunday Solemn High Mass">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </button>
+              </div>
+              <span class="gy-card__tag">Worship &amp; Liturgy</span>
+            </div>
+            <figcaption class="gy-card__caption">
+              <h3 class="gy-card__title">Easter Sunday Solemn High Mass</h3>
+              <p class="gy-card__meta">
+                <span>Apr 20, 2025</span> &bull; <span>Cathedral of the Resurrection</span>
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Item 3 (Outreach) -->
+          <figure class="gy-card gy-animate" data-album="outreach" data-id="3">
+            <div class="gy-card__img-wrap">
+              <img src="gallery_outreach.png" alt="Diocesan Community Health & Medical Outreach Mission"
+                class="gy-card__img" loading="lazy">
+              <div class="gy-card__overlay">
+                <button class="gy-card__zoom-btn" aria-label="Enlarge photo: Community Health & Medical Outreach">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </button>
+              </div>
+              <span class="gy-card__tag">Outreach &amp; Service</span>
+            </div>
+            <figcaption class="gy-card__caption">
+              <h3 class="gy-card__title">Community Health &amp; Medical Mission</h3>
+              <p class="gy-card__meta">
+                <span>Oct 08, 2025</span> &bull; <span>Barangay San Jose, Iloilo</span>
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Item 4 (Youth) -->
+          <figure class="gy-card gy-animate" data-album="youth" data-id="4">
+            <div class="gy-card__img-wrap">
+              <img src="gallery_youth.png" alt="Episcopal Youth Fellowship Summer Camp Gathering" class="gy-card__img"
+                loading="lazy">
+              <div class="gy-card__overlay">
+                <button class="gy-card__zoom-btn" aria-label="Enlarge photo: Youth Fellowship Praise Gathering">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </button>
+              </div>
+              <span class="gy-card__tag">Youth &amp; Education</span>
+            </div>
+            <figcaption class="gy-card__caption">
+              <h3 class="gy-card__title">Youth Fellowship Praise Gathering</h3>
+              <p class="gy-card__meta">
+                <span>May 24, 2025</span> &bull; <span>Camp Allen, Central Philippines</span>
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Item 5 (Bishop Ceremony / Worship) -->
+          <figure class="gy-card gy-animate" data-album="worship" data-id="5">
+            <div class="gy-card__img-wrap">
+              <img src="bishop_ceremony.png" alt="Consecration Ceremony of the Diocesan Bishop" class="gy-card__img"
+                loading="lazy">
+              <div class="gy-card__overlay">
+                <button class="gy-card__zoom-btn" aria-label="Enlarge photo: Consecration of the Diocesan Bishop">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </button>
+              </div>
+              <span class="gy-card__tag">Worship &amp; Liturgy</span>
+            </div>
+            <figcaption class="gy-card__caption">
+              <h3 class="gy-card__title">Consecration of the Diocesan Bishop</h3>
+              <p class="gy-card__meta">
+                <span>Feb 12, 2018</span> &bull; <span>Cathedral of the Resurrection</span>
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Item 6 (Conventions) -->
+          <figure class="gy-card gy-animate" data-album="conventions" data-id="6">
+            <div class="gy-card__img-wrap">
+              <img src="hero2.png" alt="Opening Processional at Diocesan Synod" class="gy-card__img" loading="lazy">
+              <div class="gy-card__overlay">
+                <button class="gy-card__zoom-btn" aria-label="Enlarge photo: Opening Synod Processional">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </button>
+              </div>
+              <span class="gy-card__tag">Diocesan Conventions</span>
+            </div>
+            <figcaption class="gy-card__caption">
+              <h3 class="gy-card__title">Opening Synod Processional</h3>
+              <p class="gy-card__meta">
+                <span>Nov 12, 2025</span> &bull; <span>Diocesan Center Auditorium</span>
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Item 7 (Parish) -->
+          <figure class="gy-card gy-animate" data-album="parish" data-id="7">
+            <div class="gy-card__img-wrap">
+              <img src="hero3.png" alt="Parish Patronal Festival Celebration" class="gy-card__img" loading="lazy">
+              <div class="gy-card__overlay">
+                <button class="gy-card__zoom-btn" aria-label="Enlarge photo: Patronal Fiesta Service">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </button>
+              </div>
+              <span class="gy-card__tag">Parish Life</span>
+            </div>
+            <figcaption class="gy-card__caption">
+              <h3 class="gy-card__title">Patronal Fiesta Service &amp; Fellowship</h3>
+              <p class="gy-card__meta">
+                <span>Aug 15, 2025</span> &bull; <span>St. Mary Parish, Iloilo</span>
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Item 8 (Parish) -->
+          <figure class="gy-card gy-animate" data-album="parish" data-id="8">
+            <div class="gy-card__img-wrap">
+              <img src="hero4.png" alt="Confirmation Class Liturgy and Blessing" class="gy-card__img" loading="lazy">
+              <div class="gy-card__overlay">
+                <button class="gy-card__zoom-btn" aria-label="Enlarge photo: Diocesan Confirmation Service">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </button>
+              </div>
+              <span class="gy-card__tag">Parish Life</span>
+            </div>
+            <figcaption class="gy-card__caption">
+              <h3 class="gy-card__title">Diocesan Confirmation Service</h3>
+              <p class="gy-card__meta">
+                <span>Jul 27, 2025</span> &bull; <span>Episcopal Church of the Epiphany</span>
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Item 9 (Outreach) -->
+          <figure class="gy-card gy-animate" data-album="outreach" data-id="9">
+            <div class="gy-card__img-wrap">
+              <img src="hero5.png" alt="Disaster Relief and Care Package Distribution" class="gy-card__img"
+                loading="lazy">
+              <div class="gy-card__overlay">
+                <button class="gy-card__zoom-btn" aria-label="Enlarge photo: Typhoo Relief Mission">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </button>
+              </div>
+              <span class="gy-card__tag">Outreach &amp; Service</span>
+            </div>
+            <figcaption class="gy-card__caption">
+              <h3 class="gy-card__title">Typhoon Relief &amp; Food Distribution</h3>
+              <p class="gy-card__meta">
+                <span>Sep 18, 2025</span> &bull; <span>Coastal Missions, Antique</span>
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Item 10 (Conventions) -->
+          <figure class="gy-card gy-animate" data-album="conventions" data-id="10">
+            <div class="gy-card__img-wrap">
+              <img src="succession_hero.png" alt="Diocesan Portrait Gallery Unveiling" class="gy-card__img"
+                loading="lazy">
+              <div class="gy-card__overlay">
+                <button class="gy-card__zoom-btn" aria-label="Enlarge photo: Diocesan Historical Archives Exhibition">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </button>
+              </div>
+              <span class="gy-card__tag">Diocesan Conventions</span>
+            </div>
+            <figcaption class="gy-card__caption">
+              <h3 class="gy-card__title">Diocesan Archives Exhibition</h3>
+              <p class="gy-card__meta">
+                <span>Dec 02, 2025</span> &bull; <span>Diocesan Heritage Hall</span>
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Item 11 (Worship) -->
+          <figure class="gy-card gy-animate" data-album="worship" data-id="11">
+            <div class="gy-card__img-wrap">
+              <img src="bishop_hero.png" alt="Cathedral Altar Chancel during Evensong" class="gy-card__img"
+                loading="lazy">
+              <div class="gy-card__overlay">
+                <button class="gy-card__zoom-btn" aria-label="Enlarge photo: Choral Evensong at Cathedral">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </button>
+              </div>
+              <span class="gy-card__tag">Worship &amp; Liturgy</span>
+            </div>
+            <figcaption class="gy-card__caption">
+              <h3 class="gy-card__title">Choral Evensong &amp; Candlelight Service</h3>
+              <p class="gy-card__meta">
+                <span>Nov 30, 2025</span> &bull; <span>Cathedral Nave</span>
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Item 12 (Youth) -->
+          <figure class="gy-card gy-animate" data-album="youth" data-id="12">
+            <div class="gy-card__img-wrap">
+              <img src="hero1.png" alt="Episcopal Diocesan Youth Leadership Workshop" class="gy-card__img"
+                loading="lazy">
+              <div class="gy-card__overlay">
+                <button class="gy-card__zoom-btn" aria-label="Enlarge photo: Youth Discipleship Workshop">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                </button>
+              </div>
+              <span class="gy-card__tag">Youth &amp; Education</span>
+            </div>
+            <figcaption class="gy-card__caption">
+              <h3 class="gy-card__title">Youth Discipleship &amp; Leadership Workshop</h3>
+              <p class="gy-card__meta">
+                <span>Jun 15, 2025</span> &bull; <span>Holy Trinity Parish Center</span>
+              </p>
+            </figcaption>
+          </figure>
+
+        </div>
+        <!-- /.gy-grid -->
+
+        <!-- Empty state container (hidden by default) -->
+        <div class="gy-empty-state" id="emptyState" hidden>
+          <div class="gy-empty-state__icon" aria-hidden="true">📷</div>
+          <h3 class="gy-empty-state__title">No photographs in this album yet</h3>
+          <p class="gy-empty-state__desc">We are continuously updating our gallery archives. Please check back soon or
+            view all photographs.</p>
+          <button class="gy-empty-state__btn" id="resetFilterBtn">View All Photos</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== LIGHTBOX MODAL ===== -->
+    <div class="gy-lightbox" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image detail modal" hidden>
+      <div class="gy-lightbox__backdrop" id="lightboxBackdrop"></div>
+      <div class="gy-lightbox__dialog">
+
+        <!-- Close button -->
+        <button class="gy-lightbox__close" id="lightboxClose" aria-label="Close photo viewer">&times;</button>
+
+        <!-- Nav Previous -->
+        <button class="gy-lightbox__nav gy-lightbox__nav--prev" id="lightboxPrev" aria-label="Previous photograph">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+
+        <!-- Content Area -->
+        <div class="gy-lightbox__content">
+          <div class="gy-lightbox__stage">
+            <img src="" alt="" id="lightboxImg" class="gy-lightbox__img">
+          </div>
+          <div class="gy-lightbox__info">
+            <div class="gy-lightbox__header">
+              <span class="gy-lightbox__tag" id="lightboxTag">Category Tag</span>
+              <h3 class="gy-lightbox__title" id="lightboxTitle">Photo Title</h3>
+            </div>
+            <p class="gy-lightbox__meta" id="lightboxMeta">Date &bull; Location</p>
+            <p class="gy-lightbox__counter" id="lightboxCounter">Photo 1 of 12</p>
+          </div>
+        </div>
+
+        <!-- Nav Next -->
+        <button class="gy-lightbox__nav gy-lightbox__nav--next" id="lightboxNext" aria-label="Next photograph">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="ecp-footer">
+    <div class="ecp-footer__top">
+      <div class="ecp-footer__inner">
+        <div class="ecp-footer__brand">
+          <a href="index.html" class="ecp-footer__logo">
+            <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-footer__seal">
+            <span class="ecp-footer__name">Episcopal Diocese of<br>Central Philippines</span>
+          </a>
+          <p class="ecp-footer__tagline">A community of faith serving Central Philippines.</p>
+          <a href="#" class="ecp-social" aria-label="Visit our Facebook page" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" class="ecp-social__icon" aria-hidden="true">
+              <path
+                d="M15.12 8.5H13V7c0-.69.46-.85.78-.85h1.3V4.02L13.1 4C10.9 4 10 5.6 10 7.13V8.5H8.5v2.4H10V20h3v-9.1h1.94l.3-2.4z" />
+            </svg>
+            <span class="ecp-social__label">Facebook</span>
+          </a>
+        </div>
+        <div class="ecp-footer__col">
+          <h4 class="ecp-footer__heading">Quick Links</h4>
+          <ul class="ecp-footer__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Churches</a></li>
+            <li><a href="#">Announcements</a></li>
+            <li><a href="#">Ministries &amp; Programs</a></li>
+            <li><a href="#">Resources</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="ecp-footer__col">
+          <h4 class="ecp-footer__heading">Contact</h4>
+          <ul class="ecp-footer__contact">
+            <li>
+              <svg viewBox="0 0 24 24" class="ecp-footer__icon" aria-hidden="true">
+                <path
+                  d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+              </svg>
+              <span>Diocesan Office Address, Iloilo City, Philippines</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" class="ecp-footer__icon" aria-hidden="true">
+                <path
+                  d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.9 21 3 12.1 3 1c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z" />
+              </svg>
+              <span>(033) 000-0000</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" class="ecp-footer__icon" aria-hidden="true">
+                <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2-8 6-8-6z" />
+              </svg>
+              <span>info@edcp.example.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="ecp-footer__bottom">
+      <p>&copy; <span id="ecp-year"></span> Episcopal Diocese of Central Philippines. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="navbar.js"></script>
+  <script src="footer.js"></script>
+  <script src="gallery.js"></script>
+</body>
+
+</html>

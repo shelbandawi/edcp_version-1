@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="The official Constitution and Canons of the Episcopal Church in the Philippines, as amended by the 12th Provincial Synod (2024). Downloadable governance documents and ecclesiastical laws.">
+  <meta name="keywords"
+    content="ECP Constitution, Canons, Episcopal Church in the Philippines, Ecclesiastical Law, Provincial Synod, Governance, Anglican Law">
+  <meta property="og:title" content="ECP Constitution &amp; Canons — Episcopal Diocese of Central Philippines">
+  <meta property="og:description"
+    content="Read and download the official Constitution and Canons of the Episcopal Church in the Philippines.">
+  <meta property="og:type" content="website">
+
+  <title>ECP Constitution &amp; Canons — Episcopal Diocese of Central Philippines</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Shared Component Styles -->
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="footer.css">
+
+  <!-- Page Specific Styles -->
+  <link rel="stylesheet" href="constitution_canons.css">
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <header class="ecp-nav">
+    <div class="ecp-nav__inner">
+      <a href="index.html" class="ecp-brand">
+        <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-brand__seal">
+        <span class="ecp-brand__text">
+          <span class="ecp-brand__name">Episcopal Diocese of<br>Central Philippines</span>
+        </span>
+      </a>
+
+      <button class="ecp-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="ecp-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="ecp-menu" id="ecp-menu">
+        <ul class="ecp-menu__list">
+          <li class="ecp-menu__item">
+            <a href="index.html" class="ecp-menu__link">Home</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              About Us <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="history.html" class="ecp-dropdown__link">History of the Diocese</a></li>
+              <li><a href="vision_mission.html" class="ecp-dropdown__link">Vision and Mission</a></li>
+              <li><a href="bishop.html" class="ecp-dropdown__link">Bishop's Profile</a></li>
+              <li><a href="bishop_succession.html" class="ecp-dropdown__link">Succession of Bishops</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="churches.html" class="ecp-menu__link">Churches</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              Announcements <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="news.html" class="ecp-dropdown__link">News</a></li>
+              <li><a href="events.html" class="ecp-dropdown__link">Events</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="ministries.html" class="ecp-menu__link">Ministries &amp; Programs</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown ecp-menu__link--active" aria-expanded="false">
+              Resources <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="constitution_canons.html" class="ecp-dropdown__link ecp-dropdown__link--active">ECP Constitution and Canons</a></li>
+              <li><a href="catechism.html" class="ecp-dropdown__link">Catechism</a></li>
+              <li><a href="#" class="ecp-dropdown__link">Downloadable Forms</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="gallery.html" class="ecp-menu__link">Gallery</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--cta">
+            <a href="contact.html" class="ecp-btn">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main id="main-content">
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="cc-hero" aria-label="Page Header">
+      <div class="cc-hero__bg" style="background-image: url('succession_hero.png');" aria-hidden="true">
+        <div class="cc-hero__overlay" aria-hidden="true"></div>
+      </div>
+      <div class="cc-hero__inner">
+        <nav class="cc-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-hidden="true">›</li>
+            <li><a href="#">Resources</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">Constitution &amp; Canons</li>
+          </ol>
+        </nav>
+        <p class="cc-hero__eyebrow">Official Ecclesiastical Governance &amp; Law</p>
+        <h1 class="cc-hero__title">ECP Constitution and Canons</h1>
+        <p class="cc-hero__subtitle">
+          The supreme governing documents, articles of faith, structure, and canonical regulations of the Episcopal Church in the Philippines — <em>As amended by the 12th Provincial Synod (2024)</em>.
+        </p>
+
+        <!-- Action Download Bar -->
+        <div class="cc-hero__actions">
+          <button id="downloadPdfBtn" class="cc-btn cc-btn--primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download PDF File
+          </button>
+          <button id="downloadTxtBtn" class="cc-btn cc-btn--secondary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Download Text Version
+          </button>
+          <button id="printDocBtn" class="cc-btn cc-btn--ghost">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print Document
+          </button>
+        </div>
+
+        <!-- Quick Info Ribbon -->
+        <div class="cc-hero__meta">
+          <div class="cc-meta-item">
+            <strong>Original Enactment:</strong> 1990 Provincial Synod
+          </div>
+          <span class="cc-meta-dot">&bull;</span>
+          <div class="cc-meta-item">
+            <strong>Latest Revision:</strong> 12th Provincial Synod (October 2024)
+          </div>
+          <span class="cc-meta-dot">&bull;</span>
+          <div class="cc-meta-item">
+            <strong>Jurisdiction:</strong> Province of the Episcopal Church in the Philippines
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TOOLBAR & SEARCH SECTION ===== -->
+    <section class="cc-toolbar" aria-label="Document Controls & Search">
+      <div class="cc-toolbar__inner">
+        <div class="cc-search-box">
+          <svg viewBox="0 0 24 24" class="cc-search-icon" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="ccSearchInput" class="cc-search-input" placeholder="Search by Article, Canon, or keyword (e.g. Synod, Prime Bishop, Standing Committee)..." aria-label="Search Constitution and Canons">
+          <button id="clearSearchBtn" class="cc-search-clear" title="Clear search" hidden>&times;</button>
+        </div>
+        <div class="cc-search-status" id="searchStatus">
+          Showing complete Constitution &amp; Canons text
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DOCUMENT CONTAINER (TOC SIDEBAR + MAIN READABLE CONTENT) ===== -->
+    <section class="cc-main-section">
+      <div class="cc-container">
+
+        <!-- Table of Contents Sidebar -->
+        <aside class="cc-toc-sidebar" aria-label="Table of Contents">
+          <div class="cc-toc-card">
+            <h3 class="cc-toc-title">Document Contents</h3>
+            
+            <nav class="cc-toc-nav">
+              <a href="#sec-preamble" class="cc-toc-link cc-toc-link--active">Preamble</a>
+              
+              <div class="cc-toc-group">
+                <span class="cc-toc-group-title">The Constitution</span>
+                <a href="#art-1" class="cc-toc-link">Art. I — Church Province</a>
+                <a href="#art-2" class="cc-toc-link">Art. II — The Ministry</a>
+                <a href="#art-3" class="cc-toc-link">Art. III — Provincial Synod</a>
+                <a href="#art-4" class="cc-toc-link">Art. IV — Prime Bishop</a>
+                <a href="#art-5" class="cc-toc-link">Art. V — Bishops</a>
+                <a href="#art-6" class="cc-toc-link">Art. VI — Executive Council</a>
+                <a href="#art-7" class="cc-toc-link">Art. VII — Dioceses &amp; Mission Areas</a>
+                <a href="#art-8" class="cc-toc-link">Art. VIII — Relations &amp; Jurisdictions</a>
+                <a href="#art-9" class="cc-toc-link">Art. IX — Incorporation</a>
+                <a href="#art-10" class="cc-toc-link">Art. X — Amendments</a>
+                <a href="#art-11" class="cc-toc-link">Art. XI — Transitional Provisions</a>
+              </div>
+
+              <div class="cc-toc-group">
+                <span class="cc-toc-group-title">The Canons</span>
+                <a href="#title-1" class="cc-toc-link">Title I — Organization &amp; Admin</a>
+                <a href="#title-2" class="cc-toc-link">Title II — Worship &amp; Laity</a>
+                <a href="#title-3" class="cc-toc-link">Title III — The Ministry &amp; Lay Roles</a>
+                <a href="#title-4" class="cc-toc-link">Title IV — Ecclesiastical Discipline</a>
+                <a href="#title-5" class="cc-toc-link">Title V — Canonical Amendments</a>
+              </div>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Main Document Reader -->
+        <article class="cc-content-body" id="documentBody">
+
+          <!-- PREAMBLE -->
+          <div class="cc-section-block" id="sec-preamble">
+            <div class="cc-block-header">
+              <span class="cc-badge cc-badge--gold">Foundational Declaration</span>
+              <h2 class="cc-section-heading">PREAMBLE</h2>
+            </div>
+            <div class="cc-text-box">
+              <p class="cc-lead-para">
+                We, The Episcopal Church in the Philippines, declare our unanimous intention to be one Household of Faith, bound together by the common tradition of doctrine, discipline, and worship which we have most thankfully received from the Episcopal Church in the United States of America.
+              </p>
+              <p>
+                And as we intend unity in Faith and Order so also do we intend unity in Ministry; in the proclamation of the Gospel of Christ, and in the celebration of the Sacraments of the New Covenant. And that this ministry may be more effectively and appropriately realized as our good inheritance, we intend further to reserve to the several dioceses which shall now and in the future be established such a measure of pastoral indigenization and Episcopal initiatives shall serve to proclaim that the one Church is authentically the Church of each place in which it is established.
+              </p>
+              <p>
+                Thus united as one Church in Catholic Faith and Fellowship before our fellow Christians and before this nation, we seek that measure of pastoral diversity which will enable a more effective witness to the complex society we have been called to serve.
+              </p>
+            </div>
+          </div>
+
+          <!-- THE CONSTITUTION HEADER -->
+          <div class="cc-part-banner">
+            <h2 class="cc-part-title">THE CONSTITUTION</h2>
+            <p class="cc-part-sub">Fundamental Governance &amp; Polity of the Episcopal Church in the Philippines</p>
+          </div>
+
+          <!-- ARTICLE I -->
+          <div class="cc-section-block" id="art-1">
+            <h3 class="cc-article-heading">ARTICLE I. OF THE CHURCH PROVINCE</h3>
+            
+            <div class="cc-sec-item">
+              <h4>Section 1. Canonical Status &amp; Anglican Communion</h4>
+              <p>This Province of the Church, known as the Episcopal Church in the Philippines, otherwise known as the Philippine Episcopal Church, is a constituent member of the Anglican Communion, a Fellowship within the One, Holy, Catholic and Apostolic Church, of those duly constituted Dioceses, Provinces, and Regional Churches in communion with the See of Canterbury, upholding and propagating the historic Faith and Order as set forth in the Book of Common Prayer.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Section 2. Five Marks of Mission &amp; Purpose</h4>
+              <p>The purpose of the existence of this Church is to proclaim the good news of the Kingdom of God; to baptize, teach and nurture New Believers; to respond to the human needs by a loving service; to seek to transform unjust structures of society, to challenge violence of every kind and to pursue peace and reconciliation; and to strive to safeguard the integrity of creation and sustain and renew the life of the earth.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Section 3. Standards of Faith, Sacraments &amp; Discipline</h4>
+              <p>This Church accepts the following standards as setting forth its Faith, Teaching, Sacraments and Discipline:</p>
+              <ol type="a" class="cc-list">
+                <li><strong>The Holy Scriptures</strong> of the Old and New Testaments as containing all things necessary to salvation and as being the rule and final standard of faith;</li>
+                <li><strong>The Teaching and Practice</strong> of the early Church, including the decisions of the First Four General Councils;</li>
+                <li><strong>The Creeds:</strong> The Apostles’ Creed as the Baptismal symbol and the Nicene Creed as the sufficient statement of the Christian Faith;</li>
+                <li><strong>The Principles of Worship</strong> set out in the Book of Common Prayer authorized for use in this Church.</li>
+              </ol>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Section 4. Constituent Dioceses of the Province <span class="cc-amended-tag">(As amended in 2021 Synod)</span></h4>
+              <p>The Church of this Province shall consist of the following constituent dioceses and mission areas:</p>
+              <ul class="cc-list">
+                <li>(a) The Episcopal Diocese of Central Philippines</li>
+                <li>(b) The Episcopal Diocese of Northern Philippines</li>
+                <li>(c) The Episcopal Diocese of Southern Philippines</li>
+                <li>(d) The Episcopal Diocese of Northern Luzon</li>
+                <li>(e) The Episcopal Diocese of North Central Philippines</li>
+                <li>(f) The Episcopal Diocese of Santiago</li>
+                <li>(g) The Episcopal Diocese of Davao</li>
+                <li>(h) And any diocese or mission area, which may in future time be created in accordance with the provisions of the Constitution and Canons of the Provincial Synod of this Church. The boundaries of each constituent diocese and jurisdiction shall be defined by Canons; however, in no case shall the geographic extent of any two episcopal dioceses overlap.</li>
+              </ul>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Section 5. Seat of the Provincial Office &amp; Cathedral</h4>
+              <p>The Provincial Office and the Cathedral of the Prime Bishop of this Church are situated in Cathedral Heights, Quezon City.</p>
+            </div>
+          </div>
+
+          <!-- ARTICLE II -->
+          <div class="cc-section-block" id="art-2">
+            <h3 class="cc-article-heading">ARTICLE II. OF THE MINISTRY</h3>
+
+            <div class="cc-sec-item">
+              <h4>Section 1. Fourfold Ministry of the Church</h4>
+              <p>The ministry of this Church includes lay persons, bishops, priests and deacons.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Section 2. Oath of Conformity &amp; Registration</h4>
+              <p>Every Bishop, Priest, Deacon and Lay Person licensed to minister in a diocese, must accept and promise to obey the Constitution and Canons of this Province of the Church, as well as that of their respective canonical residence; must subscribe to the Oath of Conformity as provided by Canons; and be entered in the Diocesan List of Ministers, as well as in the Directory of Ministers under the safekeeping of the Provincial Office.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Section 3. Validity of Holy Orders</h4>
+              <p>No one shall be accepted as a lawful Bishop, Priest or Deacon in this Church or allowed to do any of the duties of these Orders unless ordained according to the Ordinal of this Province, or ordained by some other Church whose Orders are accepted by this Province as being of Episcopal Orders.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Section 4. Canonical Obedience</h4>
+              <p>Priests, Deacons and Lay Persons who receive authority to minister in any Diocese of this Province must promise obedience under the laws of the Church to their Diocesan Bishop and the Bishops of the Province must promise to respect and be guided by the pastoral leadership of the Prime Bishop.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Section 5. Liturgical Standard</h4>
+              <p>The Book of Common Prayer shall be used in all the dioceses and episcopal jurisdictions of this Church.</p>
+            </div>
+          </div>
+
+          <!-- ARTICLE III -->
+          <div class="cc-section-block" id="art-3">
+            <h3 class="cc-article-heading">ARTICLE III. OF THE PROVINCIAL SYNOD</h3>
+
+            <div class="cc-sec-item">
+              <h4>Section 1. Governing Body</h4>
+              <p>There shall be a unicameral Provincial Synod (<em>generally to be called simply the Synod</em>) which shall be the governing body of this Church and, subject to certain exceptions as provided in this Constitution, is the final authority in all matters affecting the life, order and canonical discipline of this Church.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Section 2. Synod Composition <span class="cc-amended-tag">(As amended in 2011 Synod)</span></h4>
+              <p>The Synod shall consist of Bishops and duly chosen Clerical and Lay Delegates from each of the constituent Dioceses or episcopal jurisdictions and representatives of national sectoral organizations. The Chairpersons of the various Commissions established by the Constitution and Canons of this Church, and Presidents of national organizations recognized to report to the Synod, shall be entitled ex-officio to all the rights and privileges of membership in the Synod except that of voting.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Section 3. Officers of the Synod</h4>
+              <p>The Officers of the Synod shall be as follows:</p>
+              <ol type="a" class="cc-list">
+                <li><strong>The President:</strong> The Prime Bishop;</li>
+                <li><strong>The Vice President:</strong> The most senior Diocesan Bishop in the order of consecration;</li>
+                <li><strong>The Treasurer:</strong> Elected by the Synod;</li>
+                <li><strong>The Secretary:</strong> Elected by the Synod;</li>
+                <li><strong>The Registrar:</strong> Elected by the Synod.</li>
+              </ol>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Section 4. Triennial Regular Synod &amp; Special Synod</h4>
+              <p>There shall be a regular Synod once in three years at such time and place as designated by the preceding Synod. Special Synod may be called at the discretion of the Prime Bishop, or upon request of the majority of Diocesan Bishops or Executive Council.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Section 5 &amp; 6. Quorum &amp; Voting Procedures</h4>
+              <p>The majority of Clerical and Lay Delegates present representing the majority of constituent Dioceses constitutes a quorum. Voting on theology or liturgy is conducted by three Orders (Bishops, Presbyters, Laity) requiring majority approval in all Orders.</p>
+            </div>
+          </div>
+
+          <!-- ARTICLE IV -->
+          <div class="cc-section-block" id="art-4">
+            <h3 class="cc-article-heading">ARTICLE IV. OF THE PRIME BISHOP</h3>
+            <div class="cc-sec-item">
+              <h4>Primatial Leadership &amp; Term</h4>
+              <p>The Prime Bishop is the Primate and Chief Pastor of the Episcopal Church in the Philippines, presiding over the Provincial Synod, Executive Council, and Council of Bishops, representing the Church in national and international ecumenical councils and the Anglican Communion.</p>
+            </div>
+          </div>
+
+          <!-- ARTICLE V -->
+          <div class="cc-section-block" id="art-5">
+            <h3 class="cc-article-heading">ARTICLE V. OF BISHOPS</h3>
+            <div class="cc-sec-item">
+              <h4>Qualifications, Consecration &amp; Jurisdiction <span class="cc-amended-tag">(As amended in 2021 Synod)</span></h4>
+              <p>Prescribes the rules for election of Diocesan Bishops, Coadjutor and Suffragan Bishops, canonical residence, minimum age, and compulsory retirement at age 65 (or up to 68 by action of Convention/Synod for mission strategy).</p>
+            </div>
+          </div>
+
+          <!-- ARTICLE VI -->
+          <div class="cc-section-block" id="art-6">
+            <h3 class="cc-article-heading">ARTICLE VI. OF THE EXECUTIVE COUNCIL</h3>
+            <div class="cc-sec-item">
+              <h4>Powers, Composition &amp; Board of Trustees</h4>
+              <p>The Executive Council executes programs adopted by Synod, manages national social and missionary work, acts as Board of Trustees of the incorporated Church, and manages financial assets and subsidies.</p>
+            </div>
+          </div>
+
+          <!-- ARTICLE VII -->
+          <div class="cc-section-block" id="art-7">
+            <h3 class="cc-article-heading">ARTICLE VII. OF DIOCESES AND MISSION AREAS</h3>
+            <div class="cc-sec-item">
+              <h4>Diocesan Canons &amp; Creation of New Dioceses <span class="cc-amended-tag">(As amended in 2024 Synod)</span></h4>
+              <p>Every constituent Diocese must acknowledge the authority of the Provincial Synod. Sets forth requirements for forming new Dioceses (minimum 12 licensed ministers, financial self-reliance, and Synod approval) and oversight of Mission Areas.</p>
+            </div>
+          </div>
+
+          <!-- ARTICLE VIII -->
+          <div class="cc-section-block" id="art-8">
+            <h3 class="cc-article-heading">ARTICLE VIII. OF RELATIONS BETWEEN PROVINCES &amp; DIOCESES</h3>
+            <div class="cc-sec-item">
+              <h4>Intra-Provincial &amp; Extra-Provincial Affairs <span class="cc-amended-tag">(As amended in 2024 Synod)</span></h4>
+              <p>Defines the jurisdiction of Synod regarding inter-diocesan relations, external partnerships with other Anglican provinces, and global ecumenical bodies.</p>
+            </div>
+          </div>
+
+          <!-- ARTICLE IX -->
+          <div class="cc-section-block" id="art-9">
+            <h3 class="cc-article-heading">ARTICLE IX. OF THE INCORPORATION OF THE CHURCH</h3>
+            <div class="cc-sec-item">
+              <h4>Civil Registration &amp; Property Trust <span class="cc-amended-tag">(As amended in 2024 Synod)</span></h4>
+              <p>Registered as a non-stock, non-profit religious society under Philippine law. Mandates that all corporate entities, school charters, and church properties hold real estate in trust for the Episcopal Church in the Philippines.</p>
+            </div>
+          </div>
+
+          <!-- ARTICLE X -->
+          <div class="cc-section-block" id="art-10">
+            <h3 class="cc-article-heading">ARTICLE X. OF AMENDMENTS</h3>
+            <div class="cc-sec-item">
+              <h4>Amendment Process</h4>
+              <p>Constitutional amendments require recommendation by the Commission on Constitution and Canons, approval by two-thirds of Synod, referral to Dioceses, and subsequent ratification at the next Provincial Synod.</p>
+            </div>
+          </div>
+
+          <!-- ARTICLE XI -->
+          <div class="cc-section-block" id="art-11">
+            <h3 class="cc-article-heading">ARTICLE XI. THE TRANSITIONAL PROVISIONS</h3>
+            <div class="cc-sec-item">
+              <h4>Autonomy &amp; Historical Succession</h4>
+              <p>Details the historical transition of the Episcopal Church in the Philippines from a missionary district of the Episcopal Church in the USA (ECUSA) to an autonomous Province of the Anglican Communion in 1990.</p>
+            </div>
+          </div>
+
+          <!-- THE CANONS HEADER -->
+          <div class="cc-part-banner cc-part-banner--canons" id="the-canons">
+            <h2 class="cc-part-title">THE CANONS</h2>
+            <p class="cc-part-sub">Ecclesiastical Laws &amp; Operational Regulations of the Province</p>
+          </div>
+
+          <!-- TITLE I CANONS -->
+          <div class="cc-section-block" id="title-1">
+            <div class="cc-block-header">
+              <span class="cc-badge cc-badge--red">Title I</span>
+              <h3 class="cc-title-heading">TITLE I. ORGANIZATION AND ADMINISTRATION</h3>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Canon 1. Of Constituents of the Province</h4>
+              <p>Defines the Cathedral Heights Provincial Center, non-overlapping geographical boundaries of dioceses, procedures for dividing or uniting dioceses, and standard business methods for church accounts, audits, and property insurance.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Canon 2. Of the Provincial Synod</h4>
+              <p>Details representation (9 clerical and 9 lay delegates per diocese, plus sectoral representatives from EYM/ECW/BSA), officers' duties (Secretary, Treasurer, Registrar/Archivist), and the five Standing Commissions of Synod:</p>
+              <ul class="cc-list">
+                <li><strong>Commission on Constitution &amp; Canons and Church Structure</strong></li>
+                <li><strong>Commission on Evangelism and Ecumenical Relations</strong></li>
+                <li><strong>Commission on Liturgy and Christian Education</strong></li>
+                <li><strong>Commission on Social Concerns and Development</strong></li>
+                <li><strong>Commission on Stewardship and Finance</strong></li>
+              </ul>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Canon 3. Of the Prime Bishop <span class="cc-amended-tag">(As amended in 2021 Synod)</span></h4>
+              <p>Details the primatial visitation duties, consecration of bishops, leadership of Executive Council, appointment of Chancellors, and oversight of Mission Areas.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Canon 4. Of the Executive Council</h4>
+              <p>Specifies quarterly council meetings, preparation of standard annual parish/diocesan statistical reporting forms, triennial program budget planning, and selection of Anglican Consultative Council (ACC) delegates.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Canon 5. Of the ECP Pension Fund</h4>
+              <p>Governs the administration of the Episcopal Church in the Philippines Pension Fund, Inc. for retired clergy, church workers, surviving spouses, and minor dependents.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Canon 6. Of Deaneries, Congregations and Institutions</h4>
+              <p>Regulates the canonical establishment of parishes, mission councils, vestries, parochial cures, and election of wardens and lay representatives.</p>
+            </div>
+          </div>
+
+          <!-- TITLE II CANONS -->
+          <div class="cc-section-block" id="title-2">
+            <div class="cc-block-header">
+              <span class="cc-badge cc-badge--red">Title II</span>
+              <h3 class="cc-title-heading">TITLE II. WORSHIP AND LAITY</h3>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Canon 1. Of Due Celebration of Sundays</h4>
+              <p>Mandates regular participation in public worship, hearing the Word of God, faithful stewardship, and works of charity on the Lord's Day.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Canon 2. Regulations Respecting the Laity <span class="cc-amended-tag">(As amended in 2021 Synod)</span></h4>
+              <p>Defines membership by Holy Baptism, communicants in good standing, equal rights of all baptized persons, procedures for letters of transfer between parishes, and pastoral repelling from Holy Communion.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Canon 3. Of the Versions of the Bible</h4>
+              <p>Authorizes the King James Version (KJV), Revised Standard Version (RSV), Today's English Version (TEV/GNB), Jerusalem Bible, New English Bible, and RSV Common Bible for liturgical scripture readings.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Canon 4. Of the Standard Book of Common Prayer</h4>
+              <p>Designates the 1999 Standard Book of Common Prayer of the ECP, guidelines for authorized trial use of liturgical revisions, local language translations, and church music standards.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Canon 5. Of Dedicated and Consecrated Churches</h4>
+              <p>Requires clear property ownership before consecration and prohibits alienating or secularizing consecrated church buildings without Standing Committee consent.</p>
+            </div>
+          </div>
+
+          <!-- TITLE III CANONS -->
+          <div class="cc-section-block" id="title-3">
+            <div class="cc-block-header">
+              <span class="cc-badge cc-badge--red">Title III</span>
+              <h3 class="cc-title-heading">TITLE III. THE MINISTRY AND LAY ROLES</h3>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Canon 1. Of the Commission on Ministry <span class="cc-amended-tag">(As amended in 2021 Synod)</span></h4>
+              <p>Mandates parish discernment processes for Holy Orders, establishment of Diocesan Commissions on Ministry, postulant selection, and theological seminary preparation.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Canon 2. Of Lay Ministries <span class="cc-amended-tag">(As amended in 2021 Synod)</span></h4>
+              <p>Establishes rules and licensing requirements for Lay Readers, Eucharistic Ministers, Lay Preachers, Evangelists, and Lay Pastors, including training modules in theology, scripture, and pastoral care.</p>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Canon 3 &amp; 4. Professional Church Workers &amp; Religious Orders</h4>
+              <p>Regulates certified lay Christian educators, collegiate ministers, social workers, and canonical recognition of Religious Communities and Monastic Orders within the Province.</p>
+            </div>
+          </div>
+
+          <!-- TITLE IV CANONS -->
+          <div class="cc-section-block" id="title-4">
+            <div class="cc-block-header">
+              <span class="cc-badge cc-badge--red">Title IV</span>
+              <h3 class="cc-title-heading">TITLE IV. ECCLESIASTICAL DISCIPLINE</h3>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Offences, Ecclesiastical Courts &amp; Judicial Proceedings</h4>
+              <p>Establishes canonical tribunals, diocesan courts, appellate courts, offenses subject to presentment (heresy, violation of ordination vows, immoral conduct, breach of trust), and penalties (admonition, suspension, deposition from Holy Orders).</p>
+            </div>
+          </div>
+
+          <!-- TITLE V CANONS -->
+          <div class="cc-section-block" id="title-5">
+            <div class="cc-block-header">
+              <span class="cc-badge cc-badge--red">Title V</span>
+              <h3 class="cc-title-heading">TITLE V. ENACTMENT AND AMENDMENT OF CANONS</h3>
+            </div>
+
+            <div class="cc-sec-item">
+              <h4>Enactment &amp; Effective Dates</h4>
+              <p>Specifies that canonical alterations require written notice, review by the Commission on Constitution and Canons, majority approval in Synod, and take effect three months after Synod adjournment unless otherwise ordered.</p>
+            </div>
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== CALL TO ACTION & ASSISTANCE ===== -->
+    <section class="cc-cta-section" aria-label="Governance Assistance">
+      <div class="cc-cta-inner">
+        <h2 class="cc-cta-title">Need Official Canonical Advice or Documents?</h2>
+        <p class="cc-cta-desc">
+          For inquiries regarding canonical interpretations, diocesan bylaws, or official copies of the Constitution &amp; Canons, please contact the Office of the Diocesan Chancellor.
+        </p>
+        <div class="cc-cta-buttons">
+          <a href="index.html#contact" class="cc-btn cc-btn--primary">Contact Diocesan Chancellor</a>
+          <button id="ctaDownloadBtn" class="cc-btn cc-btn--secondary">Download Complete PDF Document</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="ecp-footer" role="contentinfo">
+    <div class="ecp-footer__top">
+      <div class="ecp-footer__inner">
+
+        <!-- Brand -->
+        <div class="ecp-footer__brand">
+          <a href="index.html" class="ecp-footer__logo">
+            <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-footer__seal">
+            <span class="ecp-footer__name">Episcopal Diocese of<br>Central Philippines</span>
+          </a>
+          <p class="ecp-footer__tagline">A community of faith serving Central Philippines in mission and unity.</p>
+
+          <a href="#" class="ecp-social" aria-label="Visit our Facebook page" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" class="ecp-social__icon" aria-hidden="true">
+              <path d="M15.12 8.5H13V7c0-.69.46-.85.78-.85h1.3V4.02L13.1 4C10.9 4 10 5.6 10 7.13V8.5H8.5v2.4H10V20h3v-9.1h1.94l.3-2.4z"/>
+            </svg>
+            <span class="ecp-social__label">Official Facebook Page</span>
+          </a>
+        </div>
+
+        <!-- Quick Links (Spacious 2-Column Grid) -->
+        <div class="ecp-footer__col ecp-footer__col--wide">
+          <h4 class="ecp-footer__heading">Quick Navigation</h4>
+          <ul class="ecp-footer__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="churches.html">Churches Directory</a></li>
+            <li><a href="history.html">History of the Diocese</a></li>
+            <li><a href="news.html">News &amp; Statements</a></li>
+            <li><a href="vision_mission.html">Vision &amp; Mission</a></li>
+            <li><a href="events.html">Events Calendar</a></li>
+            <li><a href="bishop.html">Bishop's Profile</a></li>
+            <li><a href="ministries.html">Ministries &amp; Programs</a></li>
+            <li><a href="bishop_succession.html">Succession of Bishops</a></li>
+            <li><a href="constitution_canons.html">ECP Constitution &amp; Canons</a></li>
+            <li><a href="catechism.html">The Catechism</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="ecp-footer__col">
+          <h4 class="ecp-footer__heading">Diocesan Secretariat</h4>
+          <ul class="ecp-footer__contact">
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              </div>
+              <span>Cathedral of the Resurrection Complex, Gen. Luna St., Iloilo City, Iloilo 5000</span>
+            </li>
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.9 21 3 12.1 3 1c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+              </div>
+              <span>(+63 33) 337-1290 &bull; (+63 2) 8723-0441</span>
+            </li>
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2-8 6-8-6z"/></svg>
+              </div>
+              <span>diocesan.office@edcp.ph</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="ecp-footer__bottom">
+      <div class="ecp-footer__bottom-inner">
+        <p>&copy; <span id="ecp-year">2026</span> Episcopal Diocese of Central Philippines. All Rights Reserved.</p>
+        <span class="ecp-footer__affiliation">A Jurisdiction of the Episcopal Church in the Philippines &bull; Anglican Communion</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="navbar.js"></script>
+  <script src="footer.js"></script>
+  <script src="constitution_canons.js"></script>
+</body>
+
+</html>

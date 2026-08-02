@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Churches Manager — Episcopal Diocese of Central Philippines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="admin_churches.css">
+</head>
+
+<body>
+
+  <!-- Mobile / iPad Pro Sticky Top Bar (visible <= 1024px) -->
+  <header class="sb-mobile-header">
+    <a href="admin_dashboard.html" class="sb-mobile-brand">
+      <img src="seal.png" alt="EDCP Seal" class="sb-mobile-seal">
+      <span class="sb-mobile-title">edcp.admin</span>
+    </a>
+    <button class="sb-mobile-toggle" id="sbMobileToggle" title="Open Navigation Menu" aria-label="Open Navigation Menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </header>
+
+  <div class="adm-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sb-sidebar" id="sbSidebar">
+
+      <!-- Top Brand Card -->
+      <a href="admin_dashboard.html" class="sb-brand-card">
+        <div class="sb-brand-left">
+          <img src="seal.png" alt="EDCP Seal" class="sb-brand-seal">
+          <div class="sb-brand-text">
+            <span class="sb-brand-title">edcp.admin</span>
+            <span class="sb-brand-domain">Central Philippines</span>
+          </div>
+        </div>
+        <span class="sb-key-badge">A</span>
+      </a>
+
+      <!-- Navigation Groups Scroll Container -->
+      <div class="sb-scroll-area">
+
+        <!-- Group 1: GENERAL -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">GENERAL</span>
+          <a href="admin_dashboard.html" class="sb-nav-item" data-page="dashboard">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span class="sb-nav-label">Dashboard</span>
+            </div>
+            <span class="sb-key-badge">D</span>
+          </a>
+          <a href="admin_general_info.html" class="sb-nav-item" data-page="general">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span class="sb-nav-label">General Information</span>
+            </div>
+            <span class="sb-key-badge">I</span>
+          </a>
+          <a href="admin_users.html" class="sb-nav-item" data-page="users">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">User Management</span>
+            </div>
+            <span class="sb-key-badge">U</span>
+          </a>
+        </div>
+
+        <!-- Group 2: ABOUT THE DIOCESE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ABOUT THE DIOCESE</span>
+          <a href="admin_history.html" class="sb-nav-item" data-page="history">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="sb-nav-label">History of the Diocese</span>
+            </div>
+            <span class="sb-key-badge">H</span>
+          </a>
+          <a href="admin_vision_mission.html" class="sb-nav-item" data-page="vision_mission">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span class="sb-nav-label">Mission and Vision</span>
+            </div>
+            <span class="sb-key-badge">V</span>
+          </a>
+          <a href="admin_bishop.html" class="sb-nav-item" data-page="bishop">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span class="sb-nav-label">Bishop's Profile</span>
+            </div>
+            <span class="sb-key-badge">B</span>
+          </a>
+          <a href="admin_succession.html" class="sb-nav-item" data-page="succession">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Succession of Bishops</span>
+            </div>
+            <span class="sb-key-badge">S</span>
+          </a>
+          <a href="admin_churches.html" class="sb-nav-item sb-nav-item--active" data-page="churches">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span class="sb-nav-label">Churches</span>
+            </div>
+            <span class="sb-key-badge">C</span>
+          </a>
+          <a href="admin_ministries.html" class="sb-nav-item" data-page="ministries">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Ministries and Programs</span>
+            </div>
+            <span class="sb-key-badge">M</span>
+          </a>
+        </div>
+
+        <!-- Group 3: ANNOUNCEMENTS & MEDIA -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ANNOUNCEMENTS &amp; MEDIA</span>
+          <a href="admin_news.html" class="sb-nav-item" data-page="news">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              <span class="sb-nav-label">News</span>
+            </div>
+            <span class="sb-key-badge">N</span>
+          </a>
+          <a href="admin_events.html" class="sb-nav-item" data-page="events">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span class="sb-nav-label">Events</span>
+            </div>
+            <span class="sb-key-badge">E</span>
+          </a>
+          <a href="admin_gallery.html" class="sb-nav-item" data-page="gallery">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span class="sb-nav-label">Gallery</span>
+            </div>
+            <span class="sb-key-badge">G</span>
+          </a>
+        </div>
+
+        <!-- Group 4: FAITH & GOVERNANCE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">FAITH &amp; GOVERNANCE</span>
+          <a href="admin_constitution_canons.html" class="sb-nav-item" data-page="constitution">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span class="sb-nav-label">ECP Constitution &amp; Canons</span>
+            </div>
+            <span class="sb-key-badge">K</span>
+          </a>
+          <a href="admin_catechism.html" class="sb-nav-item" data-page="catechism">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span class="sb-nav-label">Catechism</span>
+            </div>
+            <span class="sb-key-badge">T</span>
+          </a>
+        </div>
+
+        <!-- Group 5: COMMUNICATIONS -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">COMMUNICATIONS</span>
+          <a href="admin_messages.html" class="sb-nav-item" data-page="messages">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span class="sb-nav-label">Contact Us (Messages)</span>
+            </div>
+            <span class="sb-unread-badge">3</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer Actions (Stacked Cleanly) -->
+      <div class="sb-footer-section">
+
+        <!-- User Profile Card (Clickable to View Profile) -->
+        <a href="admin_profile.html" class="sb-user-card" style="text-decoration:none;" title="Click to View Profile">
+          <div class="sb-user-avatar">DS</div>
+          <div class="sb-user-info">
+            <span class="sb-user-name" style="color:var(--sb-gold); font-weight:700;">Diocesan Admin</span>
+            <span class="sb-user-role">Secretariat &bull; View Profile</span>
+          </div>
+        </a>
+
+        <!-- Separate Dedicated Logout Button -->
+        <button class="sb-logout-btn" id="sbLogoutBtn" title="Logout of Admin">
+          <div class="sb-logout-left">
+            <svg class="sb-logout-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span class="sb-logout-label">Logout</span>
+          </div>
+          <span class="sb-key-badge">L</span>
+        </button>
+
+        <!-- Collapse / Expand Toggle Button -->
+        <button class="sb-toggle-btn" id="sbToggleBtn" title="Toggle Sidebar">
+          <svg class="sb-toggle-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          <span class="sb-toggle-text">Collapse Sidebar</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT CANVAS ================= -->
+    <main class="adm-main">
+
+      <!-- 1. Page Header Bar -->
+      <header class="ac-header">
+        <div class="ac-header__title-group">
+          <h1 class="ac-header__title">Churches &amp; Parishes Directory Manager</h1>
+          <span class="ac-header__sub">Input, edit, and publish diocesan cathedrals, parishes, mission stations, and preaching stations</span>
+        </div>
+        <div class="db-header__actions">
+          <a href="../churches.html" target="_blank" class="db-action-btn db-action-btn--dark">View Public Churches Directory &nearr;</a>
+        </div>
+      </header>
+
+      <!-- 2. Form Input Card -->
+      <section class="ac-form-card">
+        <div class="ac-card-header">
+          <h2 class="ac-card-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            Add / Edit Church Entry
+          </h2>
+          <span style="font-size: 0.80rem; color: var(--ac-text-muted);">Fill out text boxes below to publish to churches directory</span>
+        </div>
+
+        <form id="churchForm">
+          <div class="ac-form-grid">
+            
+            <!-- Picture Upload Dropzone & Preview -->
+            <div class="ac-form-group ac-col-12" style="margin-bottom: 8px;">
+              <label class="ac-label">Church Photo Upload *</label>
+              <div class="ac-photo-upload-wrap">
+                <div class="ac-photo-preview-box">
+                  <img src="../hero3.png" alt="Church Photo Preview" id="chPhotoPreview" class="ac-photo-img">
+                </div>
+                <div class="ac-photo-dropzone">
+                  <input type="file" id="chPhotoInput" accept="image/*" class="ac-file-input">
+                  <div class="ac-dropzone-content">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span style="font-size: 0.88rem; font-weight: 600; color: var(--ac-dark-maroon);">Click to upload church building photo</span>
+                    <span style="font-size: 0.76rem; color: var(--ac-text-muted);">Supports PNG, JPG, WEBP formats</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Church Name Text Box -->
+            <div class="ac-form-group ac-col-8">
+              <label class="ac-label" for="chName">Church Name *</label>
+              <input type="text" id="chName" class="ac-input" placeholder="e.g. Cathedral of the Resurrection" required>
+            </div>
+
+            <!-- Category Dropdown -->
+            <div class="ac-form-group ac-col-4">
+              <label class="ac-label" for="chCategory">Category *</label>
+              <select id="chCategory" class="ac-select" required>
+                <option value="Diocesan Cathedral">Diocesan Cathedral</option>
+                <option value="Parish">Parish</option>
+                <option value="Mission Station">Mission Station</option>
+                <option value="Preaching Station">Preaching Station</option>
+              </select>
+            </div>
+
+            <!-- Street & Number Text Box -->
+            <div class="ac-form-group ac-col-6">
+              <label class="ac-label" for="chStreet">Street &amp; Building / Number *</label>
+              <input type="text" id="chStreet" class="ac-input" placeholder="e.g. Gen. Luna St., No. 126" required>
+            </div>
+
+            <!-- City / Town Text Box -->
+            <div class="ac-form-group ac-col-6">
+              <label class="ac-label" for="chCity">City / Municipality *</label>
+              <input type="text" id="chCity" class="ac-input" placeholder="e.g. Iloilo City or Quezon City" required>
+            </div>
+
+            <!-- Province Text Box -->
+            <div class="ac-form-group ac-col-6">
+              <label class="ac-label" for="chProvince">Province *</label>
+              <input type="text" id="chProvince" class="ac-input" placeholder="e.g. Iloilo or Metro Manila (NCR)" required>
+            </div>
+
+            <!-- Postal Code Text Box -->
+            <div class="ac-form-group ac-col-6">
+              <label class="ac-label" for="chPostal">Postal Code</label>
+              <input type="text" id="chPostal" class="ac-input" placeholder="e.g. 5000">
+            </div>
+
+            <!-- Contact Number Text Box -->
+            <div class="ac-form-group ac-col-4">
+              <label class="ac-label" for="chContact">Contact Number *</label>
+              <input type="text" id="chContact" class="ac-input" placeholder="e.g. (+63 33) 337-1290" required>
+            </div>
+
+            <!-- Email Address Text Box -->
+            <div class="ac-form-group ac-col-4">
+              <label class="ac-label" for="chEmail">Email Address *</label>
+              <input type="email" id="chEmail" class="ac-input" placeholder="e.g. cathedral@edcp.ph" required>
+            </div>
+
+            <!-- Parish Priest Text Box -->
+            <div class="ac-form-group ac-col-4">
+              <label class="ac-label" for="chPriest">Parish Priest *</label>
+              <input type="text" id="chPriest" class="ac-input" placeholder="e.g. The Rev. Canon Fr. Juan Dela Cruz" required>
+            </div>
+
+            <!-- Brief Description Text Box Input -->
+            <div class="ac-form-group ac-col-12" style="margin-top: 10px;">
+              <label class="ac-label" for="chDescription">Brief Description &amp; History Overview</label>
+              <textarea id="chDescription" class="ac-textarea" rows="3" placeholder="Enter a brief summary of the church parish, community, and special programs..."></textarea>
+            </div>
+
+            <!-- Worship Service Schedule Section -->
+            <div class="ac-form-group ac-col-12" style="margin-top: 14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+                <label class="ac-label" style="font-size:0.86rem; color:var(--ac-crimson);">Worship Service Schedule (Choose Day Mon - Sun, Start &amp; Finish Time)</label>
+                <span style="font-size:0.75rem; color:var(--ac-text-muted);">Configure regular weekly masses, services, and prayer times</span>
+              </div>
+
+              <div id="worshipScheduleList">
+                <!-- Worship Schedule Entry #1 -->
+                <div class="ac-schedule-card">
+                  <div class="ac-schedule-header">
+                    <span class="ac-schedule-title">Worship Entry #1</span>
+                    <button type="button" class="ac-remove-sched-btn" onclick="removeWorshipEntry(this)" title="Remove Entry">&times;</button>
+                  </div>
+                  <div class="ac-form-grid">
+                    <!-- Day Selector (Mon - Sun) -->
+                    <div class="ac-form-group ac-col-4">
+                      <label class="ac-label">Day of the Week (Mon - Sun) *</label>
+                      <select class="ac-select ws-day" required>
+                        <option value="Sunday">Sunday</option>
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                      </select>
+                    </div>
+
+                    <!-- Start Time -->
+                    <div class="ac-form-group ac-col-4">
+                      <label class="ac-label">Start Time *</label>
+                      <input type="time" class="ac-input ws-start" value="08:00" required>
+                    </div>
+
+                    <!-- Finish Time -->
+                    <div class="ac-form-group ac-col-4">
+                      <label class="ac-label">Finish Time *</label>
+                      <input type="time" class="ac-input ws-finish" value="10:00" required>
+                    </div>
+
+                    <!-- Service Description / Title -->
+                    <div class="ac-form-group ac-col-12">
+                      <label class="ac-label">Service Title &amp; Details</label>
+                      <input type="text" class="ac-input ws-service-title" placeholder="e.g. Solemn High Mass &amp; Sunday School or Evensong Service">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="ac-add-sched-btn" onclick="addWorshipEntry()">+ Add Another Worship Service Schedule</button>
+            </div>
+
+          </div>
+
+          <div class="ac-form-actions">
+            <button type="button" class="ac-btn-reset" id="resetChurchBtn">Clear Inputs</button>
+            <button type="submit" class="ac-btn-submit">+ Save Church Entry</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3. Registered Churches Table Card -->
+      <section class="ac-table-card">
+        <div class="ac-table-header">
+          <div style="display: flex; flex-direction: column;">
+            <h2 class="ac-card-title" style="font-size: 1.3rem;">
+              Registered Diocesan Churches
+              <span style="font-size: 0.78rem; font-weight: 700; background: var(--ac-crimson-light); color: var(--ac-crimson); padding: 2px 10px; border-radius: 999px;" id="totalChurchesCount">11</span>
+            </h2>
+            <span style="font-size: 0.76rem; color: var(--ac-text-muted); margin-top: 2px;">Diocesan cathedrals, parishes, and mission stations (Max 10 per page)</span>
+          </div>
+
+          <div class="ac-table-search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="churchSearchInput" placeholder="Search churches by name, category, or priest...">
+          </div>
+        </div>
+
+        <div class="ac-table-wrapper">
+          <table class="ac-table">
+            <thead>
+              <tr>
+                <th style="width: 175px;">Category</th>
+                <th style="width: 70px;">Photo</th>
+                <th>Church Name &amp; Address</th>
+                <th style="width: 200px;">Parish Priest</th>
+                <th style="width: 220px;">Contact Details</th>
+                <th style="width: 110px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="churchTableBody">
+              <tr>
+                <td data-label="Category"><span class="ac-cat-tag ac-cat-tag--cathedral">Diocesan Cathedral</span></td>
+                <td data-label="Photo"><img src="hero3.png" class="ac-thumb-img" alt="Cathedral of the Resurrection"></td>
+                <td data-label="Church Name &amp; Address">
+                  <div class="ac-table__title">Cathedral of the Resurrection</div>
+                  <div class="ac-table__sub">Gen. Luna St., Iloilo City, 5000 Iloilo</div>
+                </td>
+                <td data-label="Parish Priest">The Rev. Canon Fr. Manuel Santos</td>
+                <td data-label="Contact Details">
+                  <div style="font-weight: 500; font-size: 0.84rem;">(+63 33) 337-1290</div>
+                  <div class="ac-table__sub">cathedral.iloilo@edcp.ph</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ac-action-btns">
+                    <button class="ac-icon-btn btn-edit" title="Edit Church"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="ac-icon-btn ac-icon-btn--danger btn-delete" title="Delete Church"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="ac-cat-tag ac-cat-tag--cathedral">Diocesan Cathedral</span></td>
+                <td data-label="Photo"><img src="hero3.png" class="ac-thumb-img" alt="Cathedral of the Holy Trinity"></td>
+                <td data-label="Church Name &amp; Address">
+                  <div class="ac-table__title">Cathedral of the Holy Trinity</div>
+                  <div class="ac-table__sub">Cathedral Heights, E. Rodriguez Sr. Ave., Quezon City</div>
+                </td>
+                <td data-label="Parish Priest">The Very Rev. Dean Robert Reyes</td>
+                <td data-label="Contact Details">
+                  <div style="font-weight: 500; font-size: 0.84rem;">(+63 2) 8723-0441</div>
+                  <div class="ac-table__sub">holytrinity.qc@edcp.ph</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ac-action-btns">
+                    <button class="ac-icon-btn btn-edit" title="Edit Church"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="ac-icon-btn ac-icon-btn--danger btn-delete" title="Delete Church"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="ac-cat-tag ac-cat-tag--parish">Parish</span></td>
+                <td data-label="Photo"><img src="hero3.png" class="ac-thumb-img" alt="St. Stephen's Parish"></td>
+                <td data-label="Church Name &amp; Address">
+                  <div class="ac-table__title">St. Stephen's Parish</div>
+                  <div class="ac-table__sub">1267 G. Masangkay St., Sta. Cruz, Manila</div>
+                </td>
+                <td data-label="Parish Priest">The Rev. Fr. Andrew Tan</td>
+                <td data-label="Contact Details">
+                  <div style="font-weight: 500; font-size: 0.84rem;">(+63 2) 8254-6218</div>
+                  <div class="ac-table__sub">ststephen.manila@edcp.ph</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ac-action-btns">
+                    <button class="ac-icon-btn btn-edit" title="Edit Church"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="ac-icon-btn ac-icon-btn--danger btn-delete" title="Delete Church"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="ac-cat-tag ac-cat-tag--parish">Parish</span></td>
+                <td data-label="Photo"><img src="hero3.png" class="ac-thumb-img" alt="Church of the Holy Apostles"></td>
+                <td data-label="Church Name &amp; Address">
+                  <div class="ac-table__title">Church of the Holy Apostles</div>
+                  <div class="ac-table__sub">EDSA cor. San Lorenzo Village, Makati City</div>
+                </td>
+                <td data-label="Parish Priest">The Rev. Fr. Michael Ramos</td>
+                <td data-label="Contact Details">
+                  <div style="font-weight: 500; font-size: 0.84rem;">(+63 2) 8810-1920</div>
+                  <div class="ac-table__sub">holyapostles.makati@edcp.ph</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ac-action-btns">
+                    <button class="ac-icon-btn btn-edit" title="Edit Church"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="ac-icon-btn ac-icon-btn--danger btn-delete" title="Delete Church"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="ac-cat-tag ac-cat-tag--parish">Parish</span></td>
+                <td data-label="Photo"><img src="hero3.png" class="ac-thumb-img" alt="St. Peter's Parish"></td>
+                <td data-label="Church Name &amp; Address">
+                  <div class="ac-table__title">St. Peter's Parish</div>
+                  <div class="ac-table__sub">Sumulong Highway, Antipolo City, Rizal</div>
+                </td>
+                <td data-label="Parish Priest">The Rev. Fr. Joseph Garcia</td>
+                <td data-label="Contact Details">
+                  <div style="font-weight: 500; font-size: 0.84rem;">(+63 2) 8696-3021</div>
+                  <div class="ac-table__sub">stpeter.antipolo@edcp.ph</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ac-action-btns">
+                    <button class="ac-icon-btn btn-edit" title="Edit Church"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="ac-icon-btn ac-icon-btn--danger btn-delete" title="Delete Church"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="ac-cat-tag ac-cat-tag--mission">Mission Station</span></td>
+                <td data-label="Photo"><img src="hero3.png" class="ac-thumb-img" alt="St. Luke's Mission Station"></td>
+                <td data-label="Church Name &amp; Address">
+                  <div class="ac-table__title">St. Luke's Mission Station</div>
+                  <div class="ac-table__sub">National Highway, Puerto Princesa City, Palawan</div>
+                </td>
+                <td data-label="Parish Priest">The Rev. Fr. Benjamin Cruz</td>
+                <td data-label="Contact Details">
+                  <div style="font-weight: 500; font-size: 0.84rem;">(+63 48) 433-8812</div>
+                  <div class="ac-table__sub">stluke.palawan@edcp.ph</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ac-action-btns">
+                    <button class="ac-icon-btn btn-edit" title="Edit Church"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="ac-icon-btn ac-icon-btn--danger btn-delete" title="Delete Church"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="ac-cat-tag ac-cat-tag--mission">Mission Station</span></td>
+                <td data-label="Photo"><img src="hero3.png" class="ac-thumb-img" alt="Coron Episcopal Mission"></td>
+                <td data-label="Church Name &amp; Address">
+                  <div class="ac-table__title">Coron Episcopal Mission</div>
+                  <div class="ac-table__sub">Bgy. 2, Coron, Palawan</div>
+                </td>
+                <td data-label="Parish Priest">The Rev. Fr. Daniel Villanueva</td>
+                <td data-label="Contact Details">
+                  <div style="font-weight: 500; font-size: 0.84rem;">(+63 917) 554-3210</div>
+                  <div class="ac-table__sub">coron.mission@edcp.ph</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ac-action-btns">
+                    <button class="ac-icon-btn btn-edit" title="Edit Church"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="ac-icon-btn ac-icon-btn--danger btn-delete" title="Delete Church"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="ac-cat-tag ac-cat-tag--parish">Parish</span></td>
+                <td data-label="Photo"><img src="hero3.png" class="ac-thumb-img" alt="St. Mark's Parish"></td>
+                <td data-label="Church Name &amp; Address">
+                  <div class="ac-table__title">St. Mark's Parish</div>
+                  <div class="ac-table__sub">Roxas City, Capiz</div>
+                </td>
+                <td data-label="Parish Priest">The Rev. Fr. Timothy Flores</td>
+                <td data-label="Contact Details">
+                  <div style="font-weight: 500; font-size: 0.84rem;">(+63 36) 621-4490</div>
+                  <div class="ac-table__sub">stmark.capiz@edcp.ph</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ac-action-btns">
+                    <button class="ac-icon-btn btn-edit" title="Edit Church"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="ac-icon-btn ac-icon-btn--danger btn-delete" title="Delete Church"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="ac-cat-tag ac-cat-tag--preaching">Preaching Station</span></td>
+                <td data-label="Photo"><img src="hero3.png" class="ac-thumb-img" alt="Good Shepherd Preaching Station"></td>
+                <td data-label="Church Name &amp; Address">
+                  <div class="ac-table__title">Good Shepherd Preaching Station</div>
+                  <div class="ac-table__sub">Passi City, Iloilo</div>
+                </td>
+                <td data-label="Parish Priest">The Rev. Fr. Samuel Ocampo</td>
+                <td data-label="Contact Details">
+                  <div style="font-weight: 500; font-size: 0.84rem;">(+63 33) 531-7720</div>
+                  <div class="ac-table__sub">passi.station@edcp.ph</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ac-action-btns">
+                    <button class="ac-icon-btn btn-edit" title="Edit Church"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="ac-icon-btn ac-icon-btn--danger btn-delete" title="Delete Church"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="ac-cat-tag ac-cat-tag--parish">Parish</span></td>
+                <td data-label="Photo"><img src="hero3.png" class="ac-thumb-img" alt="Church of the Holy Nativity"></td>
+                <td data-label="Church Name &amp; Address">
+                  <div class="ac-table__title">Church of the Holy Nativity</div>
+                  <div class="ac-table__sub">Kalibo, Aklan</div>
+                </td>
+                <td data-label="Parish Priest">The Rev. Fr. Gabriel Reyes</td>
+                <td data-label="Contact Details">
+                  <div style="font-weight: 500; font-size: 0.84rem;">(+63 36) 268-9901</div>
+                  <div class="ac-table__sub">nativity.aklan@edcp.ph</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ac-action-btns">
+                    <button class="ac-icon-btn btn-edit" title="Edit Church"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="ac-icon-btn ac-icon-btn--danger btn-delete" title="Delete Church"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Category"><span class="ac-cat-tag ac-cat-tag--mission">Mission Station</span></td>
+                <td data-label="Photo"><img src="hero3.png" class="ac-thumb-img" alt="St. John's Mission Station"></td>
+                <td data-label="Church Name &amp; Address">
+                  <div class="ac-table__title">St. John's Mission Station</div>
+                  <div class="ac-table__sub">San Jose de Buenavista, Antique</div>
+                </td>
+                <td data-label="Parish Priest">The Rev. Fr. David Mendoza</td>
+                <td data-label="Contact Details">
+                  <div style="font-weight: 500; font-size: 0.84rem;">(+63 36) 540-3320</div>
+                  <div class="ac-table__sub">stjohn.antique@edcp.ph</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ac-action-btns">
+                    <button class="ac-icon-btn btn-edit" title="Edit Church"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="ac-icon-btn ac-icon-btn--danger btn-delete" title="Delete Church"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Right-Aligned Pagination Below Table -->
+        <div class="ac-pagination-wrap" id="acPaginationWrap">
+          <span class="ac-pagination-info" id="acPaginationInfo">Showing 1-10 of 11 churches</span>
+          <div class="ac-pagination-right">
+            <div class="ac-pagination-btns">
+              <button class="ac-page-btn" id="acPrevPageBtn" disabled>&larr; Prev</button>
+              <div class="ac-page-numbers" id="acPageNumbers">
+                <button class="ac-num-btn ac-num-btn--active">1</button>
+                <button class="ac-num-btn">2</button>
+              </div>
+              <button class="ac-page-btn" id="acNextPageBtn">Next &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="sidebar.js"></script>
+  <script src="admin_churches.js"></script>
+</body>
+</html>

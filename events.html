@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diocesan Events &amp; Calendar — Episcopal Diocese of Central Philippines</title>
+  <meta name="description"
+    content="View upcoming activities, services, conventions, and archived past events of the Episcopal Diocese of Central Philippines.">
+  <meta name="keywords"
+    content="Events, Calendar, Diocesan Activities, Upcoming Events, Past Events, Episcopal Diocese, Central Philippines, ECP">
+  <meta property="og:title" content="Diocesan Events &amp; Calendar — Episcopal Diocese of Central Philippines">
+  <meta property="og:description" content="Explore upcoming activities and archived past events across the Diocese.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="events.css">
+</head>
+
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="ecp-nav">
+    <div class="ecp-nav__inner">
+      <a href="index.html" class="ecp-brand">
+        <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-brand__seal">
+        <span class="ecp-brand__text">
+          <span class="ecp-brand__name">Episcopal Diocese of<br>Central Philippines</span>
+        </span>
+      </a>
+
+      <button class="ecp-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="ecp-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="ecp-menu" id="ecp-menu">
+        <ul class="ecp-menu__list">
+          <li class="ecp-menu__item">
+            <a href="index.html" class="ecp-menu__link ecp-menu__link--active">Home</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              About Us <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="history.html" class="ecp-dropdown__link">History of the Diocese</a></li>
+              <li><a href="vision_mission.html" class="ecp-dropdown__link">Vision and Mission</a></li>
+              <li><a href="bishop.html" class="ecp-dropdown__link">Bishop's Profile</a></li>
+              <li><a href="bishop_succession.html" class="ecp-dropdown__link">Succession of Bishops</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="churches.html" class="ecp-menu__link">Churches</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              Announcements <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="news.html" class="ecp-dropdown__link">News</a></li>
+              <li><a href="events.html" class="ecp-dropdown__link">Events</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="ministries.html" class="ecp-menu__link">Ministries &amp; Programs</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              Resources <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="constitution_canons.html" class="ecp-dropdown__link">ECP Constitution and Canons</a></li>
+              <li><a href="catechism.html" class="ecp-dropdown__link">Catechism</a></li>
+              <li><a href="#" class="ecp-dropdown__link">Downloadable Forms</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="gallery.html" class="ecp-menu__link">Gallery</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--cta">
+            <a href="contact.html" class="ecp-btn">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main id="main-content">
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="ev-hero" aria-label="Events section header">
+      <div class="ev-hero__bg" style="background-image: url('gallery_worship.png');" aria-hidden="true">
+        <div class="ev-hero__overlay" aria-hidden="true"></div>
+      </div>
+      <div class="ev-hero__inner">
+        <nav class="ev-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-hidden="true">›</li>
+            <li><a href="#">Announcements</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">Events</li>
+          </ol>
+        </nav>
+        <p class="ev-hero__eyebrow">Diocesan Calendar</p>
+        <h1 class="ev-hero__title">Diocesan Events &amp; Activities</h1>
+        <p class="ev-hero__subtitle">Discover upcoming gatherings, services, conferences, and explore archived past
+          events of the Diocese.</p>
+      </div>
+    </section>
+
+    <!-- ===== DROPDOWN FILTER BAR ===== -->
+    <section class="ev-filter-section" aria-label="Event dropdown filters">
+      <div class="ev-filter-section__inner">
+
+        <div class="ev-dropdown-grid">
+
+          <!-- Status View Switcher -->
+          <div class="ev-filter-group">
+            <label class="ev-filter-label" for="statusSelect">View Scope</label>
+            <div class="ev-select-wrapper">
+              <select id="statusSelect" class="ev-select">
+                <option value="upcoming" selected>Upcoming Activities</option>
+                <option value="past">Archived Past Events</option>
+                <option value="all">All Activities (Past &amp; Future)</option>
+              </select>
+              <svg class="ev-select-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Month Filter Dropdown -->
+          <div class="ev-filter-group">
+            <label class="ev-filter-label" for="monthSelect">Filter by Month</label>
+            <div class="ev-select-wrapper">
+              <select id="monthSelect" class="ev-select">
+                <option value="all" selected>All Months (Current &amp; Upcoming)</option>
+                <option value="2026-07">July 2026 (Current Month Only)</option>
+                <option value="2026-08">August 2026 (Next Month Only)</option>
+                <option value="2026-09">September 2026</option>
+                <option value="2026-10">October 2026</option>
+                <option value="2026-06">June 2026 (Past)</option>
+                <option value="2026-04">April 2026</option>
+                <option value="2026-02">February 2026</option>
+                <option value="2026-01">January 2026</option>
+                <option value="2025-12">December 2025</option>
+                <option value="2025-11">November 2025</option>
+                <option value="2025-10">October 2025</option>
+                <option value="2025-08">August 2025</option>
+                <option value="2025-06">June 2025</option>
+              </select>
+              <svg class="ev-select-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Category Filter Dropdown -->
+          <div class="ev-filter-group">
+            <label class="ev-filter-label" for="catSelect">Ministry Category</label>
+            <div class="ev-select-wrapper">
+              <select id="catSelect" class="ev-select">
+                <option value="all" selected>All Categories</option>
+                <option value="worship">Worship &amp; Liturgy</option>
+                <option value="convention">Conventions</option>
+                <option value="youth">Youth &amp; Camps</option>
+                <option value="outreach">Outreach &amp; Service</option>
+              </select>
+              <svg class="ev-select-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+          </div>
+          <!-- Keyword Search Input -->
+          <div class="ev-filter-group">
+            <label class="ev-filter-label" for="eventsSearchInput">Search Keywords</label>
+            <div class="ev-search-box">
+              <svg viewBox="0 0 24 24" class="ev-search-icon" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="search" id="eventsSearchInput" class="ev-search-input" placeholder="Search events by keyword..."
+                aria-label="Search events calendar">
+            </div>
+          </div>
+
+          <!-- Reset Button -->
+          <div class="ev-filter-group ev-filter-group--btn">
+            <button id="resetDropdownsBtn" class="ev-reset-btn">Reset Filters</button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== EVENTS SECTION ===== -->
+    <section class="ev-events-section" aria-labelledby="eventsListHeading">
+      <div class="ev-events-section__inner">
+
+        <div class="ev-section-header">
+          <div>
+            <p class="ev-label" id="activeStatusLabel">July 2026 Diocesan Events</p>
+            <h2 class="ev-heading" id="eventsListHeading">Event Schedule</h2>
+          </div>
+          <div class="ev-count-status">
+            Showing <span id="visibleEventsCount">1</span> event(s)
+          </div>
+        </div>
+
+        <!-- Events List / Grid Container -->
+        <div class="ev-list" id="eventsContainer">
+
+          <!-- ================= CURRENT MONTH EVENT ================= -->
+          <div class="ev-month-divider" id="currentMonthDivider">
+            <div class="ev-month-divider__header">
+              <span class="ev-month-divider__badge ev-month-divider__badge--current">Current Month</span>
+              <h3 class="ev-month-divider__title" id="currentMonthHeading">July 2026 Events</h3>
+            </div>
+            <span class="ev-month-divider__line"></span>
+          </div>
+
+          <!-- Event 0 (CURRENT MONTH - July 2026) -->
+          <article class="ev-card ev-animate" data-status="upcoming" data-month="2026-07" data-cat="worship"
+            data-id="0">
+            <div class="ev-card__date-box">
+              <span class="ev-card__month">JUL</span>
+              <span class="ev-card__day">25</span>
+              <span class="ev-card__year">2026</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="gallery_worship.png" alt="Feast of St. James Liturgy" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--red">Worship &amp; Liturgy</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--upcoming">Current Month Event</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  9:00 AM – 1:00 PM
+                </span>
+              </div>
+              <h3 class="ev-card__title">Feast of St. James the Apostle &amp; Diocesan Mid-Year Assembly</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                Cathedral of the Resurrection, Iloilo City
+              </p>
+              <p class="ev-card__summary">
+                Join the Diocesan Bishop and representatives from all archdeaconries for the Festal Holy Eucharist
+                celebrating St. James the Apostle, followed by the Mid-Year Diocesan Progress Report &amp; Fellowship.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">Cathedral Vestry &amp; Diocesan Council</span>
+                <button class="ev-btn-details">View Details &amp; Schedule &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================= UPCOMING NEXT MONTH EVENTS ================= -->
+          <div class="ev-month-divider" id="nextMonthDivider">
+            <div class="ev-month-divider__header">
+              <span class="ev-month-divider__badge ev-month-divider__badge--upcoming">Next Month</span>
+              <h3 class="ev-month-divider__title" id="nextMonthHeading">August 2026 Events</h3>
+            </div>
+            <span class="ev-month-divider__line"></span>
+          </div>
+
+          <!-- Event 13 (FUTURE - August 2026) -->
+          <article class="ev-card ev-animate" data-status="upcoming" data-month="2026-08" data-cat="worship" data-id="13">
+            <div class="ev-card__date-box">
+              <span class="ev-card__month">AUG</span>
+              <span class="ev-card__day">06</span>
+              <span class="ev-card__year">2026</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="hero3.png" alt="Transfiguration Liturgy" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--red">Worship &amp; Liturgy</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--upcoming">Upcoming</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  9:00 AM – 2:00 PM
+                </span>
+              </div>
+              <h3 class="ev-card__title">Feast of the Transfiguration &amp; Diocesan Clergy Assembly</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                St. Mary's Episcopal Parish Chapel, Iloilo
+              </p>
+              <p class="ev-card__summary">
+                Festal Eucharist celebrating the Transfiguration of Our Lord, followed by pastoral updates from the Bishop and a theological lecture on parish renewal.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">Office of the Bishop &amp; Liturgical Commission</span>
+                <button class="ev-btn-details">View Details &amp; Schedule &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 9 (FUTURE - August 2026) -->
+          <article class="ev-card ev-animate" data-status="upcoming" data-month="2026-08" data-cat="youth" data-id="9">
+            <div class="ev-card__date-box">
+              <span class="ev-card__month">AUG</span>
+              <span class="ev-card__day">15</span>
+              <span class="ev-card__year">2026</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="gallery_youth.png" alt="Youth Worship Festival" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--blue">Youth &amp; Camps</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--upcoming">Upcoming</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  2:00 PM – 8:00 PM
+                </span>
+              </div>
+              <h3 class="ev-card__title">Annual Diocesan Youth Worship &amp; Music Festival 2026</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                Holy Trinity Parish Courtyard, Iloilo
+              </p>
+              <p class="ev-card__summary">
+                A vibrant gathering of youth praise teams, acoustic chorale ensembles, and campus fellowship ministries
+                celebrating faith through song, testimony, and creative arts.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">Diocesan Youth Fellowship</span>
+                <button class="ev-btn-details">View Details &amp; Schedule &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 14 (FUTURE - August 2026) -->
+          <article class="ev-card ev-animate" data-status="upcoming" data-month="2026-08" data-cat="outreach" data-id="14">
+            <div class="ev-card__date-box">
+              <span class="ev-card__month">AUG</span>
+              <span class="ev-card__day">28</span>
+              <span class="ev-card__year">2026</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="gallery_outreach.png" alt="ECW Assembly" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--green">Outreach &amp; Service</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--upcoming">Upcoming</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  8:30 AM – 4:00 PM
+                </span>
+              </div>
+              <h3 class="ev-card__title">Episcopal Church Women (ECW) Triennial Assembly &amp; Community Outreach</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                Cathedral Parish Hall &amp; Grounds, Iloilo City
+              </p>
+              <p class="ev-card__summary">
+                Annual gathering of parish women leaders featuring fellowship workshops, health awareness seminars, and community care package distribution.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">Episcopal Church Women — EDCP Chapter</span>
+                <button class="ev-btn-details">View Details &amp; Schedule &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 10 (FUTURE - September 2026) -->
+          <article class="ev-card ev-animate" data-status="upcoming" data-month="2026-09" data-cat="outreach"
+            data-id="10">
+            <div class="ev-card__date-box">
+              <span class="ev-card__month">SEP</span>
+              <span class="ev-card__day">20</span>
+              <span class="ev-card__year">2026</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="hero5.png" alt="Creation Care Summit" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--green">Outreach &amp; Service</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--upcoming">Upcoming</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  8:00 AM – 4:00 PM
+                </span>
+              </div>
+              <h3 class="ev-card__title">Season of Creation Service &amp; Green Ministry Tree Planting</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                St. Jude Parish &amp; Watershed Reservation, Antique
+              </p>
+              <p class="ev-card__summary">
+                Ecumenical prayer service for creation stewardship followed by a 1,000-tree mangrove and watershed
+                planting drive organized by Episcopal Environmental Care.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">Commission on Environment &amp; Care</span>
+                <button class="ev-btn-details">View Details &amp; Schedule &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 11 (FUTURE - October 2026) -->
+          <article class="ev-card ev-animate" data-status="upcoming" data-month="2026-10" data-cat="convention"
+            data-id="11">
+            <div class="ev-card__date-box">
+              <span class="ev-card__month">OCT</span>
+              <span class="ev-card__day">18</span>
+              <span class="ev-card__year">2026</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="gallery_convention.png" alt="Diocesan Confirmation" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--red">Conventions</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--upcoming">Upcoming</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  10:00 AM – 2:00 PM
+                </span>
+              </div>
+              <h3 class="ev-card__title">Diocesan Confirmation Rite &amp; Archdeaconry Choral Festival</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                Cathedral Nave, Iloilo City
+              </p>
+              <p class="ev-card__summary">
+                Solemn Eucharist with the laying on of hands for candidates from six archdeaconries, featuring united
+                choral anthems and a reception for confirmands and families.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">Office of the Bishop &amp; Music Commission</span>
+                <button class="ev-btn-details">View Details &amp; Schedule &rarr;</button>
+              </div>
+            </div>
+          </article>
+          <article class="ev-card ev-animate" data-status="upcoming" data-month="2025-12" data-cat="worship"
+            data-id="1">
+            <div class="ev-card__date-box">
+              <span class="ev-card__month">DEC</span>
+              <span class="ev-card__day">24</span>
+              <span class="ev-card__year">2025</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="gallery_worship.png" alt="Christmas Eve Mass" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--red">Worship &amp; Liturgy</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--upcoming">Upcoming</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  10:30 PM – 12:30 AM
+                </span>
+              </div>
+              <h3 class="ev-card__title">Solemn Festival Mass of the Nativity (Christmas Eve)</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                Cathedral of the Resurrection, Iloilo City
+              </p>
+              <p class="ev-card__summary">
+                Join the Diocesan Bishop and Cathedral Clergy for the Festival Choral Eucharist celebrating the Nativity
+                of our Lord Jesus Christ with candlelight processional and brass choir.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">Cathedral Parish Council</span>
+                <button class="ev-btn-details">View Details &amp; Schedule &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 2 (Upcoming - Epiphany Youth Camp) -->
+          <article class="ev-card ev-animate" data-status="upcoming" data-month="2026-01" data-cat="youth" data-id="2">
+            <div class="ev-card__date-box">
+              <span class="ev-card__month">JAN</span>
+              <span class="ev-card__day">16</span>
+              <span class="ev-card__year">2026</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="gallery_youth.png" alt="Youth Leadership Conference" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--blue">Youth &amp; Camps</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--upcoming">Upcoming</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  3-Day Residential Camp (Jan 16–18)
+                </span>
+              </div>
+              <h3 class="ev-card__title">Annual Diocesan Epiphany Youth Discipleship Camp 2026</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                Camp Allen Diocesan Retreat Center
+              </p>
+              <p class="ev-card__summary">
+                A 3-day spiritual retreat and leadership camp for young Episcopalians aged 14–25. Includes outdoor
+                worship, team workshops, campfire fellowship, and Bible studies.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">Diocesan Youth Ministry</span>
+                <button class="ev-btn-details">View Details &amp; Schedule &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 3 (Upcoming - Lenten Clergy Retreat) -->
+          <article class="ev-card ev-animate" data-status="upcoming" data-month="2026-02" data-cat="worship"
+            data-id="3">
+            <div class="ev-card__date-box">
+              <span class="ev-card__month">FEB</span>
+              <span class="ev-card__day">20</span>
+              <span class="ev-card__year">2026</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="bishop_hero.png" alt="Clergy Retreat" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--gold">Clergy &amp; Formation</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--upcoming">Upcoming</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  8:00 AM – 4:30 PM
+                </span>
+              </div>
+              <h3 class="ev-card__title">Diocesan Clergy Lenten Quiet Day and Pastoral Assembly</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                St. Augustine Retreat House, Iloilo
+              </p>
+              <p class="ev-card__summary">
+                A day of silent prayer, spiritual reflection, and theological study for all ordained clergy of the
+                Diocese in preparation for the Lenten and Easter seasons.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">Office of the Bishop</span>
+                <button class="ev-btn-details">View Details &amp; Schedule &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 4 (Upcoming - Easter Community Health Outreach) -->
+          <article class="ev-card ev-animate" data-status="upcoming" data-month="2026-04" data-cat="outreach"
+            data-id="4">
+            <div class="ev-card__date-box">
+              <span class="ev-card__month">APR</span>
+              <span class="ev-card__day">08</span>
+              <span class="ev-card__year">2026</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="gallery_outreach.png" alt="Medical Outreach" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--green">Outreach &amp; Service</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--upcoming">Upcoming</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  7:30 AM – 3:00 PM
+                </span>
+              </div>
+              <h3 class="ev-card__title">Post-Easter Community Health &amp; Dental Mission</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                Barangay Cabatuan Community Center, Iloilo
+              </p>
+              <p class="ev-card__summary">
+                Free medical and dental consultations, vision screening, and distribution of medicines for families in
+                rural missions, organized by Episcopal Community Services.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">Episcopal Community Services</span>
+                <button class="ev-btn-details">View Details &amp; Schedule &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================= ARCHIVED PAST EVENTS ================= -->
+
+          <!-- Event 12 (Past - June 2026 Independence Day Liturgy) -->
+          <article class="ev-card ev-card--past ev-animate" data-status="past" data-month="2026-06" data-cat="worship"
+            data-id="12">
+            <div class="ev-card__date-box ev-card__date-box--archived">
+              <span class="ev-card__month">JUN</span>
+              <span class="ev-card__day">12</span>
+              <span class="ev-card__year">2026</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="gallery_worship.png" alt="Independence Day Liturgy" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--red">Worship &amp; Liturgy</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--archived">Archived</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  Jun 12, 2026 (Completed)
+                </span>
+              </div>
+              <h3 class="ev-card__title">Independence Day Diocesan Thanksgiving Liturgy &amp; Peace Service</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                Cathedral of the Resurrection, Iloilo City
+              </p>
+              <p class="ev-card__summary">
+                RECAP: A solemn ecumenical Eucharist celebrating national heritage, civic peace, and community
+                thanksgiving, attended by municipal leaders and diocesan clergy.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">Diocesan Ecumenical Council</span>
+                <button class="ev-btn-details">View Details &amp; Schedule &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 5 (Past - 45th Diocesan Synod) -->
+          <article class="ev-card ev-card--past ev-animate" data-status="past" data-month="2025-11"
+            data-cat="convention" data-id="5">
+            <div class="ev-card__date-box ev-card__date-box--archived">
+              <span class="ev-card__month">NOV</span>
+              <span class="ev-card__day">14</span>
+              <span class="ev-card__year">2025</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="gallery_convention.png" alt="Diocesan Convention" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--red">Conventions</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--archived">Archived</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  Nov 14–16, 2025 (Completed)
+                </span>
+              </div>
+              <h3 class="ev-card__title">45th Annual Diocesan Convention &amp; Legislative Synod</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                Diocesan Center Auditorium, Iloilo City
+              </p>
+              <p class="ev-card__summary">
+                Official annual synod meeting of lay delegates and clergy. Enacted the 2026 Diocesan Mission Plan,
+                elected committee officers, and celebrated diocesan ministries.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">Diocesan Synod Secretariat</span>
+                <button class="ev-btn-details">View Recap &amp; Minutes &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 6 (Past - Feast of Dedication) -->
+          <article class="ev-card ev-card--past ev-animate" data-status="past" data-month="2025-10" data-cat="worship"
+            data-id="6">
+            <div class="ev-card__date-box ev-card__date-box--archived">
+              <span class="ev-card__month">OCT</span>
+              <span class="ev-card__day">25</span>
+              <span class="ev-card__year">2025</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="hero3.png" alt="Festal Service" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--red">Worship &amp; Liturgy</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--archived">Archived</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  Oct 25, 2025 (Completed)
+                </span>
+              </div>
+              <h3 class="ev-card__title">Diocesan Festival of Dedication &amp; Parish Anniversary</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                St. Mary's Episcopal Parish
+              </p>
+              <p class="ev-card__summary">
+                A joyful anniversary thanksgiving service presided by the Bishop with choral anthem presentations,
+                confirmation of 35 candidates, and parish community feast.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">St. Mary Parish Vestry</span>
+                <button class="ev-btn-details">View Recap &amp; Minutes &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 7 (Past - Youth Leadership Summit) -->
+          <article class="ev-card ev-card--past ev-animate" data-status="past" data-month="2025-08" data-cat="youth"
+            data-id="7">
+            <div class="ev-card__date-box ev-card__date-box--archived">
+              <span class="ev-card__month">AUG</span>
+              <span class="ev-card__day">10</span>
+              <span class="ev-card__year">2025</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="hero1.png" alt="Youth Leadership Summit" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--blue">Youth &amp; Camps</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--archived">Archived</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  Aug 10–12, 2025 (Completed)
+                </span>
+              </div>
+              <h3 class="ev-card__title">Annual Diocesan Youth Leadership Summit 2025</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                Holy Trinity Center, Iloilo
+              </p>
+              <p class="ev-card__summary">
+                Over 200 youth leaders assembled for leadership development, Christian stewardship workshops, praise
+                worship sessions, and campus ministry planning.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">Diocesan Youth Council</span>
+                <button class="ev-btn-details">View Recap &amp; Minutes &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Event 8 (Past - Typhoon Relief Outreach) -->
+          <article class="ev-card ev-card--past ev-animate" data-status="past" data-month="2025-06" data-cat="outreach"
+            data-id="8">
+            <div class="ev-card__date-box ev-card__date-box--archived">
+              <span class="ev-card__month">JUN</span>
+              <span class="ev-card__day">02</span>
+              <span class="ev-card__year">2025</span>
+            </div>
+            <div class="ev-card__media">
+              <img src="hero5.png" alt="Relief Mission" class="ev-card__img" loading="lazy">
+              <span class="ev-tag ev-tag--green">Outreach &amp; Service</span>
+            </div>
+            <div class="ev-card__content">
+              <div class="ev-card__header">
+                <span class="ev-card__status-tag ev-card__status-tag--archived">Archived</span>
+                <span class="ev-card__time">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  Jun 02, 2025 (Completed)
+                </span>
+              </div>
+              <h3 class="ev-card__title">Typhoon Emergency Relief &amp; Care Distribution</h3>
+              <p class="ev-card__location">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                Coastal Parishes, Antique
+              </p>
+              <p class="ev-card__summary">
+                Emergency assistance drive providing food packs, clean water, building materials, and pastoral
+                counseling to communities affected by severe weather.
+              </p>
+              <div class="ev-card__footer">
+                <span class="ev-card__organizer">Disaster Relief Taskforce</span>
+                <button class="ev-btn-details">View Recap &amp; Minutes &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <!-- /.ev-list -->
+
+        <!-- Empty state container -->
+        <div class="ev-empty-state" id="emptyState" hidden>
+          <div class="ev-empty-state__icon" aria-hidden="true">📅</div>
+          <h3 class="ev-empty-state__title">No events found</h3>
+          <p class="ev-empty-state__desc">There are currently no events matching your selected filter. Please try
+            switching category filters or view upcoming events.</p>
+          <button class="ev-empty-state__btn" id="resetEventsBtn">Show All Events</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== EVENT DETAIL MODAL ===== -->
+    <div class="ev-modal" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="ev-modal__backdrop" id="modalBackdrop"></div>
+      <div class="ev-modal__dialog">
+        <button class="ev-modal__close" id="modalCloseBtn" aria-label="Close event detail">&times;</button>
+
+        <article class="ev-modal__content">
+          <header class="ev-modal__header">
+            <div class="ev-modal__tags">
+              <span class="ev-tag ev-tag--red" id="modalTag">Category</span>
+              <span class="ev-card__status-tag" id="modalStatusTag">Status</span>
+            </div>
+            <h1 class="ev-modal__title" id="modalTitle">Event Title</h1>
+          </header>
+
+          <div class="ev-modal__hero-box">
+            <div class="ev-modal__date-badge" id="modalDateBadge">
+              <span class="ev-modal__month" id="modalMonth">DEC</span>
+              <span class="ev-modal__day" id="modalDay">24</span>
+            </div>
+            <div class="ev-modal__quick-facts">
+              <div class="ev-modal__fact">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <div>
+                  <strong>Date &amp; Time</strong>
+                  <span id="modalTimeText">Dec 24, 2025 &bull; 10:30 PM</span>
+                </div>
+              </div>
+              <div class="ev-modal__fact">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                <div>
+                  <strong>Venue Location</strong>
+                  <span id="modalVenueText">Cathedral of the Resurrection</span>
+                </div>
+              </div>
+              <div class="ev-modal__fact">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                </svg>
+                <div>
+                  <strong>Organizer</strong>
+                  <span id="modalOrganizerText">Cathedral Parish Council</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ev-modal__body" id="modalBody">
+            <!-- Multi-paragraph detailed text injected by JS -->
+          </div>
+
+          <footer class="ev-modal__footer">
+            <div class="ev-modal__inquiry">
+              <span>Questions about this event? Contact the Diocesan Office at <strong>(033) 000-0000</strong></span>
+            </div>
+            <button class="ev-modal__done-btn" id="modalDoneBtn">Close Event Details</button>
+          </footer>
+        </article>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="ecp-footer" role="contentinfo">
+    <div class="ecp-footer__top">
+      <div class="ecp-footer__inner">
+
+        <!-- Brand -->
+        <div class="ecp-footer__brand">
+          <a href="index.html" class="ecp-footer__logo">
+            <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-footer__seal">
+            <span class="ecp-footer__name">Episcopal Diocese of<br>Central Philippines</span>
+          </a>
+          <p class="ecp-footer__tagline">A community of faith serving Central Philippines in mission and unity.</p>
+
+          <a href="#" class="ecp-social" aria-label="Visit our Facebook page" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" class="ecp-social__icon" aria-hidden="true">
+              <path d="M15.12 8.5H13V7c0-.69.46-.85.78-.85h1.3V4.02L13.1 4C10.9 4 10 5.6 10 7.13V8.5H8.5v2.4H10V20h3v-9.1h1.94l.3-2.4z"/>
+            </svg>
+            <span class="ecp-social__label">Official Facebook Page</span>
+          </a>
+        </div>
+
+        <!-- Quick Links (Spacious 2-Column Grid) -->
+        <div class="ecp-footer__col ecp-footer__col--wide">
+          <h4 class="ecp-footer__heading">Quick Navigation</h4>
+          <ul class="ecp-footer__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="churches.html">Churches Directory</a></li>
+            <li><a href="history.html">History of the Diocese</a></li>
+            <li><a href="news.html">News &amp; Statements</a></li>
+            <li><a href="vision_mission.html">Vision &amp; Mission</a></li>
+            <li><a href="events.html">Events Calendar</a></li>
+            <li><a href="bishop.html">Bishop's Profile</a></li>
+            <li><a href="ministries.html">Ministries &amp; Programs</a></li>
+            <li><a href="bishop_succession.html">Succession of Bishops</a></li>
+            <li><a href="constitution_canons.html">ECP Constitution &amp; Canons</a></li>
+            <li><a href="catechism.html">The Catechism</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="ecp-footer__col">
+          <h4 class="ecp-footer__heading">Diocesan Secretariat</h4>
+          <ul class="ecp-footer__contact">
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              </div>
+              <span>Cathedral of the Resurrection Complex, Gen. Luna St., Iloilo City, Iloilo 5000</span>
+            </li>
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.9 21 3 12.1 3 1c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+              </div>
+              <span>(+63 33) 337-1290 &bull; (+63 2) 8723-0441</span>
+            </li>
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2-8 6-8-6z"/></svg>
+              </div>
+              <span>diocesan.office@edcp.ph</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="ecp-footer__bottom">
+      <div class="ecp-footer__bottom-inner">
+        <p>&copy; <span id="ecp-year">2026</span> Episcopal Diocese of Central Philippines. All Rights Reserved.</p>
+        <span class="ecp-footer__affiliation">A Jurisdiction of the Episcopal Church in the Philippines &bull; Anglican Communion</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="navbar.js"></script>
+  <script src="footer.js"></script>
+  <script src="events.js"></script>
+</body>
+
+</html>

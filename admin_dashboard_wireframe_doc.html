@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EDCP Admin Portal — Low-Fidelity UI Wireframe Specification (Grayscale)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      filter: grayscale(100%) !important;
+    }
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #1E1E1E;
+      background: #F4F4F4;
+      margin: 0;
+      padding: 12px;
+      filter: grayscale(100%) !important;
+    }
+
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    /* Page Header */
+    .page-title {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 15pt;
+      font-weight: 700;
+      color: #000000;
+      margin: 0 0 2px 0;
+    }
+    .page-sub {
+      font-size: 9pt;
+      color: #666666;
+      margin: 0 0 12px 0;
+    }
+
+    /* Canvas Wrapper (Low-Fi Greyscale Frame) */
+    .figma-frame {
+      background: #FFFFFF;
+      border: 1px solid #CCCCCC;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    /* Wireframe Blocks (Low-Fi Gray Boxes) */
+    .wf-block {
+      background: #E0E0E0;
+      border-radius: 4px;
+      padding: 10px 12px;
+      color: #1E1E1E;
+      position: relative;
+    }
+    .wf-title {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #1E1E1E;
+      margin: 0 0 3px 0;
+    }
+    .wf-sub {
+      font-size: 7.5pt;
+      color: #666666;
+    }
+
+    /* Grid Layout Rows */
+    .wf-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Row 1: Welcome Message (Full Width) */
+    .wf-row-header {
+      height: 90px;
+    }
+
+    /* Row 2: 4 Priority Cards */
+    .wf-row-4cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .wf-card-priority {
+      height: 100px;
+    }
+
+    /* Row 3: 6 Quick Stats Cards */
+    .wf-row-6stats {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    .wf-card-stat {
+      height: 56px;
+      padding: 6px 8px;
+    }
+    .wf-stat-title {
+      font-size: 7pt;
+      font-weight: 700;
+      color: #444444;
+      line-height: 1.2;
+    }
+
+    /* Row 4: 2 Columns (2/3 + 1/3) */
+    .wf-row-2col {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+    }
+    .wf-block-events {
+      height: 140px;
+    }
+    .wf-block-snapshot {
+      height: 140px;
+    }
+
+    /* Row 5: 3 Columns (1/3 + 1/3 + 1/3) */
+    .wf-row-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .wf-block-msg {
+      height: 135px;
+    }
+    .wf-block-news {
+      height: 135px;
+    }
+    .wf-block-activity {
+      height: 135px;
+    }
+
+    /* Row 6: Bottom Chart Block (Full Width) */
+    .wf-row-chart {
+      height: 125px;
+    }
+
+    /* Shared Row Styles */
+    .gen-row-header {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gen-block-logo {
+      height: 85px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .gen-logo-thumb {
+      width: 55px;
+      height: 55px;
+      background: #CCCCCC;
+      border-radius: 6px;
+    }
+    .gen-block-full {
+      height: 60px;
+    }
+    .gen-row-half {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .gen-block-half {
+      height: 60px;
+    }
+    .gen-block-preview {
+      height: 145px;
+      background: #D5D5D5;
+    }
+    .gen-block-btn {
+      height: 42px;
+      background: #1E1E1E;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    /* Users & Table Page Specific Styles */
+    .usr-table-block {
+      min-height: auto;
+      background: #E0E0E0;
+    }
+
+    /* Global Table Wireframe Styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #1E1E1E !important;
+    }
+    th, td {
+      color: #1E1E1E !important;
+      font-size: 7.5pt;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      font-weight: 700;
+      background: #F0F0F0;
+      border-bottom: 1px solid #CCC;
+    }
+    td {
+      border-bottom: 1px solid #EEEEEE;
+    }
+
+    /* Page Footer Info */
+    .wireframe-legend {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px dashed #CCCCCC;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: #666666;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PAGE 1: ADMIN LOGIN WIREFRAME ================= -->
+  <div class="page-title">EDCP Admin Portal &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 1: Administrative Login Screen Specification (admin_login.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame" style="background:#EAEAEB; padding:24px; min-height:680px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; position:relative;">
+
+    <!-- Background Ambient Container Placeholder Label -->
+    <div style="position:absolute; top:8px; left:12px; font-size:7pt; color:#666; text-transform:uppercase; font-weight:bold;">
+      [ Background Ambient Canvas: 3D Stained Glass Graphic Overlay ]
+    </div>
+
+    <!-- Centered Login Card Container -->
+    <div style="background:#FFFFFF; border:1px solid #CCCCCC; border-radius:12px; padding:24px 28px; width:440px; box-shadow:0 8px 30px rgba(0,0,0,0.12); margin-top:20px;">
+
+      <!-- Brand Header Bar -->
+      <div style="display:flex; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid #EEEEEE; margin-bottom:16px;">
+        <div style="width:40px; height:40px; background:#333333; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#FFF; font-weight:bold; font-size:9pt;">
+          SEAL
+        </div>
+        <div>
+          <div style="font-size:12pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif;">edcp.admin</div>
+          <div style="font-size:7pt; color:#666; text-transform:uppercase; letter-spacing:0.05em;">Central Philippines</div>
+        </div>
+      </div>
+
+      <!-- Title & Subtitle -->
+      <h2 style="font-size:16pt; font-weight:bold; color:#1E1E1E; margin:0 0 4px 0;">Sign in</h2>
+      <p style="font-size:8.5pt; color:#666666; margin:0 0 16px 0;">Enter your administrative credentials to access the portal</p>
+
+      <!-- Conditional Alert Box -->
+      <div style="background:#F0F0F0; border:1px solid #CCCCCC; border-left:3px solid #333333; padding:8px 10px; border-radius:4px; margin-bottom:14px; display:flex; gap:8px; align-items:center;">
+        <span style="color:#333333; font-size:9pt; font-weight:bold;">⚠️</span>
+        <span style="font-size:7.5pt; color:#333333; font-weight:600;">Invalid account credentials message notification alert</span>
+      </div>
+
+      <!-- Username Field -->
+      <div style="margin-bottom:12px;">
+        <label style="display:block; font-size:8pt; font-weight:700; color:#333333; margin-bottom:4px;">Email address or username *</label>
+        <div style="background:#F9F9F9; border:1px solid #CCCCCC; padding:8px 10px; border-radius:6px; font-size:8.5pt; color:#888888;">
+          e.g. admin@edcp.ph
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div style="margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <label style="font-size:8pt; font-weight:700; color:#333333;">Password *</label>
+          <span style="font-size:7.5pt; color:#333333; font-weight:600; text-decoration:underline;">Forgot password?</span>
+        </div>
+        <div style="background:#F9F9F9; border:1px solid #CCCCCC; padding:8px 10px; border-radius:6px; font-size:8.5pt; display:flex; justify-content:space-between; align-items:center; color:#888888;">
+          <span>••••••••</span>
+          <span style="font-size:9pt; color:#666;" title="Toggle Password">👁</span>
+        </div>
+      </div>
+
+      <!-- Remember Me Checkbox -->
+      <div style="margin-bottom:18px; display:flex; align-items:center; gap:8px;">
+        <div style="width:14px; height:14px; background:#333333; border-radius:3px; display:flex; align-items:center; justify-content:center; color:#FFF; font-size:7pt; font-weight:bold;">✓</div>
+        <span style="font-size:8pt; color:#444444;">Remember this device for 30 days</span>
+      </div>
+
+      <!-- Primary Action Button -->
+      <div style="background:#1E1E1E; color:#FFFFFF; padding:10px; border-radius:6px; font-size:9pt; font-weight:bold; text-align:center;">
+        Sign in
+      </div>
+
+    </div>
+
+    <!-- Page Bottom Footer -->
+    <div style="margin-top:24px; text-align:center; font-size:7.5pt; color:#666666;">
+      <div style="display:flex; justify-content:center; gap:8px; margin-bottom:4px;">
+        <span>&larr; Public Reader Website</span> &bull;
+        <span>Help &amp; Support</span> &bull;
+        <span>Terms of use</span> &bull;
+        <span>Privacy &amp; cookies</span>
+      </div>
+      <div>Episcopal Diocese of Central Philippines &bull; Confidential Portal System</div>
+    </div>
+
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 1 of 17: Administrative Login Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 2: ADMIN DASHBOARD WIREFRAME ================= -->
+  <div class="page-title">EDCP Admin Dashboard &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 2: Overview Dashboard Layout Specification (admin_dashboard.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame">
+
+    <div class="wf-grid">
+
+      <!-- Row 1: Welcome Message -->
+      <div class="wf-block wf-row-header">
+        <div class="wf-title" style="font-size: 14pt;">Welcome Message</div>
+        <div class="wf-sub">Header banner with EDCP seal, logged-in status, and quick action buttons</div>
+      </div>
+
+      <!-- Row 2: 4 Priority Cards -->
+      <div class="wf-row-4cards">
+        <div class="wf-block wf-card-priority">
+          <div class="wf-title">Messages</div>
+          <div class="wf-sub">3 Unread inquiries</div>
+        </div>
+        <div class="wf-block wf-card-priority">
+          <div class="wf-title">News Draft</div>
+          <div class="wf-sub">2 Articles pending</div>
+        </div>
+        <div class="wf-block wf-card-priority">
+          <div class="wf-title">Upcoming Events</div>
+          <div class="wf-sub">4 Scheduled events</div>
+        </div>
+        <div class="wf-block wf-card-priority">
+          <div class="wf-title">Post</div>
+          <div class="wf-sub">1 Scheduled post</div>
+        </div>
+      </div>
+
+      <!-- Row 3: 6 Quick Metric Cards -->
+      <div class="wf-row-6stats">
+        <div class="wf-block wf-card-stat">
+          <div class="wf-stat-title">Churches</div>
+        </div>
+        <div class="wf-block wf-card-stat">
+          <div class="wf-stat-title">News Articles</div>
+        </div>
+        <div class="wf-block wf-card-stat">
+          <div class="wf-stat-title">Total Events</div>
+        </div>
+        <div class="wf-block wf-card-stat">
+          <div class="wf-stat-title">Gallery Albums</div>
+        </div>
+        <div class="wf-block wf-card-stat">
+          <div class="wf-stat-title">Total Photos</div>
+        </div>
+        <div class="wf-block wf-card-stat">
+          <div class="wf-stat-title">Unread Messages</div>
+        </div>
+      </div>
+
+      <!-- Row 4: 2 Column Main Section (Events + Diocese Snapshot) -->
+      <div class="wf-row-2col">
+        <div class="wf-block wf-block-events">
+          <div class="wf-title">Upcoming Diocesan Events</div>
+          <div class="wf-sub">Feast of Holy Trinity, Youth Workshop, Synod Meeting</div>
+        </div>
+        <div class="wf-block wf-block-snapshot">
+          <div class="wf-title">Diocese Snapshot</div>
+          <div class="wf-sub">Churches, Clergy, Archdeaconries, Ministries</div>
+        </div>
+      </div>
+
+      <!-- Row 5: 3 Column Operational Section (Messages + News + Activity) -->
+      <div class="wf-row-3col">
+        <div class="wf-block wf-block-msg">
+          <div class="wf-title">Recent Contact Inquiries</div>
+          <div class="wf-sub">Inquiries waiting response</div>
+        </div>
+        <div class="wf-block wf-block-news">
+          <div class="wf-title">Latest News</div>
+          <div class="wf-sub">Published news stream</div>
+        </div>
+        <div class="wf-block wf-block-activity">
+          <div class="wf-title">Recent Activity</div>
+          <div class="wf-sub">CMS audit log stream</div>
+        </div>
+      </div>
+
+      <!-- Row 6: Bottom Chart Block -->
+      <div class="wf-block wf-row-chart">
+        <div class="wf-title">Visitor Analytics &amp; Website Performance</div>
+        <div class="wf-sub">Monthly unique visitors, page view bar charts, and top viewed pages</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 2 of 17: Admin Dashboard Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 3: ADMIN GENERAL INFO WIREFRAME ================= -->
+  <div class="page-title">EDCP General Information &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 3: General Information Settings Layout Specification (admin_general_info.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame">
+
+    <div class="wf-grid">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header">
+        <div>
+          <div class="wf-title" style="font-size: 13pt;">General Information Settings</div>
+          <div class="wf-sub">Edit and update core Diocese identity details and contact information</div>
+        </div>
+        <div style="background:#CCCCCC; padding:5px 12px; border-radius:4px; font-size:8pt; font-weight:600;">
+          &larr; Back to Dashboard
+        </div>
+      </div>
+
+      <!-- Row 2: Form Main Header & Description -->
+      <div class="wf-block" style="height: 55px;">
+        <div class="wf-title">Diocese Information &amp; Branding Settings</div>
+        <div class="wf-sub">Updates saved here control seal logo, address, phone, and email across public footers</div>
+      </div>
+
+      <!-- Row 3: Logo Upload Section -->
+      <div class="wf-block gen-block-logo">
+        <div class="gen-logo-thumb"></div>
+        <div>
+          <div class="wf-title" style="font-size: 9.5pt;">Official Diocese Logo / Seal Upload</div>
+          <div style="background:#CCCCCC; display:inline-block; padding:3px 8px; border-radius:3px; font-size:7.5pt; margin-top:2px;">
+            Choose &amp; Upload Logo
+          </div>
+          <div class="wf-sub" style="margin-top:2px;">Supported Formats: High-Resolution PNG, JPG, or SVG</div>
+        </div>
+      </div>
+
+      <!-- Row 4: Diocese Name Field -->
+      <div class="wf-block gen-block-full">
+        <div class="wf-title" style="font-size: 9pt;">Diocese Name</div>
+        <div style="background:#FFFFFF; border:1px solid #CCCCCC; padding:4px 8px; border-radius:3px; font-size:8.5pt; color:#555555; margin-top:2px;">
+          Episcopal Diocese of Central Philippines
+        </div>
+      </div>
+
+      <!-- Row 5: Address Field -->
+      <div class="wf-block gen-block-full">
+        <div class="wf-title" style="font-size: 9pt;">Address</div>
+        <div style="background:#FFFFFF; border:1px solid #CCCCCC; padding:4px 8px; border-radius:3px; font-size:8.5pt; color:#555555; margin-top:2px;">
+          Diocesan Office, Iloilo City, Philippines
+        </div>
+      </div>
+
+      <!-- Row 6: Telephone & Email Fields (Half Width) -->
+      <div class="gen-row-half">
+        <div class="wf-block gen-block-half">
+          <div class="wf-title" style="font-size: 9pt;">Telephone</div>
+          <div style="background:#FFFFFF; border:1px solid #CCCCCC; padding:4px 6px; border-radius:3px; font-size:8pt; color:#555555; margin-top:2px;">
+            (033) 000-0000
+          </div>
+        </div>
+        <div class="wf-block gen-block-half">
+          <div class="wf-title" style="font-size: 9pt;">Email</div>
+          <div style="background:#FFFFFF; border:1px solid #CCCCCC; padding:4px 6px; border-radius:3px; font-size:8pt; color:#555555; margin-top:2px;">
+            info@edcp.example.com
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 7: Live Contact Card Preview Section -->
+      <div class="wf-block gen-block-preview">
+        <div class="wf-title" style="font-size: 9.5pt; color: #1E1E1E;">Live Contact Card Preview</div>
+        <div style="margin-top:6px; display:flex; flex-direction:column; gap:6px; font-size:8pt;">
+          <div><strong>📍 ADDRESS:</strong> Diocesan Office, Iloilo City, Philippines</div>
+          <div><strong>📞 TELEPHONE:</strong> (033) 000-0000</div>
+          <div><strong>✉ EMAIL:</strong> info@edcp.example.com</div>
+        </div>
+      </div>
+
+      <!-- Row 8: Action Save Button -->
+      <div class="wf-block gen-block-btn">
+        Save General Info
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 3 of 17: General Information Settings Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 4: ADMIN USERS WIREFRAME ================= -->
+  <div class="page-title">EDCP User Management &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 4: User Accounts &amp; Security Credentials Layout Specification (admin_users.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame">
+
+    <div class="wf-grid">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header">
+        <div>
+          <div class="wf-title" style="font-size: 13pt;">User &amp; Password Management</div>
+          <div class="wf-sub">Manage administrator access accounts, roles, and password credentials</div>
+        </div>
+        <div style="background:#CCCCCC; padding:5px 12px; border-radius:4px; font-size:8pt; font-weight:600;">
+          &larr; Back to Dashboard
+        </div>
+      </div>
+
+      <!-- Row 2: Create New User Account Form Card -->
+      <div class="wf-block">
+        <div class="wf-title">Create New User Account</div>
+        <div class="wf-sub">Fill in the account credentials below. New users are assigned standard default initial password.</div>
+        
+        <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:6px; margin-top:8px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; color:#333;">Full Name: [ e.g. Fr. Joseph Ramos ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; color:#333;">Username: [ e.g. jramos ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; color:#333;">Email Address: [ e.g. jramos@edcp.ph ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; color:#333;">Access Role: [ Admin ▾ ]</div>
+        </div>
+        <div style="background:#F0F0F0; border:1px solid #CCCCCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; margin-top:6px; color:#555555;">
+          Default Initial Password: <strong>Edcpuser123</strong> (Notice: New users can update password on initial login)
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:8px;">
+          <span style="background:#CCCCCC; padding:3px 10px; border-radius:3px; font-size:7.5pt;">Clear Form</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:7.5pt; font-weight:600;">+ Save &amp; Create User</span>
+        </div>
+      </div>
+
+      <!-- Row 3: Change Password Section Card -->
+      <div class="wf-block">
+        <div class="wf-title">🔑 Change My Password</div>
+        <div class="wf-sub">Update security credentials and access password for your currently logged-in account</div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; margin-top:6px; color:#333;">
+          Active Logged-In Account: <strong>Diocesan Administrator (edcpadmin)</strong>
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; margin-top:6px; display:flex; justify-content:space-between; color:#333;">
+          <span>Current Password: [ ***************** ]</span>
+          <span>👁 (Toggle Visibility)</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:6px; margin-top:6px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; color:#333;">
+            New Password [ ********* ] 👁
+            <div style="height:3px; background:#666666; border-radius:2px; margin-top:3px; width:80%;"></div>
+            <span style="font-size:6.5pt; color:#666666;">Strong Password</span>
+          </div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; color:#333;">
+            Confirm New Password [ ********* ] 👁
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:8px;">
+          <span style="background:#CCCCCC; padding:3px 10px; border-radius:3px; font-size:7.5pt;">Reset</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:7.5pt; font-weight:600;">🔑 Update My Password</span>
+        </div>
+      </div>
+
+      <!-- Row 4: Existing Admin Accounts Table Card -->
+      <div class="wf-block usr-table-block">
+        <div class="wf-title">Existing Admin Accounts</div>
+        <div class="wf-sub">Repository of active and registered system administrators</div>
+        
+        <div style="background:#FFFFFF; border:1px solid #CCC; margin-top:6px; padding:6px; border-radius:4px;">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>FULL NAME</th>
+                <th>USERNAME</th>
+                <th>EMAIL ADDRESS</th>
+                <th>ACCESS LEVEL</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#1</td>
+                <td><strong>Diocesan Administrator</strong></td>
+                <td>edcpadmin</td>
+                <td>admin@edcp.ph</td>
+                <td><span style="background:#1E1E1E; color:#FFF; padding:1px 5px; border-radius:3px; font-size:7pt;">Super Admin</span></td>
+                <td><span style="color:#333333; font-weight:bold;">Active</span></td>
+                <td>[ Edit ] [ Delete ]</td>
+              </tr>
+              <tr>
+                <td>#2</td>
+                <td><strong>Secretariat Admin</strong></td>
+                <td>edcpadmin2026</td>
+                <td>secretariat@edcp.ph</td>
+                <td><span style="background:#555555; color:#FFF; padding:1px 5px; border-radius:3px; font-size:7pt;">Admin</span></td>
+                <td><span style="color:#333333; font-weight:bold;">Active</span></td>
+                <td>[ Edit ] [ Delete ]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 4 of 17: User Management Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 5: ADMIN HISTORY WIREFRAME ================= -->
+  <div class="page-title">EDCP History &amp; Timeline &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 5: History Narrative &amp; Timeline Manager Layout Specification (admin_history.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame">
+
+    <div class="wf-grid">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header">
+        <div>
+          <div class="wf-title" style="font-size: 13pt;">Diocesan History &amp; Timeline Manager</div>
+          <div class="wf-sub">Edit main historical narrative content and manage chronological milestones</div>
+        </div>
+        <div style="background:#CCCCCC; padding:5px 12px; border-radius:4px; font-size:8pt; font-weight:600;">
+          View Public History Page ↗
+        </div>
+      </div>
+
+      <!-- Row 2: Section 1 — Edit Main History Content Card -->
+      <div class="wf-block">
+        <div class="wf-title">Edit Main History Content</div>
+        <div class="wf-sub">Edit headline and dynamic narrative paragraphs displayed on public history.html</div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; margin-top:6px; color:#333;">
+          Main History Headline Title *: [ A Legacy of Faith and Service ]
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:5px 6px; border-radius:3px; font-size:7.5pt; margin-top:6px; color:#333;">
+          <div style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:2px;">
+            <span>Paragraph 1</span>
+          </div>
+          <div>The history of the Episcopal Diocese of Central Philippines is intertwined with the introduction...</div>
+        </div>
+
+        <div style="background:#FFFFFF; border:1px dashed #666666; padding:5px 6px; border-radius:3px; font-size:7.5pt; margin-top:4px; display:flex; justify-content:space-between; align-items:center; color:#333;">
+          <span>Paragraph 2 (Added paragraph)</span>
+          <span style="color:#333333; font-size:7pt; font-weight:bold;">[ Remove ]</span>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+          <span style="border:1px dashed #666666; color:#333333; padding:3px 10px; border-radius:3px; font-size:7.5pt; font-weight:600;">+ Add Another Paragraph</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:7.5pt; font-weight:600;">Save Main History Content</span>
+        </div>
+      </div>
+
+      <!-- Row 3: Section 2 — Add/Edit Chronological Milestone Form Card -->
+      <div class="wf-block">
+        <div class="wf-title">Add / Edit Chronological Milestone</div>
+        <div class="wf-sub">Add new milestones to the historical timeline</div>
+
+        <div style="display:grid; grid-template-columns: 1fr 3fr; gap:6px; margin-top:6px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; color:#333;">Milestone Year *: [ 1898 ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; color:#333;">Heading Title *: [ First Anglican Services ]</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; margin-top:4px; color:#333;">
+          Event Description &amp; Historical Narrative *: [ Enter detailed historical text... ]
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:6px;">
+          <span style="background:#CCCCCC; padding:3px 10px; border-radius:3px; font-size:7.5pt;">Clear Inputs</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:7.5pt; font-weight:600;">+ Save Milestone to Timeline</span>
+        </div>
+      </div>
+
+      <!-- Row 4: Section 3 — Chronological Milestones Table Card -->
+      <div class="wf-block usr-table-block">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="wf-title">Chronological Milestones Table</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:2px 6px; border-radius:3px; font-size:7.5pt; color:#333;">
+            🔍 Search milestones...
+          </div>
+        </div>
+        <div class="wf-sub">Repository of timeline milestones</div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; margin-top:6px; padding:6px; border-radius:4px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:50px;">YEAR</th>
+                <th style="width:140px;">MILESTONE TITLE</th>
+                <th>EVENT DESCRIPTION</th>
+                <th style="width:70px;">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span style="background:#333333; color:#FFF; padding:1px 4px; border-radius:2px; font-size:6.5pt;">1898</span></td>
+                <td><strong>First Anglican Worship Services</strong></td>
+                <td>Early Anglican chaplains celebrated regular services in Manila...</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+              <tr>
+                <td><span style="background:#333333; color:#FFF; padding:1px 4px; border-radius:2px; font-size:6.5pt;">1901</span></td>
+                <td><strong>Establishment of Missionary District</strong></td>
+                <td>General Convention established Missionary District...</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+              <tr>
+                <td><span style="background:#333333; color:#FFF; padding:1px 4px; border-radius:2px; font-size:6.5pt;">1971</span></td>
+                <td><strong>Creation of Diocese of Central Philippines</strong></td>
+                <td>Missionary District divided into autonomous dioceses...</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 5 of 17: Diocesan History Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 6: ADMIN VISION & MISSION WIREFRAME ================= -->
+  <div class="page-title">EDCP Vision &amp; Mission &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 6: Vision, Mission &amp; Scripture Manager Layout Specification (admin_vision_mission.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame">
+
+    <div class="wf-grid">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header">
+        <div>
+          <div class="wf-title" style="font-size: 13pt;">Vision &amp; Mission Manager</div>
+          <div class="wf-sub">Edit Diocesan Vision Statement, Mission Statement, and Key Scripture Passages</div>
+        </div>
+        <div style="background:#CCCCCC; padding:5px 12px; border-radius:4px; font-size:8pt; font-weight:600;">
+          View Public Page ↗
+        </div>
+      </div>
+
+      <!-- Row 2: Section 1 — Diocesan Vision Statement Section Card -->
+      <div class="wf-block">
+        <div class="wf-title">Diocesan Vision Statement</div>
+        <div class="wf-sub">The overarching spiritual vision guiding the diocese</div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; margin-top:6px; color:#333;">
+          Vision Headline / Main Statement: [ A Diocese where all people are made whole in Christ... ]
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:5px 6px; border-radius:3px; font-size:7.5pt; margin-top:4px; color:#333;">
+          Vision Elaborated Text: [ We envision a Diocese that is alive with the Spirit — where every parish... ]
+        </div>
+      </div>
+
+      <!-- Row 3: Section 2 — Diocesan Mission Statement Section Card -->
+      <div class="wf-block">
+        <div class="wf-title">Diocesan Mission Statement</div>
+        <div class="wf-sub">The core mission statement outlining our daily calling and ministry</div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; margin-top:6px; color:#333;">
+          Mission Headline: [ Proclaiming the Gospel, Serving the People, Building the Church. ]
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:5px 6px; border-radius:3px; font-size:7.5pt; margin-top:4px; color:#333;">
+          Mission Body Text: [ The mission of the Episcopal Diocese of Central Philippines is to proclaim... ]
+        </div>
+      </div>
+
+      <!-- Row 4: Section 3 — Guiding Scripture & Verse Reference Card -->
+      <div class="wf-block">
+        <div class="wf-title">Guiding Scripture &amp; Verse Reference</div>
+        <div class="wf-sub">Scripture quote and Bible reference displayed alongside the Vision card</div>
+
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:6px; margin-top:6px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; color:#333;">
+            Scripture Quote Text: [ Where there is no vision, the people perish. ]
+          </div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:8pt; color:#333;">
+            Bible Citation: [ Proverbs 29:18 ]
+          </div>
+        </div>
+
+        <div style="background:#F4F4F4; border:1px solid #CCCCCC; border-left:4px solid #333333; padding:6px 10px; border-radius:4px; margin-top:8px; font-size:8pt; color:#333;">
+          <span style="font-size:7pt; font-weight:bold; color:#1E1E1E; display:block; margin-bottom:2px;">LIVE CARD QUOTE PREVIEW</span>
+          <div style="font-style:italic; font-family:Georgia,serif;">"Where there is no vision, the people perish."</div>
+          <div style="font-weight:bold; margin-top:2px; text-align:right;">— Proverbs 29:18</div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:8px;">
+          <span style="background:#1E1E1E; color:#FFF; padding:5px 14px; border-radius:3px; font-size:8pt; font-weight:600;">✓ Save Vision &amp; Mission</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 6 of 17: Vision &amp; Mission Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 7: ADMIN BISHOP PROFILE WIREFRAME ================= -->
+  <div class="page-title">EDCP Bishop's Profile &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 7: Bishop Profile, Pastoral Message &amp; Service Timeline Manager (admin_bishop.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame">
+
+    <div class="wf-grid">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header">
+        <div>
+          <div class="wf-title" style="font-size: 13pt;">Bishop's Profile &amp; Pastoral Message Manager</div>
+          <div class="wf-sub">Edit Diocesan Bishop details, pastoral message, and service &amp; formation timeline</div>
+        </div>
+        <div style="background:#CCCCCC; padding:5px 12px; border-radius:4px; font-size:8pt; font-weight:600;">
+          View Public Bishop's Profile ↗
+        </div>
+      </div>
+
+      <!-- Row 2: Section 1 — Diocesan Bishop Profile Details Form Card -->
+      <div class="wf-block">
+        <div class="wf-title">Diocesan Bishop Profile Details</div>
+        <div class="wf-sub">Main biography and quick facts for public bishop.html</div>
+
+        <div style="display:flex; gap:10px; margin-top:6px; align-items:center;">
+          <div style="width:45px; height:45px; background:#BBB; border-radius:4px; flex-shrink:0;"></div>
+          <div style="background:#FFFFFF; border:1px dashed #CCC; flex-grow:1; padding:5px; border-radius:4px; font-size:7.5pt; color:#333;">
+            Click to upload new official portrait photo (PNG, JPG, WEBP)
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:6px; margin-top:6px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; color:#333;">Name: [ The Rt. Rev. ... ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; color:#333;">Ordination: [ 1995 ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; color:#333;">Installation: [ Oct 15, 2018 ]</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-top:4px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; color:#333;">Diocese (Static): [ EDCP ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; color:#333;">Office Number: [ (+63 33) 337-1290 ]</div>
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; margin-top:4px; color:#333;">
+          Biography: [ The Right Reverend serves as Diocesan Bishop of EDCP... ]
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:7.5pt; font-weight:600;">Save Bishop Profile</span>
+        </div>
+      </div>
+
+      <!-- Row 3: Section 2 — Message from the Bishop (Pastoral Letter) Card -->
+      <div class="wf-block">
+        <div class="wf-title">Message from the Bishop (Pastoral Letter)</div>
+        <div class="wf-sub">Edits the pastoral letter and scripture quote on bishop.html</div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-top:6px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; color:#333;">Salutation: [ Dear Friends in Christ, ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; color:#333;">Scripture Epigraph: [ "I came that they..." — John 10:10 ]</div>
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; margin-top:4px; color:#333;">
+          Pastoral Message Body: [ Grace and peace to you in the name of our Lord Jesus Christ... ]
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:7.5pt; font-weight:600;">Save Pastoral Message</span>
+        </div>
+      </div>
+
+      <!-- Row 4: Section 3 & 4 — Service & Formation Milestones Table Card -->
+      <div class="wf-block usr-table-block">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="wf-title">Service &amp; Formation Milestones <span style="background:#333333; color:#FFF; padding:1px 5px; border-radius:10px; font-size:7pt;">9</span></div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:2px 6px; border-radius:3px; font-size:7.5pt; color:#333;">🔍 Search service...</div>
+        </div>
+        <div class="wf-sub">Journey in Ministry timeline table</div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; margin-top:4px; padding:5px; border-radius:4px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:50px;">YEAR</th>
+                <th style="width:130px;">ROLE / TITLE</th>
+                <th>DESCRIPTION NARRATIVE</th>
+                <th style="width:70px;">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span style="background:#333333; color:#FFF; padding:1px 4px; border-radius:2px; font-size:6.5pt;">1990</span></td>
+                <td><strong>Bachelor of Arts</strong></td>
+                <td>Completed undergraduate studies laying academic foundation...</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+              <tr>
+                <td><span style="background:#333333; color:#FFF; padding:1px 4px; border-radius:2px; font-size:6.5pt;">1995</span></td>
+                <td><strong>Ordained Priest</strong></td>
+                <td>Ordained to Holy Priesthood to preach the word and shepherd...</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+              <tr>
+                <td><span style="background:#333333; color:#FFF; padding:1px 4px; border-radius:2px; font-size:6.5pt;">2018</span></td>
+                <td><strong>Installed Diocesan Bishop</strong></td>
+                <td>Consecrated and installed as Diocesan Bishop of EDCP...</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 7 of 17: Bishop's Profile Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 8: ADMIN SUCCESSION WIREFRAME ================= -->
+  <div class="page-title">EDCP Succession of Bishops &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 8: Diocesan Bishops Succession Line Manager Layout Specification (admin_succession.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame">
+
+    <div class="wf-grid">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header">
+        <div>
+          <div class="wf-title" style="font-size: 13pt;">Succession of Bishops Manager</div>
+          <div class="wf-sub">Input and manage the line of Diocesan Bishops shepherding the Episcopal Diocese of Central Philippines</div>
+        </div>
+        <div style="background:#CCCCCC; padding:5px 12px; border-radius:4px; font-size:8pt; font-weight:600;">
+          View Public Succession Page ↗
+        </div>
+      </div>
+
+      <!-- Row 2: Add / Edit Bishop in Succession Form Card -->
+      <div class="wf-block">
+        <div class="wf-title">Add / Edit Bishop in Succession</div>
+        <div class="wf-sub">Fill out text boxes below to add to the line of bishops</div>
+
+        <div style="display:flex; gap:10px; margin-top:6px; align-items:center;">
+          <div style="width:40px; height:40px; background:#BBB; border-radius:4px; flex-shrink:0;"></div>
+          <div style="background:#FFFFFF; border:1px dashed #CCC; flex-grow:1; padding:4px 6px; border-radius:4px; font-size:7.5pt; color:#333;">
+            Click to upload official portrait photo (PNG, JPG, WEBP)
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; margin-top:6px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; color:#333;">Name of Bishop *: [ e.g. The Rt. Rev. Benito C. Cabanban ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; color:#333;">Installation Date *: [ e.g. October 15, 1971 ]</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr 2fr; gap:6px; margin-top:4px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; color:#333;">Year Start *: [ 1971 ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; color:#333;">Year End *: [ 1980 ]</div>
+          <div style="background:#F4F4F4; border:1px solid #DDD; padding:4px 6px; border-radius:3px; font-size:7.5pt; color:#666;">Years Served (Auto): [ 9 Years ]</div>
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:7.5pt; margin-top:4px; color:#333;">
+          Historical Achievements &amp; Description *: [ Enter historical overview... ]
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:6px;">
+          <span style="background:#CCCCCC; padding:3px 10px; border-radius:3px; font-size:7.5pt;">Clear Inputs</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:7.5pt; font-weight:600;">+ Save Bishop to Succession</span>
+        </div>
+      </div>
+
+      <!-- Row 3: Diocesan Bishops Succession Line Table Card -->
+      <div class="wf-block usr-table-block">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="wf-title">Diocesan Bishops Succession Line <span style="background:#333333; color:#FFF; padding:1px 5px; border-radius:10px; font-size:7pt;">9</span></div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:2px 6px; border-radius:3px; font-size:7.5pt; color:#333;">🔍 Search succession...</div>
+        </div>
+        <div class="wf-sub">Chronological succession line — 1st Diocesan Bishop at the top</div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; margin-top:6px; padding:6px; border-radius:4px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:100px;">ORDINAL</th>
+                <th style="width:30px;">PHOTO</th>
+                <th style="width:140px;">BISHOP NAME</th>
+                <th style="width:90px;">DURATION</th>
+                <th>HISTORICAL DESCRIPTION</th>
+                <th style="width:70px;">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span style="background:#1E1E1E; color:#FFF; padding:1px 4px; border-radius:2px; font-size:6.5pt; font-weight:bold;">1st Bishop (Founding)</span></td>
+                <td><div style="width:18px; height:18px; background:#BBB; border-radius:50%;"></div></td>
+                <td><strong>The Rt. Rev. Charles Henry Brent</strong><br><span style="font-size:6pt; color:#666;">Nov 20, 1902</span></td>
+                <td>1902 – 1916<br><span style="color:#333333; font-size:6pt;">14 Yrs</span></td>
+                <td>Founding Bishop of the Diocese who laid cornerstone of Anglican witness...</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+              <tr>
+                <td><span style="background:#555555; color:#FFF; padding:1px 4px; border-radius:2px; font-size:6.5pt;">2nd Bishop</span></td>
+                <td><div style="width:18px; height:18px; background:#BBB; border-radius:50%;"></div></td>
+                <td><strong>The Rt. Rev. [Bishop Name II]</strong><br><span style="font-size:6pt; color:#666;">Jun 12, 1916</span></td>
+                <td>1916 – 1930<br><span style="color:#333333; font-size:6pt;">14 Yrs</span></td>
+                <td>Expanded early missionary foundations establishing vibrant parishes...</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+              <tr>
+                <td><span style="background:#555555; color:#FFF; padding:1px 4px; border-radius:2px; font-size:6.5pt;">6th Bishop</span></td>
+                <td><div style="width:18px; height:18px; background:#BBB; border-radius:50%;"></div></td>
+                <td><strong>The Rt. Rev. Benito C. Cabanban</strong><br><span style="font-size:6pt; color:#666;">Oct 15, 1971</span></td>
+                <td>1971 – 1978<br><span style="color:#333333; font-size:6pt;">7 Yrs</span></td>
+                <td>Installed as 1st Diocesan Bishop of newly erected EDCP in 1971...</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 8 of 17: Succession of Bishops Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 9: ADMIN CHURCHES WIREFRAME ================= -->
+  <div class="page-title">EDCP Churches Directory &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 9: Churches &amp; Parishes Directory Manager Layout Specification (admin_churches.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame" style="padding: 12px;">
+
+    <div class="wf-grid" style="gap: 6px;">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header" style="height: 55px; padding: 6px 10px;">
+        <div>
+          <div class="wf-title" style="font-size: 12pt;">Churches &amp; Parishes Directory Manager</div>
+          <div class="wf-sub">Input, edit, and publish diocesan cathedrals, parishes, mission stations, and preaching stations</div>
+        </div>
+        <div style="background:#CCCCCC; padding:4px 10px; border-radius:4px; font-size:7.5pt; font-weight:600;">
+          View Public Directory ↗
+        </div>
+      </div>
+
+      <!-- Row 2: Add / Edit Church Entry Form Card -->
+      <div class="wf-block" style="padding: 8px 10px;">
+        <div class="wf-title" style="font-size: 9.5pt;">Add / Edit Church Entry</div>
+        <div class="wf-sub">Fill out text boxes below to publish to public churches directory</div>
+
+        <div style="display:flex; gap:8px; margin-top:4px; align-items:center;">
+          <div style="width:32px; height:32px; background:#BBB; border-radius:4px; flex-shrink:0;"></div>
+          <div style="background:#FFFFFF; border:1px dashed #CCC; flex-grow:1; padding:3px 6px; border-radius:4px; font-size:7pt; color:#333;">
+            Click to upload church building photo (PNG, JPG, WEBP)
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:4px; margin-top:4px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Church Name *: [ e.g. Cathedral of Resurrection ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Category *: [ Diocesan Cathedral ▾ ]</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:4px; margin-top:3px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Street *: [ Gen. Luna St. ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">City *: [ Iloilo City ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Province *: [ Iloilo ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Postal: [ 5000 ]</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:4px; margin-top:3px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Contact *: [ (033) 337-1290 ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Email *: [ cathedral@edcp.ph ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Priest *: [ Rev. Canon Fr... ]</div>
+        </div>
+
+        <!-- Worship Service Schedule Inner Card -->
+        <div style="background:#FFF; border:1px solid #DDD; padding:4px 6px; border-radius:3px; margin-top:4px; color:#333;">
+          <div style="font-size:7pt; font-weight:bold; color:#1E1E1E; margin-bottom:2px;">Worship Service Schedule (Day Mon-Sun, Start &amp; Finish Time)</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 2fr; gap:4px;">
+            <div style="background:#F4F4F4; padding:2px 4px; border-radius:2px; font-size:6.5pt;">Day: [ Sunday ▾ ]</div>
+            <div style="background:#F4F4F4; padding:2px 4px; border-radius:2px; font-size:6.5pt;">Start: [ 08:00 AM ]</div>
+            <div style="background:#F4F4F4; padding:2px 4px; border-radius:2px; font-size:6.5pt;">Finish: [ 10:00 AM ]</div>
+            <div style="background:#F4F4F4; padding:2px 4px; border-radius:2px; font-size:6.5pt;">Title: [ Solemn High Mass ]</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+          <span style="border:1px dashed #666666; color:#333333; padding:2px 6px; border-radius:3px; font-size:7pt;">+ Add Worship Schedule</span>
+          <div>
+            <span style="background:#CCCCCC; padding:2px 8px; border-radius:3px; font-size:7pt;">Clear Inputs</span>
+            <span style="background:#1E1E1E; color:#FFF; padding:2px 8px; border-radius:3px; font-size:7pt; font-weight:600;">+ Save Church Entry</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Registered Diocesan Churches Table Card -->
+      <div class="wf-block usr-table-block" style="padding: 8px 10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="wf-title" style="font-size: 9.5pt;">Registered Diocesan Churches <span style="background:#333333; color:#FFF; padding:1px 5px; border-radius:10px; font-size:6.5pt;">11</span></div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:2px 6px; border-radius:3px; font-size:7pt; color:#333;">🔍 Search churches...</div>
+        </div>
+        <div class="wf-sub">Diocesan cathedrals, parishes, and mission stations</div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; margin-top:4px; padding:4px; border-radius:3px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:80px;">CATEGORY</th>
+                <th style="width:24px;">PHOTO</th>
+                <th style="width:140px;">CHURCH NAME &amp; ADDRESS</th>
+                <th style="width:110px;">PARISH PRIEST</th>
+                <th>CONTACT DETAILS</th>
+                <th style="width:60px;">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span style="background:#1E1E1E; color:#FFF; padding:1px 3px; border-radius:2px; font-size:6pt;">Cathedral</span></td>
+                <td><div style="width:16px; height:16px; background:#BBB; border-radius:2px;"></div></td>
+                <td><strong>Cathedral of Resurrection</strong><br><span style="font-size:5.5pt; color:#666;">Gen. Luna St., Iloilo City</span></td>
+                <td>Rev. Canon Fr. M. Santos</td>
+                <td>(033) 337-1290<br><span style="font-size:5.5pt; color:#666;">cathedral.iloilo@edcp.ph</span></td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+              <tr>
+                <td><span style="background:#1E1E1E; color:#FFF; padding:1px 3px; border-radius:2px; font-size:6pt;">Cathedral</span></td>
+                <td><div style="width:16px; height:16px; background:#BBB; border-radius:2px;"></div></td>
+                <td><strong>Cathedral of Holy Trinity</strong><br><span style="font-size:5.5pt; color:#666;">Cathedral Heights, QC</span></td>
+                <td>Very Rev. Dean R. Reyes</td>
+                <td>(02) 8723-0441<br><span style="font-size:5.5pt; color:#666;">holytrinity.qc@edcp.ph</span></td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 9 of 17: Churches &amp; Parishes Directory Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 10: ADMIN MINISTRIES WIREFRAME ================= -->
+  <div class="page-title">EDCP Ministries &amp; Programs &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 10: Ministries, Educational Institutions &amp; Healthcare Facilities Specification (admin_ministries.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame" style="padding: 12px;">
+
+    <div class="wf-grid" style="gap: 6px;">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header" style="height: 55px; padding: 6px 10px;">
+        <div>
+          <div class="wf-title" style="font-size: 12pt;">Ministries &amp; Programs Manager</div>
+          <div class="wf-sub">Manage Diocesan Organizations, Educational Institutions, and Hospitals &amp; Healthcare Facilities</div>
+        </div>
+        <div style="background:#CCCCCC; padding:4px 10px; border-radius:4px; font-size:7.5pt; font-weight:600;">
+          View Public Page ↗
+        </div>
+      </div>
+
+      <!-- Row 2: Category Filter Tabs -->
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:6px;">
+        <div style="background:#1E1E1E; color:#FFF; padding:6px 10px; border-radius:4px; font-size:7.5pt; font-weight:600; text-align:center;">
+          Diocesan Organizations (Active)
+        </div>
+        <div style="background:#E0E0E0; color:#555; padding:6px 10px; border-radius:4px; font-size:7.5pt; text-align:center;">
+          Educational Institutions
+        </div>
+        <div style="background:#E0E0E0; color:#555; padding:6px 10px; border-radius:4px; font-size:7.5pt; text-align:center;">
+          Hospitals &amp; Healthcare
+        </div>
+      </div>
+
+      <!-- Row 3: Add New Entry Form Card -->
+      <div class="wf-block" style="padding: 8px 10px;">
+        <div class="wf-title" style="font-size: 9.5pt;">Add New Diocesan Organization</div>
+        <div class="wf-sub">Fill in entry details below to publish to the public Ministries &amp; Programs page</div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4px; margin-top:4px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Category *: [ Diocesan Organizations ▾ ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Sub-category / Tag *: [ e.g. Youth Fellowship ]</div>
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; margin-top:3px; color:#333;">
+          Name / Title of Institution or Ministry *: [ e.g. Episcopal Youth Movement (EYM) ]
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; margin-top:3px; color:#333;">
+          Description &amp; Purpose Statement *: [ Enter detailed description of purpose and programs... ]
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; margin-top:3px; color:#333;">
+          Address / Location: [ e.g. Cathedral Heights, 275 E. Rodriguez Sr. Ave, Quezon City ]
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4px; margin-top:3px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Phone: [ (+63 2) 8722-6180 ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Email: [ youth@ecphilippines.org ]</div>
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; margin-top:3px; color:#333;">
+          Website Link URL: [ https://ecphilippines.org/ministries/eym ]
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:6px;">
+          <span style="background:#CCCCCC; padding:3px 10px; border-radius:3px; font-size:7pt;">Clear Form</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:7pt; font-weight:600;">+ Save Entry to Page</span>
+        </div>
+      </div>
+
+      <!-- Row 4: Published Entries Data Table Card -->
+      <div class="wf-block usr-table-block" style="padding: 8px 10px;">
+        <div class="wf-title" style="font-size: 9.5pt;">Published Diocesan Organizations</div>
+        <div class="wf-sub">Active published organizations stream</div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; margin-top:4px; padding:4px; border-radius:3px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:160px;">TITLE / NAME</th>
+                <th style="width:90px;">CATEGORY TAG</th>
+                <th>CONTACT INFO</th>
+                <th style="width:60px;">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Episcopal Youth Movement (EYM)</strong><br><span style="font-size:5.5pt; color:#666;">Official youth arm of EDCP...</span></td>
+                <td><span style="background:#555555; color:#FFF; padding:1px 4px; border-radius:2px; font-size:6pt;">Youth Fellowship</span></td>
+                <td>Phone: (+63 2) 8722-6180<br><span style="font-size:5.5pt; color:#666;">Email: youth@ecphilippines.org</span></td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+              <tr>
+                <td><strong>Episcopal Church Women (ECW)</strong><br><span style="font-size:5.5pt; color:#666;">Women ministry fellowship...</span></td>
+                <td><span style="background:#555555; color:#FFF; padding:1px 4px; border-radius:2px; font-size:6pt;">Women Ministry</span></td>
+                <td>Phone: (+63 2) 8722-6182<br><span style="font-size:5.5pt; color:#666;">Email: ecw@ecphilippines.org</span></td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 10 of 17: Ministries &amp; Programs Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 11: ADMIN NEWS WIREFRAME ================= -->
+  <div class="page-title">EDCP News &amp; Statements &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 11: News Articles &amp; Pastoral Statements Manager Layout Specification (admin_news.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame" style="padding: 12px;">
+
+    <div class="wf-grid" style="gap: 6px;">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header" style="height: 55px; padding: 6px 10px;">
+        <div>
+          <div class="wf-title" style="font-size: 12pt;">News &amp; Statements Manager</div>
+          <div class="wf-sub">Input, publish, and manage news articles, pastoral statements, and press releases</div>
+        </div>
+        <div style="background:#CCCCCC; padding:4px 10px; border-radius:4px; font-size:7.5pt; font-weight:600;">
+          View Public News Page ↗
+        </div>
+      </div>
+
+      <!-- Row 2: Publish / Edit News Article Form Card -->
+      <div class="wf-block" style="padding: 8px 10px;">
+        <div class="wf-title" style="font-size: 9.5pt;">Publish / Edit News Article</div>
+        <div class="wf-sub">Fill out text boxes below to publish news entry</div>
+
+        <div style="display:flex; gap:8px; margin-top:4px; align-items:center;">
+          <div style="width:36px; height:36px; background:#BBB; border-radius:4px; flex-shrink:0;"></div>
+          <div style="background:#FFFFFF; border:1px dashed #CCC; flex-grow:1; padding:3px 6px; border-radius:4px; font-size:7pt; color:#333;">
+            Click to upload article feature image (PNG, JPG, WEBP)
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:4px; margin-top:4px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Article Title *: [ e.g. 45th Annual Diocesan Convention... ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Category *: [ Diocesan News ▾ ]</div>
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; margin-top:3px; color:#333;">
+          Publication Date *: [ Nov 14, 2025 ]
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; margin-top:3px; color:#333;">
+          News Content / Article Body *: [ Enter complete article body narrative, statement details... ]
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:6px;">
+          <span style="background:#CCCCCC; padding:3px 10px; border-radius:3px; font-size:7pt;">Clear Inputs</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:7pt; font-weight:600;">+ Publish News Article</span>
+        </div>
+      </div>
+
+      <!-- Row 3: Previous Published News Entries Table Card -->
+      <div class="wf-block usr-table-block" style="padding: 8px 10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="wf-title" style="font-size: 9.5pt;">Previous Published News Entries <span style="background:#333333; color:#FFF; padding:1px 5px; border-radius:10px; font-size:6.5pt;">11</span></div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:2px 6px; border-radius:3px; font-size:7pt; color:#333;">🔍 Search news...</div>
+        </div>
+        <div class="wf-sub">Chronological repository of previous news and pastoral statements</div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; margin-top:4px; padding:4px; border-radius:3px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:70px;">DATE</th>
+                <th style="width:90px;">CATEGORY</th>
+                <th style="width:24px;">COVER</th>
+                <th style="width:140px;">ARTICLE TITLE</th>
+                <th>CONTENT SNIPPET</th>
+                <th style="width:60px;">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">Nov 14, 2025</span></td>
+                <td><span style="background:#1E1E1E; color:#FFF; padding:1px 3px; border-radius:2px; font-size:6pt;">Diocesan News</span></td>
+                <td><div style="width:16px; height:16px; background:#BBB; border-radius:2px;"></div></td>
+                <td><strong>45th Annual Diocesan Convention Convenes</strong></td>
+                <td>Clergy and lay delegates gathered at Diocesan Center...</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+              <tr>
+                <td><span style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">Oct 28, 2025</span></td>
+                <td><span style="background:#555555; color:#FFF; padding:1px 3px; border-radius:2px; font-size:6pt;">Pastoral Letter</span></td>
+                <td><div style="width:16px; height:16px; background:#BBB; border-radius:2px;"></div></td>
+                <td><strong>Bishop Issues Pastoral Letter on Environmental Care</strong></td>
+                <td>The Diocesan Bishop calls upon all parishes to establish eco-ministries...</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+              <tr>
+                <td><span style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">Sep 15, 2025</span></td>
+                <td><span style="background:#777777; color:#FFF; padding:1px 3px; border-radius:2px; font-size:6pt;">Youth &amp; Formation</span></td>
+                <td><div style="width:16px; height:16px; background:#BBB; border-radius:2px;"></div></td>
+                <td><strong>Diocesan Youth Camp 2025 Inspires Leaders</strong></td>
+                <td>Over 250 youth delegates gathered for spiritual workshops...</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 11 of 17: News &amp; Statements Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 12: ADMIN EVENTS WIREFRAME ================= -->
+  <div class="page-title">EDCP Events &amp; Calendar &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 12: Events &amp; Calendar Manager Layout Specification (admin_events.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame" style="padding: 12px;">
+
+    <div class="wf-grid" style="gap: 6px;">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header" style="height: 55px; padding: 6px 10px;">
+        <div>
+          <div class="wf-title" style="font-size: 12pt;">Events &amp; Calendar Manager</div>
+          <div class="wf-sub">Input, schedule, and publish diocesan activities, liturgies, and conferences</div>
+        </div>
+        <div style="background:#CCCCCC; padding:4px 10px; border-radius:4px; font-size:7.5pt; font-weight:600;">
+          View Public Calendar ↗
+        </div>
+      </div>
+
+      <!-- Row 2: Schedule / Edit Event Entry Form Card -->
+      <div class="wf-block" style="padding: 8px 10px;">
+        <div class="wf-title" style="font-size: 9.5pt;">Schedule / Edit Event Entry</div>
+        <div class="wf-sub">Fill out text boxes below to publish to events calendar</div>
+
+        <div style="display:flex; gap:8px; margin-top:4px; align-items:center;">
+          <div style="width:36px; height:36px; background:#BBB; border-radius:4px; flex-shrink:0;"></div>
+          <div style="background:#FFFFFF; border:1px dashed #CCC; flex-grow:1; padding:3px 6px; border-radius:4px; font-size:7pt; color:#333;">
+            Click to upload event banner photo (PNG, JPG, WEBP)
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:4px; margin-top:4px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Event Name *: [ e.g. Diocesan Youth Leadership Summit ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Category *: [ Worship &amp; Liturgy ▾ ]</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:4px; margin-top:3px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Event Date *: [ Jul 25, 2026 ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Start Time *: [ 09:00 AM ▾ ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">End Time *: [ 04:00 PM ▾ ]</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4px; margin-top:3px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Where (Venue) *: [ Cathedral Heights Auditorium ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Organizer *: [ Liturgical Commission ]</div>
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; margin-top:3px; color:#333;">
+          Event Description &amp; Details *: [ Enter complete event description, guidelines, speaker info... ]
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:6px;">
+          <span style="background:#CCCCCC; padding:3px 10px; border-radius:3px; font-size:7pt;">Clear Inputs</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:7pt; font-weight:600;">+ Schedule Event</span>
+        </div>
+      </div>
+
+      <!-- Row 3: Scheduled Diocesan Events Table Card -->
+      <div class="wf-block usr-table-block" style="padding: 8px 10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="wf-title" style="font-size: 9.5pt;">Scheduled Diocesan Events <span style="background:#333333; color:#FFF; padding:1px 5px; border-radius:10px; font-size:6.5pt;">11</span></div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:2px 6px; border-radius:3px; font-size:7pt; color:#333;">🔍 Search events...</div>
+        </div>
+        <div class="wf-sub">Repository of scheduled and archived events</div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; margin-top:4px; padding:4px; border-radius:3px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:90px;">DATE &amp; TIME</th>
+                <th style="width:90px;">CATEGORY</th>
+                <th style="width:24px;">COVER</th>
+                <th style="width:140px;">EVENT NAME &amp; VENUE</th>
+                <th>ORGANIZER</th>
+                <th style="width:60px;">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">Jul 25, 2026</span><br><span style="font-size:5.5pt; color:#666666;">09:00AM-04:00PM</span></td>
+                <td><span style="background:#1E1E1E; color:#FFF; padding:1px 3px; border-radius:2px; font-size:6pt;">Worship</span></td>
+                <td><div style="width:16px; height:16px; background:#BBB; border-radius:2px;"></div></td>
+                <td><strong style="color:#1E1E1E;">Feast of St. James Liturgy</strong><br><span style="font-size:5.5pt; color:#666666;">📍 Holy Trinity, QC</span></td>
+                <td>Diocesan Liturgical Comm.</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+              <tr>
+                <td><span style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">Aug 12, 2026</span><br><span style="font-size:5.5pt; color:#666666;">08:00AM-05:00PM</span></td>
+                <td><span style="background:#555555; color:#FFF; padding:1px 3px; border-radius:2px; font-size:6pt;">Youth &amp; Camps</span></td>
+                <td><div style="width:16px; height:16px; background:#BBB; border-radius:2px;"></div></td>
+                <td><strong style="color:#1E1E1E;">Youth Leadership Summit</strong><br><span style="font-size:5.5pt; color:#666666;">📍 Diocesan Center</span></td>
+                <td>Episcopal Youth Movement</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 12 of 17: Events &amp; Calendar Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 13: ADMIN GALLERY WIREFRAME ================= -->
+  <div class="page-title">EDCP Photo Gallery &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 13: Photo Gallery &amp; Multi-Photo Album Manager Layout Specification (admin_gallery.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame" style="padding: 12px;">
+
+    <div class="wf-grid" style="gap: 6px;">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header" style="height: 55px; padding: 6px 10px;">
+        <div>
+          <div class="wf-title" style="font-size: 12pt;">Photo Gallery Manager</div>
+          <div class="wf-sub">Upload, batch-manage, and organize event photo albums and visual collections</div>
+        </div>
+        <div style="background:#CCCCCC; padding:4px 10px; border-radius:4px; font-size:7.5pt; font-weight:600;">
+          View Public Photo Gallery ↗
+        </div>
+      </div>
+
+      <!-- Row 2: Create Event Album / Upload Photos Form Card -->
+      <div class="wf-block" style="padding: 8px 10px;">
+        <div class="wf-title" style="font-size: 9.5pt;">Create Event Album / Upload Photos</div>
+        <div class="wf-sub">Fill out album details &amp; batch upload up to 50 pictures at once</div>
+
+        <div style="display:flex; gap:8px; margin-top:4px; align-items:center;">
+          <div style="width:36px; height:36px; background:#BBB; border-radius:4px; flex-shrink:0;"></div>
+          <div style="background:#FFFFFF; border:1px dashed #CCC; flex-grow:1; padding:3px 6px; border-radius:4px; font-size:7pt; color:#333;">
+            Click or drag to select single or multiple photos (Batch upload up to 50 pictures at once)
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:4px; margin-top:4px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Event / Album Title *: [ e.g. 45th Annual Diocesan Synod Highlights ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Category *: [ Diocesan Conventions ▾ ]</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 2fr; gap:4px; margin-top:3px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Date *: [ Nov 14, 2025 ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Location *: [ Diocesan Center Auditorium, Quezon City ]</div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:6px;">
+          <span style="background:#CCCCCC; padding:3px 10px; border-radius:3px; font-size:7pt;">Clear Inputs</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:7pt; font-weight:600;">+ Create Photo Album Collection</span>
+        </div>
+      </div>
+
+      <!-- Row 3: Published Photo Albums Grid Section Card -->
+      <div class="wf-block usr-table-block" style="padding: 8px 10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="wf-title" style="font-size: 9.5pt;">Published Photo Albums <span style="background:#333333; color:#FFF; padding:1px 5px; border-radius:10px; font-size:6.5pt;">6</span></div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:2px 6px; border-radius:3px; font-size:7pt; color:#333;">🔍 Search albums...</div>
+        </div>
+        <div class="wf-sub">Browse event photo collections and multi-photo album archives</div>
+
+        <!-- 3-Column Album Cards Wireframe Grid -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:6px; margin-top:6px;">
+
+          <!-- Album Card 1 -->
+          <div style="background:#FFFFFF; border:1px solid #CCC; border-radius:4px; padding:6px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="height:60px; background:#BBB; border-radius:3px; position:relative; margin-bottom:4px; display:flex; align-items:flex-end; padding:3px;">
+                <span style="background:rgba(0,0,0,0.7); color:#FFF; padding:1px 4px; border-radius:2px; font-size:5.5pt;">📸 50 Photos</span>
+              </div>
+              <div style="font-size:7pt; font-weight:bold; color:#1E1E1E; line-height:1.2;">45th Annual Diocesan Synod</div>
+              <div style="font-size:5.5pt; color:#666; margin-top:2px;">📍 Diocesan Center Auditorium</div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; border-top:1px solid #EEE; padding-top:4px;">
+              <span style="background:#F0F0F0; border:1px solid #CCC; padding:1px 4px; border-radius:2px; font-size:6pt; font-weight:600;">👁 View Photos</span>
+              <span style="font-size:6pt; color:#1E1E1E;">[ ✏ Edit ] [ 🗑 Del ]</span>
+            </div>
+          </div>
+
+          <!-- Album Card 2 -->
+          <div style="background:#FFFFFF; border:1px solid #CCC; border-radius:4px; padding:6px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="height:60px; background:#BBB; border-radius:3px; position:relative; margin-bottom:4px; display:flex; align-items:flex-end; padding:3px;">
+                <span style="background:rgba(0,0,0,0.7); color:#FFF; padding:1px 4px; border-radius:2px; font-size:5.5pt;">📸 24 Photos</span>
+              </div>
+              <div style="font-size:7pt; font-weight:bold; color:#1E1E1E; line-height:1.2;">Sacrament of Confirmation</div>
+              <div style="font-size:5.5pt; color:#666; margin-top:2px;">📍 Cathedral of Holy Trinity</div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; border-top:1px solid #EEE; padding-top:4px;">
+              <span style="background:#F0F0F0; border:1px solid #CCC; padding:1px 4px; border-radius:2px; font-size:6pt; font-weight:600;">👁 View Photos</span>
+              <span style="font-size:6pt; color:#1E1E1E;">[ ✏ Edit ] [ 🗑 Del ]</span>
+            </div>
+          </div>
+
+          <!-- Album Card 3 -->
+          <div style="background:#FFFFFF; border:1px solid #CCC; border-radius:4px; padding:6px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="height:60px; background:#BBB; border-radius:3px; position:relative; margin-bottom:4px; display:flex; align-items:flex-end; padding:3px;">
+                <span style="background:rgba(0,0,0,0.7); color:#FFF; padding:1px 4px; border-radius:2px; font-size:5.5pt;">📸 18 Photos</span>
+              </div>
+              <div style="font-size:7pt; font-weight:bold; color:#1E1E1E; line-height:1.2;">Youth Leadership Camp</div>
+              <div style="font-size:5.5pt; color:#666; margin-top:2px;">📍 Cathedral Heights, QC</div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; border-top:1px solid #EEE; padding-top:4px;">
+              <span style="background:#F0F0F0; border:1px solid #CCC; padding:1px 4px; border-radius:2px; font-size:6pt; font-weight:600;">👁 View Photos</span>
+              <span style="font-size:6pt; color:#1E1E1E;">[ ✏ Edit ] [ 🗑 Del ]</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 13 of 17: Photo Gallery Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 14: ADMIN CONSTITUTION & CANONS WIREFRAME ================= -->
+  <div class="page-title">EDCP Constitution &amp; Canons &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 14: ECP Constitution &amp; Canons Manager Layout Specification (admin_constitution_canons.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame" style="padding: 12px;">
+
+    <div class="wf-grid" style="gap: 6px;">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header" style="height: 55px; padding: 6px 10px;">
+        <div>
+          <div class="wf-title" style="font-size: 12pt;">ECP Constitution &amp; Canons Manager</div>
+          <div class="wf-sub">Edit and manage official articles, canonical titles, preamble, and downloadable PDF/text documents</div>
+        </div>
+        <div style="background:#CCCCCC; padding:4px 10px; border-radius:4px; font-size:7.5pt; font-weight:600;">
+          View Public Reader ↗
+        </div>
+      </div>
+
+      <!-- Row 2: Official Downloads & Revision Meta Card -->
+      <div class="wf-block" style="padding: 8px 10px;">
+        <div class="wf-title" style="font-size: 9.5pt;">Official Downloads &amp; Revision Meta</div>
+        <div class="wf-sub">Upload downloadable PDF or Text versions and update revision metadata</div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:4px; margin-top:4px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Latest Revision: [ 12th Synod (Oct 2024) ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Original Year: [ 1990 Synod ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Upload PDF: [ Choose PDF File ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Upload Text: [ Choose TXT File ]</div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:7pt; font-weight:600;">Save Document Files &amp; Meta</span>
+        </div>
+      </div>
+
+      <!-- Row 3: Add / Edit Canonical Article & Title Form Card -->
+      <div class="wf-block" style="padding: 8px 10px;">
+        <div class="wf-title" style="font-size: 9.5pt;">Add / Edit Canonical Article or Title</div>
+        <div class="wf-sub">Configure governance provisions for Constitution &amp; Canons</div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; margin-top:4px; color:#1E1E1E; font-weight:bold;">
+          Governance Document Type *: [ The Constitution (Article choice + Multiple Sections &amp; Messages) ▾ ]
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 2fr; gap:4px; margin-top:4px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Article Choice *: [ Article I ▾ ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Article Heading / Title *: [ Of the Church Province ]</div>
+        </div>
+
+        <!-- Inner Section Card Entry -->
+        <div style="background:#FFF; border:1px solid #DDD; padding:4px 6px; border-radius:3px; margin-top:4px; color:#333;">
+          <div style="display:flex; justify-content:space-between; font-size:7pt; font-weight:bold; color:#1E1E1E; margin-bottom:2px;">
+            <span>Section Entry #1</span>
+            <span style="color:#333333;">&times;</span>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 2fr; gap:4px;">
+            <div style="background:#F4F4F4; padding:2px 4px; border-radius:2px; font-size:6.5pt;">Label: [ Section 1 ]</div>
+            <div style="background:#F4F4F4; padding:2px 4px; border-radius:2px; font-size:6.5pt;">Title: [ Canonical Status &amp; Communion ]</div>
+          </div>
+          <div style="background:#F4F4F4; padding:2px 4px; border-radius:2px; font-size:6.5pt; margin-top:3px;">
+            Text / Message *: [ Enter constitutional text / message for this section... ]
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+          <span style="border:1px dashed #666666; color:#333333; padding:2px 6px; border-radius:3px; font-size:7pt;">+ Add Another Section Entry</span>
+          <div>
+            <span style="background:#CCCCCC; padding:2px 8px; border-radius:3px; font-size:7pt;">Clear Form</span>
+            <span style="background:#1E1E1E; color:#FFF; padding:2px 8px; border-radius:3px; font-size:7pt; font-weight:600;">+ Save Governance Provisions</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Published Constitution Articles & Canons Table Card -->
+      <div class="wf-block usr-table-block" style="padding: 8px 10px;">
+        <div class="wf-title" style="font-size: 9.5pt;">Published Constitution Articles &amp; Canons</div>
+        <div class="wf-sub">Active governance repository stream</div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; margin-top:4px; padding:4px; border-radius:3px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:80px;">TYPE</th>
+                <th style="width:80px;">REFERENCE</th>
+                <th style="width:140px;">HEADING TITLE</th>
+                <th>PROVISIONS &amp; ENTRIES</th>
+                <th style="width:60px;">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span style="background:#555555; color:#FFF; padding:1px 3px; border-radius:2px; font-size:6pt;">Constitution</span></td>
+                <td><strong>Article I</strong></td>
+                <td>Of the Church Province</td>
+                <td>3 Sections (Section 1, Section 2, Section 3)</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+              <tr>
+                <td><span style="background:#1E1E1E; color:#FFF; padding:1px 3px; border-radius:2px; font-size:6pt;">Canons</span></td>
+                <td><strong>Title I</strong></td>
+                <td>Organization &amp; Administration</td>
+                <td>4 Canons (Canon 1, Canon 2, Canon 3, Canon 4)</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 14 of 17: ECP Constitution &amp; Canons Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 15: ADMIN CATECHISM WIREFRAME ================= -->
+  <div class="page-title">EDCP Catechism &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 15: Catechism &amp; Outline of Faith Manager Layout Specification (admin_catechism.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame" style="padding: 12px;">
+
+    <div class="wf-grid" style="gap: 6px;">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header" style="height: 55px; padding: 6px 10px;">
+        <div>
+          <div class="wf-title" style="font-size: 12pt;">Catechism &amp; Outline of Faith Manager</div>
+          <div class="wf-sub">Edit and manage point-by-point Questions, Answers, Supporting Scripture Passages, and Topic Modules</div>
+        </div>
+        <div style="background:#CCCCCC; padding:4px 10px; border-radius:4px; font-size:7.5pt; font-weight:600;">
+          View Public Catechism ↗
+        </div>
+      </div>
+
+      <!-- Row 2: Official Downloads & Teaching Meta Card -->
+      <div class="wf-block" style="padding: 8px 10px;">
+        <div class="wf-title" style="font-size: 9.5pt;">Official Downloads &amp; Teaching Meta</div>
+        <div class="wf-sub">Manage downloadable PDF/text versions and source document metadata</div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:4px; margin-top:4px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Source: [ Book of Common Prayer ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Structure: [ 15 Core Teaching Topics ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Upload PDF: [ Choose PDF File ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Upload Text: [ Choose TXT File ]</div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:7pt; font-weight:600;">Save Document Files &amp; Meta</span>
+        </div>
+      </div>
+
+      <!-- Row 3: Add / Edit Catechism Topic & Q&A Form Card -->
+      <div class="wf-block" style="padding: 8px 10px;">
+        <div class="wf-title" style="font-size: 9.5pt;">Add / Edit Catechism Topic &amp; Question Entries</div>
+        <div class="wf-sub">Configure Q&amp;A point-by-point teaching modules</div>
+
+        <div style="display:grid; grid-template-columns: 1fr 2fr; gap:4px; margin-top:4px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Topic Code *: [ Topic 01 ▾ ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Topic Title *: [ Human Nature ]</div>
+        </div>
+
+        <!-- Inner Q&A Entry Card -->
+        <div style="background:#FFF; border:1px solid #DDD; padding:4px 6px; border-radius:3px; margin-top:4px; color:#333;">
+          <div style="display:flex; justify-content:space-between; font-size:7pt; font-weight:bold; color:#1E1E1E; margin-bottom:2px;">
+            <span>Question &amp; Answer Entry #1 (Code: Q1)</span>
+            <span style="color:#333333;">Remove</span>
+          </div>
+          <div style="background:#F4F4F4; padding:2px 4px; border-radius:2px; font-size:6.5pt;">Question (Q.) *: [ What are we by nature? ]</div>
+          <div style="background:#F4F4F4; padding:2px 4px; border-radius:2px; font-size:6.5pt; margin-top:2px;">
+            Answer (A.) *: [ We are part of God's Creation, made in the image of God. ]
+          </div>
+        </div>
+
+        <!-- Supporting Scripture Entry -->
+        <div style="background:#FFF; border:1px solid #DDD; padding:4px 6px; border-radius:3px; margin-top:4px; color:#333;">
+          <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; margin-bottom:2px;">Supporting Scripture Citation</div>
+          <div style="display:grid; grid-template-columns: 1fr 2fr; gap:4px;">
+            <div style="background:#F4F4F4; padding:2px 4px; border-radius:2px; font-size:6pt;">Citation: [ Gen 1:26-27; Ps 139:13 ]</div>
+            <div style="background:#F4F4F4; padding:2px 4px; border-radius:2px; font-size:6pt;">Context: [ Created in the image of God ]</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+          <span style="border:1px dashed #666666; color:#333333; padding:2px 6px; border-radius:3px; font-size:7pt;">+ Add Another Q&amp;A Entry</span>
+          <div>
+            <span style="background:#CCCCCC; padding:2px 8px; border-radius:3px; font-size:7pt;">Clear Form</span>
+            <span style="background:#1E1E1E; color:#FFF; padding:2px 8px; border-radius:3px; font-size:7pt; font-weight:600;">+ Save Topic &amp; All Entries</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Published Catechism Q&A Table Card -->
+      <div class="wf-block usr-table-block" style="padding: 8px 10px;">
+        <div class="wf-title" style="font-size: 9.5pt;">Published Catechism Q&amp;A Entries</div>
+        <div class="wf-sub">Active point-by-point teaching repository stream</div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; margin-top:4px; padding:4px; border-radius:3px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:70px;">TOPIC</th>
+                <th style="width:90px;">TOPIC TITLE</th>
+                <th style="width:140px;">QUESTION (Q.)</th>
+                <th>ANSWER (A.) SUMMARY</th>
+                <th style="width:60px;">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span style="background:#555555; color:#FFF; padding:1px 3px; border-radius:2px; font-size:6pt;">Topic 01</span></td>
+                <td>Human Nature</td>
+                <td><strong>What are we by nature?</strong></td>
+                <td>We are part of God's Creation, made in the image of God.</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+              <tr>
+                <td><span style="background:#555555; color:#FFF; padding:1px 3px; border-radius:2px; font-size:6pt;">Topic 04</span></td>
+                <td>Ten Commandments</td>
+                <td><strong>What are the Ten Commandments?</strong></td>
+                <td>The Ten Commandments are the laws given to Moses...</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+              <tr>
+                <td><span style="background:#555555; color:#FFF; padding:1px 3px; border-radius:2px; font-size:6pt;">Topic 14</span></td>
+                <td>The Sacraments</td>
+                <td><strong>What are the Sacraments?</strong></td>
+                <td>The sacraments are outward and visible signs of inward grace...</td>
+                <td>[ ✏ Edit ] [ 🗑 Del ]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 15 of 17: Catechism &amp; Outline of Faith Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 16: ADMIN MESSAGES WIREFRAME ================= -->
+  <div class="page-title">EDCP Messages Inbox &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 16: Contact Us Messages Inbox &amp; Detail Reader Layout Specification (admin_messages.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame" style="padding: 12px;">
+
+    <div class="wf-grid" style="gap: 6px;">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header" style="height: 55px; padding: 6px 10px;">
+        <div>
+          <div class="wf-title" style="font-size: 12pt;">Messages Inbox</div>
+          <div class="wf-sub">Review incoming website contact form submissions and parishioner inquiries</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:12px; font-size:7pt; font-weight:bold;">● 3 Unread</span>
+          <span style="background:#CCCCCC; color:#333; padding:3px 8px; border-radius:12px; font-size:7pt; font-weight:bold;">5 Total</span>
+        </div>
+      </div>
+
+      <!-- Row 2: Two-Column Split Inbox & Reader Layout Container -->
+      <div style="display:grid; grid-template-columns: 1fr 1.6fr; gap:8px;">
+
+        <!-- LEFT PANEL: Message List & Filters -->
+        <div class="wf-block" style="padding: 8px;">
+          
+          <!-- Search & Filter Controls -->
+          <div style="display:flex; gap:4px; margin-bottom:6px;">
+            <div style="background:#FFFFFF; border:1px solid #CCC; flex-grow:1; padding:3px 6px; border-radius:3px; font-size:6.5pt; color:#666;">
+              🔍 Search inquiries...
+            </div>
+            <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:6.5pt; color:#333;">
+              All Inquiries ▾
+            </div>
+          </div>
+
+          <!-- Message List Items Stream -->
+          <div style="display:flex; flex-direction:column; gap:4px;">
+
+            <!-- Item 1: Active Selected -->
+            <div style="background:#F0F0F0; border:1.5px solid #1E1E1E; border-left:3px solid #1E1E1E; padding:5px; border-radius:3px;">
+              <div style="display:flex; justify-content:space-between; font-size:6.5pt; font-weight:bold; color:#1E1E1E;">
+                <span>● Maria Clara Santos</span>
+                <span style="font-size:5.5pt; color:#666;">Jul 23</span>
+              </div>
+              <div style="font-size:6pt; font-weight:bold; color:#1E1E1E; margin-top:1px;">Inquiry Regarding Holy Matrimony...</div>
+              <div style="font-size:5.5pt; color:#555; margin-top:1px;">[ Sacramental Services ]</div>
+            </div>
+
+            <!-- Item 2: Unread -->
+            <div style="background:#FFFFFF; border:1px solid #CCC; border-left:3px solid #1E1E1E; padding:5px; border-radius:3px;">
+              <div style="display:flex; justify-content:space-between; font-size:6.5pt; font-weight:bold; color:#1E1E1E;">
+                <span>● Engr. Roberto Cruz</span>
+                <span style="font-size:5.5pt; color:#666;">Jul 22</span>
+              </div>
+              <div style="font-size:6pt; font-weight:bold; color:#1E1E1E; margin-top:1px;">Correction to St. Luke Address...</div>
+              <div style="font-size:5.5pt; color:#555; margin-top:1px;">[ Parish Directory ]</div>
+            </div>
+
+            <!-- Item 3: Unread -->
+            <div style="background:#FFFFFF; border:1px solid #CCC; border-left:3px solid #1E1E1E; padding:5px; border-radius:3px;">
+              <div style="display:flex; justify-content:space-between; font-size:6.5pt; font-weight:bold; color:#1E1E1E;">
+                <span>● Dr. Teresa Aquino</span>
+                <span style="font-size:5.5pt; color:#666;">Jul 20</span>
+              </div>
+              <div style="font-size:6pt; font-weight:bold; color:#1E1E1E; margin-top:1px;">Registration for Lay Delegate...</div>
+              <div style="font-size:5.5pt; color:#555; margin-top:1px;">[ Diocesan Synod ]</div>
+            </div>
+
+            <!-- Item 4: Read -->
+            <div style="background:#F9F9F9; border:1px solid #E0E0E0; padding:5px; border-radius:3px;">
+              <div style="display:flex; justify-content:space-between; font-size:6.5pt; color:#555;">
+                <span>Fr. Emmanuel Ramos</span>
+                <span style="font-size:5.5pt; color:#888;">Jul 15</span>
+              </div>
+              <div style="font-size:6pt; color:#555; margin-top:1px;">Request for Diocesan Seal...</div>
+              <div style="font-size:5.5pt; color:#666; margin-top:1px;">[ General Inquiry ]</div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- RIGHT PANEL: Message Reader View -->
+        <div class="wf-block" style="padding: 8px; background:#FFFFFF; border:1px solid #CCC;">
+
+          <!-- Reader Header Toolbar -->
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #EEE; padding-bottom:4px; margin-bottom:6px;">
+            <span style="font-size:7pt; font-weight:bold; color:#1E1E1E; text-transform:uppercase;">Message Details</span>
+            <div style="display:flex; gap:4px;">
+              <span style="background:#F0F0F0; border:1px solid #CCC; padding:2px 6px; border-radius:2px; font-size:6pt;">Mark Unread</span>
+              <span style="background:#E0E0E0; border:1px solid #CCCCCC; color:#1E1E1E; padding:2px 6px; border-radius:2px; font-size:6pt; font-weight:bold;">Delete</span>
+            </div>
+          </div>
+
+          <!-- Subject Line -->
+          <div style="font-size:8.5pt; font-weight:bold; color:#1E1E1E; margin-bottom:6px; line-height:1.2;">
+            Inquiry Regarding Holy Matrimony &amp; Wedding Liturgy Schedule
+          </div>
+
+          <!-- Sender Details Card Box -->
+          <div style="background:#F4F4F4; border:1px solid #DDDDDD; padding:6px; border-radius:4px; margin-bottom:6px;">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <div style="width:24px; height:24px; background:#1E1E1E; color:#FFF; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:7pt; font-weight:bold; flex-shrink:0;">
+                M
+              </div>
+              <div style="flex-grow:1;">
+                <div style="display:flex; justify-content:space-between; font-size:7pt;">
+                  <strong style="color:#1E1E1E;">Maria Clara Santos</strong>
+                  <span style="font-size:6pt; color:#666;">Jul 23, 2026 • 2:45 PM</span>
+                </div>
+                <div style="font-size:6pt; color:#666; margin-top:2px;">
+                  <span style="background:#555555; color:#FFF; padding:0 3px; border-radius:2px; font-size:5.5pt; margin-right:4px;">Sacramental Services</span>
+                  ✉ mc.santos@gmail.com &bull; 📞 +63 917 555 3482
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message Body Content Text -->
+          <div style="font-size:6.5pt; color:#333; line-height:1.35; background:#FAF9F8; padding:6px; border-radius:3px; border:1px solid #E0E0E0;">
+            Grace and peace to the Diocesan Secretariat!<br><br>
+            My fiancé and I are planning our Holy Matrimony ceremony for early 2027 at the Cathedral of the Resurrection in Iloilo City.<br><br>
+            Could you kindly send us the official guidelines, required pre-canonical documentation, and parish secretary contact details to reserve our wedding date?<br><br>
+            Thank you and God bless!
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 16 of 17: Contact Us Messages Inbox Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 17: ADMIN PROFILE WIREFRAME ================= -->
+  <div class="page-title">EDCP Administrator Profile &bull; Low-Fidelity UI Wireframe (Grayscale)</div>
+  <div class="page-sub">Page 17: User Profile Settings &amp; Security Manager Layout Specification (admin_profile.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame" style="padding: 12px;">
+
+    <div class="wf-grid" style="gap: 6px;">
+
+      <!-- Row 1: Header Bar -->
+      <div class="wf-block gen-row-header" style="height: 55px; padding: 6px 10px;">
+        <div>
+          <div class="wf-title" style="font-size: 12pt;">Administrator Profile</div>
+          <div class="wf-sub">Manage personal details, contact info, bio narrative, and account password security</div>
+        </div>
+        <div style="background:#CCCCCC; padding:4px 10px; border-radius:4px; font-size:7.5pt; font-weight:600;">
+          &larr; Back to Dashboard
+        </div>
+      </div>
+
+      <!-- Row 2: Profile Header & Avatar Card -->
+      <div class="wf-block" style="padding: 10px;">
+        <div style="display:flex; gap:12px; align-items:center;">
+          
+          <div style="position:relative; width:55px; height:55px; flex-shrink:0;">
+            <div style="width:55px; height:55px; background:#BBB; border-radius:50%; border:2px solid #1E1E1E; display:flex; align-items:center; justify-content:center; font-weight:bold; color:#FFF; font-size:14pt;">
+              DS
+            </div>
+            <div style="position:absolute; bottom:0; right:0; width:18px; height:18px; background:#1E1E1E; color:#FFF; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:7pt;" title="Upload Photo">
+              📷
+            </div>
+          </div>
+
+          <div style="flex-grow:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h2 style="font-size:11pt; font-weight:bold; color:#1E1E1E; margin:0;">Diocesan Administrator</h2>
+              <span style="background:#1E1E1E; color:#FFF; padding:2px 8px; border-radius:10px; font-size:6.5pt; font-weight:bold;">Super Admin</span>
+            </div>
+            <div style="font-size:7pt; color:#666; margin-top:2px;">
+              ✉ admin@edcp.ph &bull; Member since July 2026 &bull; Secretariat
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Row 3: Personal & Contact Details Form Card -->
+      <div class="wf-block" style="padding: 8px 10px;">
+        <div class="wf-title" style="font-size: 9.5pt;">Personal &amp; Contact Details</div>
+        <div class="wf-sub">Edit personal identity and contact credentials</div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4px; margin-top:4px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Full Name *: [ Diocesan Administrator ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Username *: [ edcpadmin ]</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4px; margin-top:3px;">
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Official Email Address *: [ admin@edcp.ph ]</div>
+          <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; color:#333;">Contact Phone Number: [ +63 2 8723 0442 ]</div>
+        </div>
+
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:3px 5px; border-radius:3px; font-size:7pt; margin-top:3px; color:#333;">
+          Ministry / Official Bio: [ Chief Secretariat Officer overseeing digital publications and parish communications for EDCP... ]
+        </div>
+      </div>
+
+      <!-- Row 4: Security & Password Banner Card -->
+      <div class="wf-block" style="padding: 8px 10px;">
+        <div class="wf-title" style="font-size: 9.5pt;">Security &amp; Password</div>
+        
+        <div style="background:#F4F4F4; border:1px solid #CCCCCC; padding:6px 10px; border-radius:4px; margin-top:4px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:flex; gap:8px; align-items:center;">
+            <div style="width:24px; height:24px; background:#1E1E1E; color:#FFF; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:8pt;">
+              🛡
+            </div>
+            <div>
+              <div style="font-size:7.5pt; font-weight:bold; color:#1E1E1E;">Keep your account secure</div>
+              <div style="font-size:6.5pt; color:#666;">Update your password regularly to protect your admin account.</div>
+            </div>
+          </div>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:12px; font-size:7pt; font-weight:bold;">🔒 Change Password</span>
+        </div>
+
+        <!-- Collapsible Password Input Fields Preview -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4px; margin-top:6px; background:#FFFFFF; border:1px dashed #CCC; padding:5px; border-radius:3px;">
+          <div style="background:#F4F4F4; padding:3px 5px; border-radius:3px; font-size:6.5pt; color:#555;">Current Password: [ ***************** ]</div>
+          <div style="background:#F4F4F4; padding:3px 5px; border-radius:3px; font-size:6.5pt; color:#555;">New Password: [ ********* ]</div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:6px; margin-top:8px;">
+          <span style="background:#CCCCCC; padding:3px 10px; border-radius:3px; font-size:7pt;">Cancel</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:7pt; font-weight:600;">Save Profile Changes</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 17 of 17: Administrator Profile Wireframe</span>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,380 @@
+/* =============================================================
+   Episcopal Diocese of Central Philippines — Admin Login CSS
+   admin_login.css | Microsoft Style Single-Screen Login Card
+   ============================================================= */
+
+:root {
+  /* EDCP Brand Colors */
+  --al-crimson: #A6192E;
+  --al-crimson-dark: #821021;
+  --al-dark-maroon: #2B0D14;
+  --al-gold: #C8972A;
+  --al-gold-dark: #9E7216;
+  
+  /* Surfaces & Backgrounds */
+  --al-bg-parchment: #FAF7F2;
+  --al-card-bg: #FFFFFF;
+  --al-border: rgba(166, 25, 46, 0.16);
+  --al-input-bg: #F5EFE6;
+  --al-input-focus-bg: #FFFFFF;
+  
+  /* Typography */
+  --al-text: #2B0D14;
+  --al-text-muted: #665659;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--al-bg-parchment);
+  color: var(--al-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Background Ambient Wrapper */
+.al-bg-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.al-bg-image {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(2px) contrast(1.05);
+  opacity: 0.85;
+}
+
+.al-bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(250, 247, 242, 0.40) 0%, rgba(245, 239, 230, 0.85) 100%);
+}
+
+/* Main Centered Layout */
+.al-centered-layout {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* Login Card Container */
+.al-card {
+  background: var(--al-card-bg);
+  border: 1px solid var(--al-border);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 38px 44px 38px;
+  box-shadow: 0 24px 60px rgba(43, 13, 20, 0.14), 0 4px 16px rgba(0, 0, 0, 0.04);
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.al-card:hover {
+  box-shadow: 0 28px 70px rgba(43, 13, 20, 0.18), 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Top Brand Header */
+.al-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 24px;
+}
+
+.al-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.al-brand-seal {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.al-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.al-brand-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--al-dark-maroon);
+  line-height: 1.1;
+}
+
+.al-brand-sub {
+  font-size: 0.70rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--al-crimson);
+}
+
+/* Alert Notification Banner */
+.al-alert {
+  background: rgba(166, 25, 46, 0.08);
+  border: 1px solid rgba(166, 25, 46, 0.25);
+  color: var(--al-crimson);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.al-alert svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+/* Headings */
+.al-title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--al-text);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.al-sub {
+  font-size: 0.86rem;
+  color: var(--al-text-muted);
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+
+/* Form Fields */
+.al-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.al-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--al-text);
+}
+
+.al-input {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--al-input-bg);
+  border: 1px solid rgba(166, 25, 46, 0.20);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--al-text);
+  outline: none;
+  transition: all 0.20s ease;
+}
+
+.al-input:focus {
+  background: var(--al-input-focus-bg);
+  border-color: var(--al-crimson);
+  box-shadow: 0 0 0 3px rgba(166, 25, 46, 0.14);
+}
+
+.al-pwd-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.al-pwd-wrap .al-input {
+  padding-right: 42px;
+}
+
+.al-pwd-toggle {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--al-text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.18s ease;
+}
+
+.al-pwd-toggle:hover {
+  color: var(--al-crimson);
+}
+
+/* Remember Me Checkbox */
+.al-row-meta {
+  margin-top: 4px;
+  margin-bottom: 20px;
+}
+
+.al-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--al-text-muted);
+  cursor: pointer;
+}
+
+.al-checkbox {
+  accent-color: var(--al-crimson);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Links & Help */
+.al-link {
+  color: var(--al-crimson);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.18s ease;
+}
+
+.al-link:hover {
+  color: var(--al-crimson-dark);
+  text-decoration: underline;
+}
+
+/* Primary Action Button */
+.al-actions {
+  margin-top: 6px;
+}
+
+.al-btn-primary {
+  width: 100%;
+  height: 44px;
+  background: var(--al-dark-maroon);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(43, 13, 20, 0.20);
+  transition: all 0.20s ease;
+}
+
+.al-btn-primary:hover {
+  background: var(--al-crimson);
+  box-shadow: 0 6px 18px rgba(166, 25, 46, 0.30);
+}
+
+.al-btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* Loading Spinner */
+.al-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #FFFFFF;
+  border-radius: 50%;
+  animation: alSpin 0.7s linear infinite;
+}
+
+@keyframes alSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Page Footer */
+.al-page-footer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--al-text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.al-footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.al-footer-link {
+  color: var(--al-text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.18s ease;
+}
+
+.al-footer-link:hover {
+  color: var(--al-crimson);
+  text-decoration: underline;
+}
+
+.al-footer-dot {
+  opacity: 0.5;
+}
+
+.al-footer-copy {
+  font-size: 0.74rem;
+  opacity: 0.8;
+}
+
+/* Responsive Scaling */
+@media (max-width: 480px) {
+  .al-card {
+    padding: 32px 24px;
+    border-radius: 16px;
+  }
+}

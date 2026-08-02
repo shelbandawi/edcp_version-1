@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Episcopal Diocese of Central Philippines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+  <!-- Mobile / iPad Pro Sticky Top Bar (visible <= 1024px) -->
+  <header class="sb-mobile-header">
+    <a href="admin_dashboard.html" class="sb-mobile-brand">
+      <img src="seal.png" alt="EDCP Seal" class="sb-mobile-seal">
+      <span class="sb-mobile-title">edcp.admin</span>
+    </a>
+    <button class="sb-mobile-toggle" id="sbMobileToggle" title="Open Navigation Menu" aria-label="Open Navigation Menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </header>
+
+  <div class="adm-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sb-sidebar" id="sbSidebar">
+
+      <!-- Top Brand Card -->
+      <a href="admin_dashboard.html" class="sb-brand-card">
+        <div class="sb-brand-left">
+          <img src="seal.png" alt="EDCP Seal" class="sb-brand-seal">
+          <div class="sb-brand-text">
+            <span class="sb-brand-title">edcp.admin</span>
+            <span class="sb-brand-domain">Central Philippines</span>
+          </div>
+        </div>
+        <span class="sb-key-badge">A</span>
+      </a>
+
+      <!-- Navigation Groups Scroll Container -->
+      <div class="sb-scroll-area">
+
+        <!-- Group 1: GENERAL -->
+      <div class="sb-group-card">
+        <span class="sb-group-title">GENERAL</span>
+        <a href="admin_dashboard.html" class="sb-nav-item sb-nav-item--active" data-page="dashboard">
+          <div class="sb-nav-left">
+            <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span class="sb-nav-label">Dashboard</span>
+          </div>
+          <span class="sb-key-badge">D</span>
+        </a>
+        <a href="admin_general_info.html" class="sb-nav-item" data-page="general">
+          <div class="sb-nav-left">
+            <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span class="sb-nav-label">General Information</span>
+          </div>
+          <span class="sb-key-badge">I</span>
+        </a>
+        <a href="admin_users.html" class="sb-nav-item" data-page="users">
+          <div class="sb-nav-left">
+            <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="sb-nav-label">User Management</span>
+          </div>
+          <span class="sb-key-badge">U</span>
+        </a>
+      </div>
+
+        <!-- Group 2: ABOUT THE DIOCESE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ABOUT THE DIOCESE</span>
+          <a href="admin_history.html" class="sb-nav-item" data-page="history">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="sb-nav-label">History of the Diocese</span>
+            </div>
+            <span class="sb-key-badge">H</span>
+          </a>
+          <a href="admin_vision_mission.html" class="sb-nav-item" data-page="vision_mission">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span class="sb-nav-label">Mission and Vision</span>
+            </div>
+            <span class="sb-key-badge">V</span>
+          </a>
+          <a href="admin_bishop.html" class="sb-nav-item" data-page="bishop">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span class="sb-nav-label">Bishop's Profile</span>
+            </div>
+            <span class="sb-key-badge">B</span>
+          </a>
+          <a href="admin_succession.html" class="sb-nav-item" data-page="succession">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Succession of Bishops</span>
+            </div>
+            <span class="sb-key-badge">S</span>
+          </a>
+          <a href="admin_churches.html" class="sb-nav-item" data-page="churches">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span class="sb-nav-label">Churches</span>
+            </div>
+            <span class="sb-key-badge">C</span>
+          </a>
+          <a href="admin_ministries.html" class="sb-nav-item" data-page="ministries">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Ministries and Programs</span>
+            </div>
+            <span class="sb-key-badge">M</span>
+          </a>
+        </div>
+
+        <!-- Group 3: ANNOUNCEMENTS & MEDIA -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ANNOUNCEMENTS &amp; MEDIA</span>
+          <a href="admin_news.html" class="sb-nav-item" data-page="news">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              <span class="sb-nav-label">News</span>
+            </div>
+            <span class="sb-key-badge">N</span>
+          </a>
+          <a href="admin_events.html" class="sb-nav-item" data-page="events">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span class="sb-nav-label">Events</span>
+            </div>
+            <span class="sb-key-badge">E</span>
+          </a>
+          <a href="admin_gallery.html" class="sb-nav-item" data-page="gallery">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span class="sb-nav-label">Gallery</span>
+            </div>
+            <span class="sb-key-badge">G</span>
+          </a>
+        </div>
+
+        <!-- Group 4: FAITH & GOVERNANCE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">FAITH &amp; GOVERNANCE</span>
+          <a href="admin_constitution_canons.html" class="sb-nav-item" data-page="constitution">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span class="sb-nav-label">ECP Constitution &amp; Canons</span>
+            </div>
+            <span class="sb-key-badge">K</span>
+          </a>
+          <a href="admin_catechism.html" class="sb-nav-item" data-page="catechism">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span class="sb-nav-label">Catechism</span>
+            </div>
+            <span class="sb-key-badge">T</span>
+          </a>
+        </div>
+
+        <!-- Group 5: COMMUNICATIONS -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">COMMUNICATIONS</span>
+          <a href="admin_messages.html" class="sb-nav-item" data-page="messages">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span class="sb-nav-label">Contact Us (Messages)</span>
+            </div>
+            <span class="sb-unread-badge">3</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer Actions (Stacked Cleanly) -->
+      <div class="sb-footer-section">
+
+      <!-- User Profile Card (Clickable to View Profile) -->
+      <a href="admin_profile.html" class="sb-user-card" style="text-decoration:none;" title="Click to View Profile">
+        <div class="sb-user-avatar">DS</div>
+        <div class="sb-user-info">
+          <span class="sb-user-name" style="color:var(--sb-gold); font-weight:700;">Diocesan Admin</span>
+          <span class="sb-user-role">Secretariat &bull; View Profile</span>
+        </div>
+      </a>
+
+        <!-- Separate Dedicated Logout Button -->
+        <button class="sb-logout-btn" id="sbLogoutBtn" title="Logout of Admin">
+          <div class="sb-logout-left">
+            <svg class="sb-logout-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span class="sb-logout-label">Logout</span>
+          </div>
+          <span class="sb-key-badge">L</span>
+        </button>
+
+        <!-- Collapse / Expand Toggle Button -->
+        <button class="sb-toggle-btn" id="sbToggleBtn" title="Toggle Sidebar">
+          <svg class="sb-toggle-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          <span class="sb-toggle-text">Collapse Sidebar</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- ================= MAIN DASHBOARD CANVAS ================= -->
+    <main class="adm-main">
+
+      <!-- 1. Top Header Bar -->
+      <header class="db-header">
+        <div class="db-header__title-group">
+          <h1 class="db-header__title">Episcopal Diocese Administration</h1>
+          <span class="db-header__sub">Welcome back, Diocesan Secretariat &bull; Season after Pentecost (July 2026)</span>
+        </div>
+        <div class="db-header__actions">
+          <a href="admin_news.html" class="db-action-btn db-action-btn--primary">+ Create Article</a>
+          <a href="admin_events.html" class="db-action-btn db-action-btn--dark">+ Schedule Event</a>
+        </div>
+      </header>
+
+      <!-- 2. Today's Priorities Action Row (Horizontal Cards) -->
+      <section class="db-section">
+        <div class="db-section-header">
+          <h2 class="db-section-title">Today's Priorities</h2>
+          <span class="db-section-sub">Action items needing your immediate attention</span>
+        </div>
+        <div class="db-priorities-grid">
+          
+          <div class="db-priority-card db-priority-card--alert">
+            <div class="db-priority-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="db-priority-content">
+              <div class="db-priority-top">
+                <span class="db-priority-count">3</span>
+                <span class="db-priority-label">Unread Messages</span>
+              </div>
+              <p class="db-priority-desc">Inquiries awaiting response</p>
+            </div>
+            <a href="admin_messages.html" class="db-priority-link">Review Inquiries &rarr;</a>
+          </div>
+
+          <div class="db-priority-card db-priority-card--warning">
+            <div class="db-priority-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div class="db-priority-content">
+              <div class="db-priority-top">
+                <span class="db-priority-count">2</span>
+                <span class="db-priority-label">News Drafts</span>
+              </div>
+              <p class="db-priority-desc">Pending editorial approval</p>
+            </div>
+            <a href="admin_news.html" class="db-priority-link">Review Drafts &rarr;</a>
+          </div>
+
+          <div class="db-priority-card db-priority-card--info">
+            <div class="db-priority-icon-wrap">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="db-priority-content">
+              <div class="db-priority-top">
+                <span class="db-priority-count">4</span>
+                <span class="db-priority-label">Upcoming Events</span>
+              </div>
+              <p class="db-priority-desc">Scheduled next 14 days</p>
+            </div>
+            <a href="admin_events.html" class="db-priority-link">View Calendar &rarr;</a>
+          </div>
+
+          <div class="db-priority-card db-priority-card--success">
+            <div class="db-priority-icon-wrap">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="db-priority-content">
+              <div class="db-priority-top">
+                <span class="db-priority-count">1</span>
+                <span class="db-priority-label">Scheduled Post</span>
+              </div>
+              <p class="db-priority-desc">Publishes tomorrow, 8:00 AM</p>
+            </div>
+            <a href="admin_news.html" class="db-priority-link">View Schedule &rarr;</a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. Quick Statistics Bar (6 Key Metrics) -->
+      <section class="db-section">
+        <div class="db-stats-bar">
+
+          <div class="db-stat-item">
+            <div class="db-stat-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="db-stat-data">
+              <span class="db-stat-num">28</span>
+              <span class="db-stat-label">Total Churches</span>
+            </div>
+          </div>
+
+          <div class="db-stat-item">
+            <div class="db-stat-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            </div>
+            <div class="db-stat-data">
+              <span class="db-stat-num">42</span>
+              <span class="db-stat-label">News Articles</span>
+            </div>
+          </div>
+
+          <div class="db-stat-item">
+            <div class="db-stat-icon-wrap">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div class="db-stat-data">
+              <span class="db-stat-num">18</span>
+              <span class="db-stat-label">Total Events</span>
+            </div>
+          </div>
+
+          <div class="db-stat-item">
+            <div class="db-stat-icon-wrap">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div class="db-stat-data">
+              <span class="db-stat-num">15</span>
+              <span class="db-stat-label">Gallery Albums</span>
+            </div>
+          </div>
+
+          <div class="db-stat-item">
+            <div class="db-stat-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="db-stat-data">
+              <span class="db-stat-num">240</span>
+              <span class="db-stat-label">Total Photos</span>
+            </div>
+          </div>
+
+          <div class="db-stat-item db-stat-item--highlight">
+            <div class="db-stat-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="db-stat-data">
+              <span class="db-stat-num">3</span>
+              <span class="db-stat-label">Unread Messages</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 4. Main 12-Column Grid Layout -->
+      <div class="db-bento-grid">
+
+        <!-- Column Left (8 Spans): Operational Content & Feeds -->
+        <div class="db-col-main">
+          
+          <!-- Upcoming Events (Next 3–5 Events) -->
+          <div class="db-card">
+            <div class="db-card-header">
+              <div>
+                <h3 class="db-card-title">Upcoming Diocesan Events</h3>
+                <span class="db-card-sub">Next scheduled gatherings and liturgical celebrations</span>
+              </div>
+              <a href="admin_events.html" class="db-card-header-link">Manage Events &rarr;</a>
+            </div>
+
+            <div class="db-events-list">
+              
+              <div class="db-event-row">
+                <div class="db-event-date-badge">
+                  <span class="db-event-month">NOV</span>
+                  <span class="db-event-day">20</span>
+                </div>
+                <div class="db-event-info">
+                  <h4 class="db-event-title">Feast of the Holy Trinity Solemn Eucharist</h4>
+                  <span class="db-event-meta">09:00 AM &bull; Cathedral of the Holy Trinity, Quezon City</span>
+                </div>
+                <span class="db-event-tag">Liturgical Service</span>
+              </div>
+
+              <div class="db-event-row">
+                <div class="db-event-date-badge">
+                  <span class="db-event-month">DEC</span>
+                  <span class="db-event-day">05</span>
+                </div>
+                <div class="db-event-info">
+                  <h4 class="db-event-title">Youth Leadership Training Workshop</h4>
+                  <span class="db-event-meta">08:30 AM &bull; Cathedral Heights Secretariat Center</span>
+                </div>
+                <span class="db-event-tag">Youth Formation</span>
+              </div>
+
+              <div class="db-event-row">
+                <div class="db-event-date-badge">
+                  <span class="db-event-month">DEC</span>
+                  <span class="db-event-day">18</span>
+                </div>
+                <div class="db-event-info">
+                  <h4 class="db-event-title">Annual Diocesan Council Meeting</h4>
+                  <span class="db-event-meta">10:00 AM &bull; Diocesan Center Auditorium, Quezon City</span>
+                </div>
+                <span class="db-event-tag">Governance</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Two Column Row: Contact Messages & Latest News -->
+          <div class="db-dual-col">
+
+            <!-- Recent Contact Messages -->
+            <div class="db-card">
+              <div class="db-card-header">
+                <div>
+                  <h3 class="db-card-title">Recent Contact Inquiries</h3>
+                  <span class="db-card-sub">Messages awaiting response</span>
+                </div>
+                <a href="admin_messages.html" class="db-card-header-link">View All &rarr;</a>
+              </div>
+
+              <div class="db-msg-list">
+                
+                <div class="db-msg-item db-msg-item--unread">
+                  <div class="db-msg-avatar">MC</div>
+                  <div class="db-msg-content">
+                    <div class="db-msg-top">
+                      <span class="db-msg-sender">Maria Clara Santos</span>
+                      <span class="db-msg-time">Today, 9:15 AM</span>
+                    </div>
+                    <span class="db-msg-subject">Holy Matrimony &amp; Wedding Liturgy Inquiry</span>
+                    <p class="db-msg-preview">Grace and peace to the Secretariat... My fiancé and I are planning our wedding liturgy...</p>
+                  </div>
+                </div>
+
+                <div class="db-msg-item db-msg-item--unread">
+                  <div class="db-msg-avatar">GM</div>
+                  <div class="db-msg-content">
+                    <div class="db-msg-top">
+                      <span class="db-msg-sender">Engr. Gabriel Mendoza</span>
+                      <span class="db-msg-time">Yesterday</span>
+                    </div>
+                    <span class="db-msg-subject">Medical Mission Logistics Confirmation</span>
+                    <p class="db-msg-preview">On behalf of our volunteer engineering and medical group, confirming participation...</p>
+                  </div>
+                </div>
+
+                <div class="db-msg-item">
+                  <div class="db-msg-avatar">TD</div>
+                  <div class="db-msg-content">
+                    <div class="db-msg-top">
+                      <span class="db-msg-sender">Dr. Teresa De Joya</span>
+                      <span class="db-msg-time">Jul 24</span>
+                    </div>
+                    <span class="db-msg-subject">Youth Leadership Camp Sponsorship</span>
+                    <p class="db-msg-preview">Our parish youth council at St. Stephen's Parish would like to sponsor 10 delegates...</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Latest News Articles -->
+            <div class="db-card">
+              <div class="db-card-header">
+                <div>
+                  <h3 class="db-card-title">Latest Published News</h3>
+                  <span class="db-card-sub">Recently posted announcements</span>
+                </div>
+                <a href="admin_news.html" class="db-card-header-link">All News &rarr;</a>
+              </div>
+
+              <div class="db-news-list">
+                
+                <div class="db-news-item">
+                  <div class="db-news-thumb">
+                    <img src="../news_1784855936_401.jpg" alt="Synod News">
+                  </div>
+                  <div class="db-news-content">
+                    <span class="db-news-category">Diocesan News</span>
+                    <h4 class="db-news-title">45th Annual Diocesan Synod Concludes with Key Pastoral Resolutions</h4>
+                    <span class="db-news-date">Nov 14, 2025</span>
+                  </div>
+                </div>
+
+                <div class="db-news-item">
+                  <div class="db-news-thumb">
+                    <img src="../news_1784855972_455.jpg" alt="Relief Mission">
+                  </div>
+                  <div class="db-news-content">
+                    <span class="db-news-category">Pastoral Letter</span>
+                    <h4 class="db-news-title">Episcopal Relief Mission Distributes Supplies in Typhoon-Hit Parishes</h4>
+                    <span class="db-news-date">Oct 28, 2025</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Monthly Analytics Chart -->
+          <div class="db-card">
+            <div class="db-card-header">
+              <div>
+                <h3 class="db-card-title">Visitor Analytics &amp; Website Performance</h3>
+                <span class="db-card-sub">Monthly unique visitors and total page views</span>
+              </div>
+              <div class="db-analytics-summary">
+                <span><strong>12.4k</strong> Monthly Visitors</span>
+                <span><strong>38.6k</strong> Page Views</span>
+              </div>
+            </div>
+
+            <div class="db-bar-chart">
+              <div class="db-bar-col">
+                <div class="db-bar-fill" style="height: 90%;"></div>
+                <span class="db-bar-lbl">JAN</span>
+              </div>
+              <div class="db-bar-col">
+                <div class="db-bar-fill" style="height: 51%;"></div>
+                <span class="db-bar-lbl">FEB</span>
+              </div>
+              <div class="db-bar-col">
+                <div class="db-bar-fill" style="height: 76%;"></div>
+                <span class="db-bar-lbl">MAR</span>
+              </div>
+              <div class="db-bar-col">
+                <div class="db-bar-fill" style="height: 53%;"></div>
+                <span class="db-bar-lbl">APR</span>
+              </div>
+              <div class="db-bar-col">
+                <div class="db-bar-fill" style="height: 71%;"></div>
+                <span class="db-bar-lbl">MAY</span>
+              </div>
+              <div class="db-bar-col">
+                <div class="db-bar-fill" style="height: 74%;"></div>
+                <span class="db-bar-lbl">JUN</span>
+              </div>
+              <div class="db-bar-col">
+                <div class="db-bar-fill" style="height: 88%;"></div>
+                <span class="db-bar-lbl">JUL</span>
+              </div>
+            </div>
+
+            <div class="db-most-viewed">
+              <span class="db-most-viewed-title">Most Viewed Pages:</span>
+              <div class="db-pill-tags">
+                <span class="db-pill-tag">1. Homepage (14,200 views)</span>
+                <span class="db-pill-tag">2. Churches Directory (8,450 views)</span>
+                <span class="db-pill-tag">3. Bishop's Profile (5,120 views)</span>
+                <span class="db-pill-tag">4. History (3,890 views)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Column Right (4 Spans): Snapshot & Activity Feed -->
+        <div class="db-col-side">
+
+          <!-- Diocese Snapshot Card (Reduced Card Size) -->
+          <div class="db-right-widget">
+            
+            <div class="db-snapshot-header">
+              <div class="db-map-pin">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </div>
+              <div>
+                <h3 class="db-snapshot-title">Diocese Snapshot</h3>
+                <span class="db-snapshot-sub">Episcopal Diocese of Central Philippines</span>
+              </div>
+            </div>
+
+            <!-- Compact Snapshot Grid -->
+            <div class="db-snapshot-grid">
+              
+              <div class="db-snapshot-item">
+                <span class="db-snapshot-num">28</span>
+                <span class="db-snapshot-lbl">Active Churches</span>
+              </div>
+
+              <div class="db-snapshot-item">
+                <span class="db-snapshot-num">6</span>
+                <span class="db-snapshot-lbl">Archdeaconries</span>
+              </div>
+
+              <div class="db-snapshot-item">
+                <span class="db-snapshot-num">34</span>
+                <span class="db-snapshot-lbl">Active Clergy</span>
+              </div>
+
+              <div class="db-snapshot-item">
+                <span class="db-snapshot-num">8</span>
+                <span class="db-snapshot-lbl">Diocesan Ministries</span>
+              </div>
+
+              <div class="db-snapshot-item db-snapshot-item--full">
+                <span class="db-snapshot-num">3</span>
+                <span class="db-snapshot-lbl">Diocesan Schools &amp; Institutions</span>
+              </div>
+
+            </div>
+
+            <div class="db-bottom-thumb-wrap">
+              <img src="../hero1.png" alt="Cathedral Heights" class="db-bottom-thumb-img">
+              <div class="db-bottom-thumb-caption">Cathedral Heights &bull; Quezon City</div>
+            </div>
+
+          </div>
+
+          <!-- Recent CMS Activity Stream -->
+          <div class="db-card">
+            <div class="db-card-header">
+              <div>
+                <h3 class="db-card-title">Recent CMS Activity</h3>
+                <span class="db-card-sub">Audit trail of administrator actions</span>
+              </div>
+            </div>
+
+            <div class="db-activity-stream">
+              
+              <div class="db-activity-item">
+                <div class="db-activity-dot db-activity-dot--green"></div>
+                <div class="db-activity-content">
+                  <span class="db-activity-text"><strong>New Article Published</strong> — 45th Annual Synod</span>
+                  <span class="db-activity-time">2 hours ago by Diocesan Admin</span>
+                </div>
+              </div>
+
+              <div class="db-activity-item">
+                <div class="db-activity-dot db-activity-dot--blue"></div>
+                <div class="db-activity-content">
+                  <span class="db-activity-text"><strong>Event Updated</strong> — Youth Leadership Training Workshop</span>
+                  <span class="db-activity-time">Yesterday at 4:30 PM</span>
+                </div>
+              </div>
+
+              <div class="db-activity-item">
+                <div class="db-activity-dot db-activity-dot--gold"></div>
+                <div class="db-activity-content">
+                  <span class="db-activity-text"><strong>Church Directory Edited</strong> — Cathedral of the Holy Trinity</span>
+                  <span class="db-activity-time">Jul 24 at 11:15 AM</span>
+                </div>
+              </div>
+
+              <div class="db-activity-item">
+                <div class="db-activity-dot db-activity-dot--red"></div>
+                <div class="db-activity-content">
+                  <span class="db-activity-text"><strong>New Inquiries Received</strong> — Sacramental Banns</span>
+                  <span class="db-activity-time">Jul 23 at 5:02 PM</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="sidebar.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,331 @@
+/* =========================================================
+   Episcopal Diocese of Central Philippines — History of the Diocese
+   Design System: Crimson (#A6192E), Gold (#C8972A), Dark Burgundy (#3E0A11), Cream (#FAF8F5)
+   ========================================================= */
+
+:root {
+  --his-red: #A6192E;
+  --his-red-dark: #7A1220;
+  --his-red-tint: rgba(166, 25, 46, 0.07);
+  --his-gold: #C8972A;
+  --his-gold-tint: rgba(200, 151, 42, 0.12);
+  --his-cream: #FAF8F5;
+  --his-cream-card: #FFFFFF;
+  --his-dark-burgundy: #3E0A11;
+  --his-ink: #1A0F0F;
+  --his-ink-muted: #5C5252;
+  --his-border: #E8E2D8;
+
+  --his-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --his-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --his-max-w: 1240px;
+  --his-radius: 12px;
+  --his-radius-sm: 8px;
+  --his-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Global Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--his-cream);
+  color: var(--his-ink);
+  font-family: var(--his-font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -------------------------------------------------------
+   HERO SECTION
+------------------------------------------------------- */
+.his-hero {
+  position: relative;
+  background-color: var(--his-dark-burgundy);
+  color: #FFFFFF;
+  padding: 60px 24px 68px;
+  overflow: hidden;
+}
+
+.his-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: contrast(1.1) brightness(0.35);
+  opacity: 0.35;
+}
+
+.his-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(62, 10, 17, 0.85) 0%, rgba(62, 10, 17, 0.96) 100%);
+}
+
+.his-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--his-max-w);
+  margin: 0 auto;
+}
+
+.his-breadcrumb ol {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.his-breadcrumb a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.his-breadcrumb a:hover {
+  color: var(--his-gold);
+  text-decoration: underline;
+}
+
+.his-hero__eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--his-gold);
+  margin-bottom: 8px;
+}
+
+.his-hero__title {
+  font-family: var(--his-font-serif);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 700;
+  margin: 0 0 12px;
+  line-height: 1.15;
+  color: #FFFFFF;
+}
+
+.his-hero__subtitle {
+  font-size: 1.08rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 66ch;
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* -------------------------------------------------------
+   HISTORICAL OVERVIEW SECTION
+------------------------------------------------------- */
+.his-overview-section {
+  padding: 48px 24px 20px;
+}
+
+.his-container {
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.his-overview-card {
+  background: var(--his-cream-card);
+  border: 1px solid var(--his-border);
+  border-radius: var(--his-radius);
+  padding: 36px 40px;
+  box-shadow: 0 4px 18px rgba(26, 15, 15, 0.03);
+}
+
+.his-overview-heading {
+  font-family: var(--his-font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--his-dark-burgundy);
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--his-gold);
+}
+
+.his-overview-body p {
+  font-size: 1rem;
+  color: var(--his-ink);
+  line-height: 1.68;
+  margin: 0 0 16px;
+  text-align: justify;
+}
+
+.his-overview-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* -------------------------------------------------------
+   TIMELINE SECTION
+------------------------------------------------------- */
+.his-timeline-section {
+  padding: 36px 24px 80px;
+}
+
+.his-section-header {
+  margin-bottom: 36px;
+}
+
+.his-section-title {
+  font-family: var(--his-font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--his-dark-burgundy);
+  margin: 0 0 8px;
+}
+
+.his-section-rule {
+  width: 60px;
+  height: 3px;
+  background: var(--his-red);
+  border-radius: 2px;
+}
+
+/* Simple stacked card list */
+.his-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.his-timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.his-timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Card */
+.his-card {
+  background: var(--his-cream-card);
+  border: 1px solid var(--his-border);
+  border-radius: var(--his-radius);
+  padding: 24px 28px;
+  box-shadow: 0 3px 14px rgba(26, 15, 15, 0.03);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.his-card:hover {
+  border-color: rgba(166, 25, 46, 0.3);
+  box-shadow: 0 6px 20px rgba(166, 25, 46, 0.06);
+}
+
+
+
+.his-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.his-card-title {
+  font-family: var(--his-font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--his-dark-burgundy);
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.his-year-badge {
+  display: inline-block;
+  font-family: var(--his-font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--his-red);
+  background: var(--his-red-tint);
+  border: 1px solid rgba(166, 25, 46, 0.2);
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.his-card-desc {
+  font-size: 0.96rem;
+  color: var(--his-ink);
+  margin: 0;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* -------------------------------------------------------
+   CALL TO ACTION SECTION
+------------------------------------------------------- */
+.his-cta-section {
+  max-width: var(--his-max-w);
+  margin: 0 auto;
+  padding: 0 24px 60px;
+}
+
+.his-cta-inner {
+  background: #FFFFFF;
+  border: 1px solid var(--his-border);
+  border-radius: var(--his-radius);
+  padding: 36px 32px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(26, 15, 15, 0.04);
+}
+
+.his-cta-title {
+  font-family: var(--his-font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--his-dark-burgundy);
+  margin: 0 0 8px;
+}
+
+.his-cta-desc {
+  font-size: 0.96rem;
+  color: var(--his-ink-muted);
+  max-width: 54ch;
+  margin: 0 auto 20px;
+}
+
+.his-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  font-family: var(--his-font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--his-gold);
+  color: var(--his-dark-burgundy);
+  text-decoration: none;
+  transition: all 0.2s var(--his-ease);
+}
+
+.his-btn:hover {
+  background: #D8A638;
+  box-shadow: 0 4px 16px rgba(200, 151, 42, 0.3);
+  transform: translateY(-2px);
+}
+
+/* -------------------------------------------------------
+   RESPONSIVE DESIGN
+------------------------------------------------------- */
+@media (max-width: 600px) {
+  .his-overview-card,
+  .his-card {
+    padding: 20px;
+  }
+
+  .his-hero {
+    padding: 44px 16px 52px;
+  }
+}

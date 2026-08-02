@@ -1,0 +1,809 @@
+/* =============================================================
+   Episcopal Diocese of Central Philippines — Admin Messages CSS
+   admin_messages.css | Split Inbox & Message Detail Reader Layout
+   ============================================================= */
+
+:root {
+  /* EDCP Brand Colors */
+  --am-crimson: #A6192E;
+  --am-crimson-dark: #821021;
+  --am-crimson-light: rgba(166, 25, 46, 0.08);
+  --am-gold: #C8972A;
+  --am-gold-light: rgba(200, 151, 42, 0.15);
+  --am-dark-maroon: #2B0D14;
+
+  /* Surfaces */
+  --am-bg: #ECE8E1;
+  --am-card-bg: #FAF7F2;
+  --am-card-sub: #F2EDE4;
+  --am-border: rgba(166, 25, 46, 0.14);
+  --am-text: #2B0D14;
+  --am-text-muted: #665659;
+
+  --am-radius: 20px;
+  --am-radius-sm: 12px;
+  --am-radius-pill: 999px;
+  --am-transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--am-bg);
+  color: var(--am-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+.adm-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.adm-main {
+  margin-left: 32px;
+  flex: 1;
+  padding: 24px 32px 32px 336px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  transition: padding var(--am-transition);
+}
+
+.adm-main--collapsed {
+  padding-left: 104px;
+}
+
+/* =========================================================
+   1. PAGE HEADER BAR
+========================================================= */
+
+.am-header {
+  background: var(--am-card-bg);
+  border: 1px solid var(--am-border);
+  border-radius: var(--am-radius);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+  flex-shrink: 0;
+}
+
+.am-header__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--am-dark-maroon);
+  margin: 0;
+  line-height: 1;
+}
+
+/* Header Badges */
+.am-header-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.am-stat-pill {
+  background: var(--am-card-sub);
+  border: 1px solid var(--am-border);
+  padding: 5px 12px;
+  border-radius: var(--am-radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--am-dark-maroon);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.am-stat-pill--muted {
+  background: transparent;
+  color: var(--am-text-muted);
+  border-color: rgba(166, 25, 46, 0.12);
+}
+
+
+.am-unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--am-crimson);
+  display: inline-block;
+}
+
+/* =========================================================
+   2. TWO-COLUMN SPLIT CONTAINER
+========================================================= */
+
+.am-split-container {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  min-height: 0; /* Important for inner overflow scroll */
+}
+
+/* =========================================================
+   3. LEFT PANEL: MESSAGE LIST & FILTERS
+========================================================= */
+
+.am-left-panel {
+  width: 400px;
+  flex-shrink: 0;
+  background: var(--am-card-bg);
+  border: 1px solid var(--am-border);
+  border-radius: var(--am-radius);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+  overflow: hidden;
+}
+
+/* Filter Controls Box (Streamlined 1-Row Layout) */
+.am-filter-box {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--am-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--am-card-bg);
+}
+
+.am-search-input-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.am-search-input-wrap input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 14px 9px 36px;
+  border-radius: var(--am-radius-pill);
+  border: 1px solid var(--am-border);
+  background: var(--am-card-sub);
+  font-family: inherit;
+  font-size: 0.84rem;
+  color: var(--am-text);
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.am-search-input-wrap input:focus {
+  background: #FFFFFF;
+  border-color: var(--am-crimson);
+  box-shadow: 0 0 0 3px rgba(166, 25, 46, 0.10);
+}
+
+.am-search-input-wrap svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  stroke: var(--am-text-muted);
+  fill: none;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.am-filter-select {
+  background: var(--am-card-sub);
+  border: 1px solid var(--am-border);
+  border-radius: var(--am-radius-pill);
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--am-dark-maroon);
+  outline: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+}
+
+.am-filter-select:focus {
+  border-color: var(--am-crimson);
+  background: #FFFFFF;
+}
+
+/* Scrollable Message Item List */
+.am-msg-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 12px 24px 12px;
+  background: var(--am-card-sub);
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
+.am-msg-list::after {
+  content: '';
+  display: block;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+
+.am-msg-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.am-msg-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.am-msg-list::-webkit-scrollbar-thumb {
+  background: rgba(166, 25, 46, 0.25);
+  border-radius: 999px;
+}
+
+/* Individual Message Card Item */
+.am-msg-item {
+  box-sizing: border-box;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(166, 25, 46, 0.12);
+  cursor: pointer;
+  transition: all 0.20s ease;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(43, 13, 20, 0.04);
+}
+
+.am-msg-item:hover {
+  background: #FFFFFF;
+  transform: translateY(-1px);
+  border-color: rgba(166, 25, 46, 0.28);
+  box-shadow: 0 4px 14px rgba(43, 13, 20, 0.08);
+}
+
+/* Sender Avatar Badge Circle */
+.am-msg-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--am-dark-maroon);
+  color: var(--am-gold);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1.5px solid var(--am-gold);
+}
+
+.am-msg-body-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Top Row: Sender Name & Meta Right */
+.am-msg-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.am-msg-sender {
+  font-size: 0.90rem;
+  font-weight: 600;
+  color: var(--am-dark-maroon);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.am-msg-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.am-msg-time {
+  font-size: 0.74rem;
+  color: var(--am-text-muted);
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+/* Vibrant Unread NEW Badge Pill */
+.am-unread-pill {
+  background: #A6192E;
+  color: #FFFFFF;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(166, 25, 46, 0.35);
+  animation: pulseUnread 2s infinite ease-in-out;
+}
+
+@keyframes pulseUnread {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Unread Card Highlight */
+.am-msg-item--unread {
+  background: #FFFDF9;
+  border-color: rgba(166, 25, 46, 0.22);
+}
+
+.am-msg-item--unread::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--am-crimson);
+}
+
+.am-msg-item--unread .am-msg-sender {
+  font-weight: 800;
+  color: #821021;
+}
+
+.am-msg-item--unread .am-msg-subject {
+  font-weight: 700;
+  color: #2B0D14;
+}
+
+/* Active Selected Card Glow */
+.am-msg-item--active {
+  background: #FFF7F8 !important;
+  border: 2px solid var(--am-crimson) !important;
+  box-shadow: 0 4px 16px rgba(166, 25, 46, 0.15) !important;
+}
+
+.am-msg-subject {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--am-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.am-msg-snippet {
+  font-size: 0.78rem;
+  color: var(--am-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.4;
+  margin-top: 1px;
+}
+
+.am-msg-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.am-msg-cat-badge {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #F2EDE4;
+  color: var(--am-crimson);
+  border: 1px solid rgba(166, 25, 46, 0.18);
+}
+
+
+/* Empty List State */
+.am-empty-list {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--am-text-muted);
+  font-size: 0.86rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.am-empty-list svg {
+  width: 36px;
+  height: 36px;
+  stroke: var(--am-text-muted);
+  opacity: 0.5;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+/* =========================================================
+   4. RIGHT PANEL: MESSAGE DETAIL READER
+========================================================= */
+
+.am-right-panel {
+  flex: 1;
+  background: var(--am-card-bg);
+  border: 1px solid var(--am-border);
+  border-radius: var(--am-radius);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Reader Toolbar Header */
+.am-reader-toolbar {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--am-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--am-card-bg);
+}
+
+.am-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.am-icon-action-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--am-border);
+  background: var(--am-card-sub);
+  color: var(--am-dark-maroon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+}
+
+.am-icon-action-btn:hover {
+  background: var(--am-crimson);
+  color: #FFFFFF;
+  border-color: var(--am-crimson);
+}
+
+.am-icon-action-btn--danger:hover {
+  background: #C026D3;
+  color: #FFFFFF;
+  border-color: #C026D3;
+}
+
+.am-icon-action-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+
+/* Reader Scroll Content */
+.am-reader-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Subject Line */
+.am-reader-subject {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--am-dark-maroon);
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* Sender Details Header Card */
+.am-sender-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--am-border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(43, 13, 20, 0.03);
+}
+
+.am-sender-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--am-dark-maroon);
+  color: var(--am-gold);
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid var(--am-gold);
+}
+
+.am-sender-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.am-sender-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.am-sender-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--am-dark-maroon);
+}
+
+.am-reader-date {
+  font-size: 0.78rem;
+  color: var(--am-text-muted);
+}
+
+.am-sender-meta-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: var(--am-text-muted);
+  margin-top: 6px;
+}
+
+.am-meta-link {
+  color: var(--am-crimson);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.am-meta-link:hover {
+  text-decoration: underline;
+}
+
+/* Message Narrative Body */
+.am-message-content {
+  background: #FFFFFF;
+  border: 1px solid var(--am-border);
+  border-radius: 14px;
+  padding: 28px;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--am-text);
+  white-space: pre-wrap;
+  box-shadow: 0 2px 10px rgba(43, 13, 20, 0.03);
+}
+
+/* Reader Placeholder (When no message selected) */
+.am-reader-placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--am-text-muted);
+  padding: 40px;
+  text-align: center;
+}
+
+.am-reader-placeholder svg {
+  width: 56px;
+  height: 56px;
+  stroke: var(--am-crimson);
+  opacity: 0.4;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.am-placeholder-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--am-dark-maroon);
+}
+
+/* =========================================================
+   5. RESPONSIVE MEDIA QUERIES (IPAD PRO & MOBILE)
+========================================================= */
+
+/* iPad Pro & Tablets (<= 1024px) */
+@media (max-width: 1024px) {
+  .adm-main,
+  .adm-main--collapsed {
+    padding: 84px 20px 32px 20px !important;
+    margin-left: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+
+  .am-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+  }
+
+  .am-header-stats {
+    width: auto;
+    justify-content: flex-end;
+  }
+
+}
+
+/* Mobile Devices & Standard Tablets (<= 860px) */
+@media (max-width: 860px) {
+  .adm-main {
+    padding: 80px 14px 28px 14px !important;
+    gap: 16px;
+  }
+
+  .am-split-container {
+    flex-direction: column;
+    height: auto;
+    gap: 16px;
+  }
+
+  /* Left Panel: Scrollable Message List */
+  .am-left-panel {
+    width: 100%;
+    max-height: 450px;
+  }
+
+
+
+  /* 16px font size prevents iOS browser auto-zoom on input focus */
+  .am-search-input-wrap input {
+    font-size: 16px;
+    padding: 12px 14px 12px 38px;
+  }
+
+  .am-tab-btn {
+    min-height: 40px;
+    font-size: 0.82rem;
+  }
+
+  /* Right Panel: Reader View */
+  .am-right-panel {
+    width: 100%;
+  }
+
+  .am-reader-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+  }
+
+  .am-toolbar-actions {
+    width: auto;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+
+  .am-reader-body {
+    padding: 20px 16px;
+    gap: 18px;
+  }
+
+  /* Subject Line Centered */
+  .am-reader-subject {
+    font-size: 1.35rem;
+    text-align: center;
+  }
+
+  /* Sender Card Centered */
+  .am-sender-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .am-sender-info {
+    align-items: center;
+    width: 100%;
+  }
+
+  .am-sender-name-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .am-sender-name {
+    font-size: 1rem;
+  }
+
+  .am-reader-date {
+    font-size: 0.76rem;
+  }
+
+  .am-sender-meta-row {
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .am-msg-cat-badge {
+    align-self: center;
+  }
+
+  /* Justified Narrative Message Body Text */
+  .am-message-content {
+    padding: 20px 16px;
+    font-size: 0.90rem;
+    line-height: 1.65;
+    text-align: justify;
+    text-justify: inter-word;
+    border-radius: 12px;
+  }
+}
+
+/* Small Mobile Devices (<= 480px) */
+@media (max-width: 480px) {
+  .adm-main {
+    padding: 76px 10px 24px 10px !important;
+  }
+
+  .am-header__title {
+    font-size: 1.35rem;
+  }
+
+  .am-left-panel {
+    max-height: 330px;
+  }
+
+  .am-reader-body {
+    padding: 16px 12px;
+  }
+
+  .am-message-content {
+    padding: 16px 12px;
+  }
+}
+

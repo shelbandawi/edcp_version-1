@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Episcopal Diocese of Central Philippines — Official Website</title>
+  <meta name="description"
+    content="Welcome to the official website of the Episcopal Diocese of Central Philippines. Discover our churches, news, events, and ministries serving God's people across Central Philippines.">
+  <meta name="keywords"
+    content="Episcopal Diocese, Central Philippines, ECP, Church, Diocese, Anglican, Bishop, Iloilo">
+  <meta property="og:title" content="Episcopal Diocese of Central Philippines">
+  <meta property="og:description"
+    content="A community of faith serving Central Philippines. Explore our churches, news, events, and ministries.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="ecp-nav">
+    <div class="ecp-nav__inner">
+      <a href="index.html" class="ecp-brand">
+        <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-brand__seal">
+        <span class="ecp-brand__text">
+          <span class="ecp-brand__name">Episcopal Diocese of<br>Central Philippines</span>
+        </span>
+      </a>
+
+      <button class="ecp-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="ecp-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="ecp-menu" id="ecp-menu">
+        <ul class="ecp-menu__list">
+          <li class="ecp-menu__item">
+            <a href="index.html" class="ecp-menu__link ecp-menu__link--active">Home</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              About Us <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="history.html" class="ecp-dropdown__link">History of the Diocese</a></li>
+              <li><a href="vision_mission.html" class="ecp-dropdown__link">Vision and Mission</a></li>
+              <li><a href="bishop.html" class="ecp-dropdown__link">Bishop's Profile</a></li>
+              <li><a href="bishop_succession.html" class="ecp-dropdown__link">Succession of Bishops</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="churches.html" class="ecp-menu__link">Churches</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              Announcements <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="news.html" class="ecp-dropdown__link">News</a></li>
+              <li><a href="events.html" class="ecp-dropdown__link">Events</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="ministries.html" class="ecp-menu__link">Ministries &amp; Programs</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              Resources <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="constitution_canons.html" class="ecp-dropdown__link">ECP Constitution and Canons</a></li>
+              <li><a href="catechism.html" class="ecp-dropdown__link">Catechism</a></li>
+              <li><a href="#" class="ecp-dropdown__link">Downloadable Forms</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="gallery.html" class="ecp-menu__link">Gallery</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--cta">
+            <a href="contact.html" class="ecp-btn">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main id="main-content">
+
+    <!-- ===== HERO SLIDER ===== -->
+    <section class="hp-hero" aria-label="Featured images of the Diocese">
+      <div class="hp-hero__track" id="heroTrack">
+
+        <div class="hp-hero__slide hp-hero__slide--active" style="background-image: url('hero1.png');">
+          <div class="hp-hero__overlay"></div>
+          <div class="hp-hero__content">
+            <span class="hp-hero__eyebrow">Welcome to the</span>
+            <h1 class="hp-hero__title">Episcopal Diocese of<br>Central Philippines</h1>
+            <p class="hp-hero__subtitle">Rooted in Faith. Committed to Service. United in Christ.</p>
+            <a href="#" class="hp-hero__cta" id="heroCtaBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+              </svg>
+              Find a Church
+            </a>
+          </div>
+        </div>
+
+        <div class="hp-hero__slide" style="background-image: url('hero2.png');">
+          <div class="hp-hero__overlay"></div>
+          <div class="hp-hero__content">
+            <span class="hp-hero__eyebrow">Our Community</span>
+            <h2 class="hp-hero__title">Worship Together,<br>Grow Together</h2>
+            <p class="hp-hero__subtitle">Join thousands of faithful across Central Philippines in Sunday worship and
+              fellowship.</p>
+            <a href="#" class="hp-hero__cta">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+              </svg>
+              Find a Church
+            </a>
+          </div>
+        </div>
+
+        <div class="hp-hero__slide" style="background-image: url('hero3.png');">
+          <div class="hp-hero__overlay"></div>
+          <div class="hp-hero__content">
+            <span class="hp-hero__eyebrow">Apostolic Leadership</span>
+            <h2 class="hp-hero__title">Led by Faith,<br>Guided by Grace</h2>
+            <p class="hp-hero__subtitle">Our Diocese is led by dedicated clergy continuing the apostolic tradition of
+              the Episcopal Church.</p>
+            <a href="#" class="hp-hero__cta">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+              </svg>
+              Find a Church
+            </a>
+          </div>
+        </div>
+
+        <div class="hp-hero__slide" style="background-image: url('hero4.png');">
+          <div class="hp-hero__overlay"></div>
+          <div class="hp-hero__content">
+            <span class="hp-hero__eyebrow">Community Outreach</span>
+            <h2 class="hp-hero__title">Serving God<br>Through Others</h2>
+            <p class="hp-hero__subtitle">Our ministries reach the most vulnerable communities, bringing hope and
+              tangible help across the region.</p>
+            <a href="#" class="hp-hero__cta">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+              </svg>
+              Find a Church
+            </a>
+          </div>
+        </div>
+
+        <div class="hp-hero__slide" style="background-image: url('hero5.png');">
+          <div class="hp-hero__overlay"></div>
+          <div class="hp-hero__content">
+            <span class="hp-hero__eyebrow">A Living Heritage</span>
+            <h2 class="hp-hero__title">Over a Century<br>of Faith &amp; Service</h2>
+            <p class="hp-hero__subtitle">From historic parishes to vibrant new congregations, we carry forward a rich
+              spiritual legacy.</p>
+            <a href="#" class="hp-hero__cta">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+              </svg>
+              Find a Church
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /.hp-hero__track -->
+
+      <!-- Prev / Next Controls -->
+      <button class="hp-hero__nav hp-hero__nav--prev" id="heroPrev" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+      <button class="hp-hero__nav hp-hero__nav--next" id="heroNext" aria-label="Next slide">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+
+      <!-- Dot Indicators -->
+      <div class="hp-hero__dots" id="heroDots" aria-label="Slide indicators">
+        <button class="hp-hero__dot hp-hero__dot--active" aria-label="Slide 1" data-slide="0"></button>
+        <button class="hp-hero__dot" aria-label="Slide 2" data-slide="1"></button>
+        <button class="hp-hero__dot" aria-label="Slide 3" data-slide="2"></button>
+        <button class="hp-hero__dot" aria-label="Slide 4" data-slide="3"></button>
+        <button class="hp-hero__dot" aria-label="Slide 5" data-slide="4"></button>
+      </div>
+    </section>
+    <!-- /.hp-hero -->
+
+    <!-- ===== BISHOP'S MESSAGE ===== -->
+    <section class="hp-welcome" aria-labelledby="welcomeHeading">
+      <div class="hp-welcome__inner hp-welcome__inner--bishop">
+
+        <!-- Bishop Photo Column -->
+        <div class="hp-welcome__photo-col">
+          <div class="hp-welcome__photo-frame">
+            <img src="bishop.png"
+              alt="The Right Reverend [Bishop Name], Bishop of the Episcopal Diocese of Central Philippines"
+              class="hp-welcome__photo">
+            <div class="hp-welcome__photo-accent" aria-hidden="true"></div>
+          </div>
+          <div class="hp-welcome__bishop-id">
+            <span class="hp-welcome__bishop-name">The Rt. Rev. [Bishop Name]</span>
+            <span class="hp-welcome__bishop-title">Bishop, Episcopal Diocese of Central Philippines</span>
+          </div>
+        </div>
+
+        <!-- Message Column -->
+        <div class="hp-welcome__message-col">
+          <div class="hp-welcome__cross" aria-hidden="true">
+            <span class="hp-welcome__cross-v"></span>
+            <span class="hp-welcome__cross-h"></span>
+          </div>
+          <p class="hp-welcome__label">A Message from the Bishop</p>
+          <h2 class="hp-welcome__heading" id="welcomeHeading">Welcome to the Episcopal Diocese of Central Philippines
+          </h2>
+          <p class="hp-welcome__body">
+            Dear friends in Christ — whether you are a lifelong Episcopalian, a curious visitor, or someone searching
+            for a spiritual home, I warmly welcome you to this website and to our Diocese.
+          </p>
+          <p class="hp-welcome__body">
+            The Episcopal Diocese of Central Philippines is a community of faithful people bound together by the love of
+            God, the grace of our Lord Jesus Christ, and the fellowship of the Holy Spirit. We are a diverse family of
+            congregations spread across the heart of the Philippines, committed to worship, witness, and service.
+          </p>
+          <p class="hp-welcome__body">
+            I invite you to explore our parishes, learn about our ministries, and discover how you might become part of
+            this community. Our doors — and our hearts — are open to all.
+          </p>
+          <div class="hp-welcome__divider" aria-hidden="true"></div>
+          <blockquote class="hp-welcome__quote">
+            <p>"For where two or three gather in my name, there am I with them."</p>
+            <cite>— Matthew 18:20</cite>
+          </blockquote>
+          <div class="hp-welcome__signature" aria-hidden="true">
+            <span class="hp-welcome__sig-line">In His service,</span>
+            <span class="hp-welcome__sig-name">+[Bishop Name]</span>
+            <span class="hp-welcome__sig-title">Bishop of Central Philippines</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== BRIEF INTRODUCTION ===== -->
+    <section class="hp-intro" aria-labelledby="introHeading">
+      <div class="hp-intro__inner">
+        <div class="hp-intro__image-col">
+          <div class="hp-intro__image-frame">
+            <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="hp-intro__seal">
+            <div class="hp-intro__image-bg" aria-hidden="true"></div>
+          </div>
+          <div class="hp-intro__stats" aria-label="Diocese at a glance">
+            <div class="hp-intro__stat">
+              <span class="hp-intro__stat-num">120+</span>
+              <span class="hp-intro__stat-lbl">Years of Ministry</span>
+            </div>
+            <div class="hp-intro__stat">
+              <span class="hp-intro__stat-num">50+</span>
+              <span class="hp-intro__stat-lbl">Parish Churches</span>
+            </div>
+            <div class="hp-intro__stat">
+              <span class="hp-intro__stat-num">10</span>
+              <span class="hp-intro__stat-lbl">Jurisdictions</span>
+            </div>
+          </div>
+        </div>
+        <div class="hp-intro__text-col">
+          <p class="hp-intro__label">About the Diocese</p>
+          <h2 class="hp-intro__heading" id="introHeading">A Diocese with Deep Roots and a Living Mission</h2>
+          <p class="hp-intro__body">
+            The Episcopal Diocese of Central Philippines is one of the five dioceses of the Episcopal Church in the
+            Philippines (ECP), a member of the worldwide Anglican Communion. With a rich history spanning over a
+            century, our Diocese has been a steadfast presence of faith, service, and community across the Visayas
+            region.
+          </p>
+          <p class="hp-intro__body">
+            Guided by the principles of scripture, tradition, and reason, we are committed to spreading the Gospel,
+            nurturing spiritual growth, and responding to the needs of those around us — from bustling urban centers to
+            the most remote island communities.
+          </p>
+          <a href="#" class="hp-btn hp-btn--primary" id="learnMoreBtn">
+            Learn More About Us
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LATEST NEWS ===== -->
+    <section class="hp-news" aria-labelledby="newsHeading">
+      <div class="hp-section-inner">
+        <div class="hp-section-header">
+          <div class="hp-section-header__text">
+            <p class="hp-section__label">Latest from the Diocese</p>
+            <h2 class="hp-section__heading" id="newsHeading">News &amp; Announcements</h2>
+          </div>
+          <a href="#" class="hp-btn hp-btn--ghost">View All News</a>
+        </div>
+
+        <div class="hp-news__grid" id="newsGrid">
+
+          <!-- News Card 1 -->
+          <article class="hp-news__card" data-news-id="1">
+            <div class="hp-news__card-img-wrap">
+              <img src="hero2.png" alt="Diocesan Convention 2025" class="hp-news__card-img" loading="lazy">
+              <span class="hp-news__card-badge">Diocese</span>
+            </div>
+            <div class="hp-news__card-body">
+              <time class="hp-news__card-date" datetime="2025-07-10">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                July 10, 2025
+              </time>
+              <h3 class="hp-news__card-title">56th Diocesan Convention Concludes with New Resolutions and Renewed
+                Mission</h3>
+              <p class="hp-news__card-summary">Delegates from across the Diocese gathered to discuss and ratify key
+                resolutions, elect new officers, and chart a renewed course for the Diocese's mission through 2026 and
+                beyond.</p>
+              <button class="hp-btn hp-btn--outline hp-news__card-btn" data-open-news="1">
+                Read More
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- News Card 2 -->
+          <article class="hp-news__card" data-news-id="2">
+            <div class="hp-news__card-img-wrap">
+              <img src="hero4.png" alt="Youth Ministry Launch" class="hp-news__card-img" loading="lazy">
+              <span class="hp-news__card-badge">Ministry</span>
+            </div>
+            <div class="hp-news__card-body">
+              <time class="hp-news__card-date" datetime="2025-07-03">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                July 3, 2025
+              </time>
+              <h3 class="hp-news__card-title">ECP Youth Ministry Launches "Generation Faith" Program Across All
+                Jurisdictions</h3>
+              <p class="hp-news__card-summary">The Diocese officially launched its revitalized youth ministry program,
+                aimed at engaging young Episcopalians ages 13–25 through discipleship, leadership training, and
+                community service.</p>
+              <button class="hp-btn hp-btn--outline hp-news__card-btn" data-open-news="2">
+                Read More
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- News Card 3 -->
+          <article class="hp-news__card" data-news-id="3">
+            <div class="hp-news__card-img-wrap">
+              <img src="hero1.png" alt="New Church Consecration" class="hp-news__card-img" loading="lazy">
+              <span class="hp-news__card-badge">Milestone</span>
+            </div>
+            <div class="hp-news__card-body">
+              <time class="hp-news__card-date" datetime="2025-06-22">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                June 22, 2025
+              </time>
+              <h3 class="hp-news__card-title">New Church Building Consecrated in Capiz — A Testament to the Diocese's
+                Growing Reach</h3>
+              <p class="hp-news__card-summary">A new church building was consecrated in Roxas City, Capiz, marking
+                another milestone in the Diocese's mission to expand its presence and serve new communities across
+                Central Philippines.</p>
+              <button class="hp-btn hp-btn--outline hp-news__card-btn" data-open-news="3">
+                Read More
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UPCOMING EVENTS ===== -->
+    <section class="hp-events" aria-labelledby="eventsHeading">
+      <div class="hp-section-inner">
+        <div class="hp-section-header">
+          <div class="hp-section-header__text">
+            <p class="hp-section__label">What's Coming Up</p>
+            <h2 class="hp-section__heading" id="eventsHeading">Upcoming Events</h2>
+          </div>
+          <a href="#" class="hp-btn hp-btn--ghost-dark">View All Events</a>
+        </div>
+
+        <div class="hp-events__grid" id="eventsGrid">
+
+          <!-- Event Card 1 -->
+          <article class="hp-events__card" data-event-id="1">
+            <div class="hp-events__card-poster-wrap">
+              <img src="hero3.png" alt="Clergy Retreat 2025 poster" class="hp-events__card-poster" loading="lazy">
+              <div class="hp-events__card-date-badge">
+                <span class="hp-events__card-date-day">28</span>
+                <span class="hp-events__card-date-mon">Jul</span>
+              </div>
+            </div>
+            <div class="hp-events__card-body">
+              <h3 class="hp-events__card-title">Annual Clergy Retreat 2025</h3>
+              <div class="hp-events__card-meta">
+                <span class="hp-events__card-meta-item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                  July 28–30, 2025
+                </span>
+                <span class="hp-events__card-meta-item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                  </svg>
+                  Camp Evangelista, Iloilo
+                </span>
+              </div>
+              <button class="hp-btn hp-btn--primary-sm hp-events__card-btn" data-open-event="1">View Details</button>
+            </div>
+          </article>
+
+          <!-- Event Card 2 -->
+          <article class="hp-events__card" data-event-id="2">
+            <div class="hp-events__card-poster-wrap">
+              <img src="hero2.png" alt="Diocesan Youth Camp poster" class="hp-events__card-poster" loading="lazy">
+              <div class="hp-events__card-date-badge">
+                <span class="hp-events__card-date-day">08</span>
+                <span class="hp-events__card-date-mon">Aug</span>
+              </div>
+            </div>
+            <div class="hp-events__card-body">
+              <h3 class="hp-events__card-title">Diocesan Youth Camp: "Ignite 2025"</h3>
+              <div class="hp-events__card-meta">
+                <span class="hp-events__card-meta-item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                  August 8–11, 2025
+                </span>
+                <span class="hp-events__card-meta-item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                  </svg>
+                  Bacolod City, Negros Occidental
+                </span>
+              </div>
+              <button class="hp-btn hp-btn--primary-sm hp-events__card-btn" data-open-event="2">View Details</button>
+            </div>
+          </article>
+
+          <!-- Event Card 3 -->
+          <article class="hp-events__card" data-event-id="3">
+            <div class="hp-events__card-poster-wrap">
+              <img src="hero5.png" alt="Harvest Festival 2025 poster" class="hp-events__card-poster" loading="lazy">
+              <div class="hp-events__card-date-badge">
+                <span class="hp-events__card-date-day">15</span>
+                <span class="hp-events__card-date-mon">Aug</span>
+              </div>
+            </div>
+            <div class="hp-events__card-body">
+              <h3 class="hp-events__card-title">Diocesan Harvest Thanksgiving Festival</h3>
+              <div class="hp-events__card-meta">
+                <span class="hp-events__card-meta-item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                  August 15, 2025
+                </span>
+                <span class="hp-events__card-meta-item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                  </svg>
+                  Cathedral of the Resurrection, Iloilo City
+                </span>
+              </div>
+              <button class="hp-btn hp-btn--primary-sm hp-events__card-btn" data-open-event="3">View Details</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== QUICK LINKS ===== -->
+    <section class="hp-quicklinks" aria-labelledby="quicklinksHeading">
+      <div class="hp-section-inner">
+        <div class="hp-quicklinks__header">
+          <p class="hp-section__label hp-section__label--light">Navigate the Diocese</p>
+          <h2 class="hp-section__heading hp-section__heading--light" id="quicklinksHeading">Quick Links</h2>
+        </div>
+        <div class="hp-quicklinks__grid">
+
+          <a href="#" class="hp-quicklink-card" id="qlChurches">
+            <div class="hp-quicklink-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <span class="hp-quicklink-card__label">Find a Church</span>
+            <span class="hp-quicklink-card__sub">Locate parishes near you</span>
+          </a>
+
+          <a href="#" class="hp-quicklink-card" id="qlAbout">
+            <div class="hp-quicklink-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </div>
+            <span class="hp-quicklink-card__label">About the Diocese</span>
+            <span class="hp-quicklink-card__sub">History, vision &amp; leadership</span>
+          </a>
+
+          <a href="#" class="hp-quicklink-card" id="qlMinistries">
+            <div class="hp-quicklink-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <span class="hp-quicklink-card__label">Ministries</span>
+            <span class="hp-quicklink-card__sub">Programs &amp; outreach</span>
+          </a>
+
+          <a href="#" class="hp-quicklink-card" id="qlResources">
+            <div class="hp-quicklink-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+            </div>
+            <span class="hp-quicklink-card__label">Resources</span>
+            <span class="hp-quicklink-card__sub">Canons, forms &amp; documents</span>
+          </a>
+
+          <a href="#" class="hp-quicklink-card" id="qlGallery">
+            <div class="hp-quicklink-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+            </div>
+            <span class="hp-quicklink-card__label">Photo Gallery</span>
+            <span class="hp-quicklink-card__sub">Diocese in pictures</span>
+          </a>
+
+          <a href="#" class="hp-quicklink-card" id="qlContact">
+            <div class="hp-quicklink-card__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </div>
+            <span class="hp-quicklink-card__label">Contact Us</span>
+            <span class="hp-quicklink-card__sub">Get in touch with the Diocese</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT PREVIEW ===== -->
+    <section class="hp-contact-preview" aria-labelledby="contactPreviewHeading">
+      <div class="hp-contact-preview__inner">
+        <div class="hp-contact-preview__text">
+          <p class="hp-section__label">We'd Love to Hear from You</p>
+          <h2 class="hp-section__heading" id="contactPreviewHeading">Get in Touch with the Diocese</h2>
+          <p class="hp-contact-preview__body">
+            Have a question, need guidance, or simply want to connect? Our diocesan office is here to assist you. Reach
+            out to us and we will respond as soon as possible.
+          </p>
+          <div class="hp-contact-preview__contact-items">
+            <div class="hp-contact-preview__item">
+              <div class="hp-contact-preview__item-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+              </div>
+              <div>
+                <strong>Address</strong>
+                <span>Diocesan Office, Iloilo City, Philippines</span>
+              </div>
+            </div>
+            <div class="hp-contact-preview__item">
+              <div class="hp-contact-preview__item-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.9 21 3 12.1 3 1c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z" />
+                </svg>
+              </div>
+              <div>
+                <strong>Telephone</strong>
+                <span>(033) 000-0000</span>
+              </div>
+            </div>
+            <div class="hp-contact-preview__item">
+              <div class="hp-contact-preview__item-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
+              <div>
+                <strong>Email</strong>
+                <span>info@edcp.example.com</span>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="hp-btn hp-btn--primary" id="contactPageBtn">
+            Visit Contact Page
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </a>
+        </div>
+        <div class="hp-contact-preview__visual" aria-hidden="true">
+          <img src="seal.png" alt="" class="hp-contact-preview__seal">
+          <div class="hp-contact-preview__ring hp-contact-preview__ring--1"></div>
+          <div class="hp-contact-preview__ring hp-contact-preview__ring--2"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="ecp-footer" role="contentinfo">
+    <div class="ecp-footer__top">
+      <div class="ecp-footer__inner">
+
+        <!-- Brand -->
+        <div class="ecp-footer__brand">
+          <a href="index.html" class="ecp-footer__logo">
+            <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-footer__seal">
+            <span class="ecp-footer__name">Episcopal Diocese of<br>Central Philippines</span>
+          </a>
+          <p class="ecp-footer__tagline">A community of faith serving Central Philippines in mission and unity.</p>
+
+          <a href="#" class="ecp-social" aria-label="Visit our Facebook page" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" class="ecp-social__icon" aria-hidden="true">
+              <path d="M15.12 8.5H13V7c0-.69.46-.85.78-.85h1.3V4.02L13.1 4C10.9 4 10 5.6 10 7.13V8.5H8.5v2.4H10V20h3v-9.1h1.94l.3-2.4z"/>
+            </svg>
+            <span class="ecp-social__label">Official Facebook Page</span>
+          </a>
+        </div>
+
+        <!-- Quick Links (Spacious 2-Column Grid) -->
+        <div class="ecp-footer__col ecp-footer__col--wide">
+          <h4 class="ecp-footer__heading">Quick Navigation</h4>
+          <ul class="ecp-footer__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="churches.html">Churches Directory</a></li>
+            <li><a href="history.html">History of the Diocese</a></li>
+            <li><a href="news.html">News &amp; Statements</a></li>
+            <li><a href="vision_mission.html">Vision &amp; Mission</a></li>
+            <li><a href="events.html">Events Calendar</a></li>
+            <li><a href="bishop.html">Bishop's Profile</a></li>
+            <li><a href="ministries.html">Ministries &amp; Programs</a></li>
+            <li><a href="bishop_succession.html">Succession of Bishops</a></li>
+            <li><a href="constitution_canons.html">ECP Constitution &amp; Canons</a></li>
+            <li><a href="catechism.html">The Catechism</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="ecp-footer__col">
+          <h4 class="ecp-footer__heading">Diocesan Secretariat</h4>
+          <ul class="ecp-footer__contact">
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              </div>
+              <span>Cathedral of the Resurrection Complex, Gen. Luna St., Iloilo City, Iloilo 5000</span>
+            </li>
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.9 21 3 12.1 3 1c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+              </div>
+              <span>(+63 33) 337-1290 &bull; (+63 2) 8723-0441</span>
+            </li>
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2-8 6-8-6z"/></svg>
+              </div>
+              <span>diocesan.office@edcp.ph</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="ecp-footer__bottom">
+      <div class="ecp-footer__bottom-inner">
+        <p>&copy; <span id="ecp-year">2026</span> Episcopal Diocese of Central Philippines. All Rights Reserved.</p>
+        <span class="ecp-footer__affiliation">A Jurisdiction of the Episcopal Church in the Philippines &bull; Anglican Communion</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== NEWS MODAL ===================== -->
+  <div class="hp-modal" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle" hidden>
+    <div class="hp-modal__backdrop" id="newsModalBackdrop"></div>
+    <div class="hp-modal__container">
+      <button class="hp-modal__close" id="newsModalClose" aria-label="Close news article">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="hp-modal__img-wrap">
+        <img src="" alt="" class="hp-modal__img" id="newsModalImg">
+        <span class="hp-modal__badge" id="newsModalBadge"></span>
+      </div>
+      <div class="hp-modal__body">
+        <time class="hp-modal__date" id="newsModalDate"></time>
+        <h2 class="hp-modal__title" id="newsModalTitle"></h2>
+        <div class="hp-modal__content" id="newsModalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== EVENT MODAL ===================== -->
+  <div class="hp-modal" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle" hidden>
+    <div class="hp-modal__backdrop" id="eventModalBackdrop"></div>
+    <div class="hp-modal__container hp-modal__container--event">
+      <button class="hp-modal__close" id="eventModalClose" aria-label="Close event details">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="hp-modal__img-wrap hp-modal__img-wrap--event">
+        <img src="" alt="" class="hp-modal__img hp-modal__img--event" id="eventModalImg">
+      </div>
+      <div class="hp-modal__body">
+        <span class="hp-modal__event-tag">Upcoming Event</span>
+        <h2 class="hp-modal__title" id="eventModalTitle"></h2>
+        <div class="hp-modal__event-meta" id="eventModalMeta"></div>
+        <div class="hp-modal__content" id="eventModalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="navbar.js"></script>
+  <script src="footer.js"></script>
+  <script src="index.js"></script>
+</body>
+
+</html>

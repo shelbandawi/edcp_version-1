@@ -1,0 +1,898 @@
+/* =============================================================
+   Episcopal Diocese of Central Philippines — Admin Churches CSS
+   admin_churches.css | Churches & Parishes Directory Manager
+   ============================================================= */
+
+:root {
+  /* EDCP Brand Colors */
+  --ac-crimson: #A6192E;
+  --ac-crimson-dark: #821021;
+  --ac-crimson-light: rgba(166, 25, 46, 0.08);
+  --ac-gold: #C8972A;
+  --ac-gold-light: #E5BA57;
+  --ac-dark-maroon: #2B0D14;
+
+  /* Surface Colors */
+  --ac-bg: #ECE8E1;
+  --ac-card-bg: #FAF7F2;
+  --ac-card-sub: #F2EDE4;
+  --ac-border: rgba(166, 25, 46, 0.12);
+  --ac-text: #2B0D14;
+  --ac-text-muted: #665659;
+
+  --ac-radius: 20px;
+  --ac-radius-sm: 10px;
+  --ac-radius-pill: 999px;
+  --ac-transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--ac-bg);
+  color: var(--ac-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+.adm-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.adm-main {
+  flex: 1;
+  padding: 24px 32px 32px 336px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  box-sizing: border-box;
+  transition: padding var(--ac-transition);
+}
+
+.adm-main--collapsed {
+  padding-left: 104px;
+}
+
+/* =========================================================
+   1. PAGE HEADER BAR
+========================================================= */
+
+.ac-header {
+  background: var(--ac-card-bg);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+}
+
+.ac-header__title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.ac-header__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--ac-dark-maroon);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.ac-header__sub {
+  font-size: 0.82rem;
+  color: var(--ac-text-muted);
+  margin-top: 4px;
+}
+
+/* =========================================================
+   2. FORM INPUT CARD
+========================================================= */
+
+.ac-form-card {
+  background: var(--ac-card-bg);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius);
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ac-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ac-border);
+  padding-bottom: 14px;
+}
+
+.ac-card-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ac-dark-maroon);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ac-card-title svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--ac-crimson);
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Form Grid */
+.ac-form-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+.ac-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ac-col-4 { grid-column: span 4; }
+.ac-col-6 { grid-column: span 6; }
+.ac-col-8 { grid-column: span 8; }
+.ac-col-12 { grid-column: span 12; }
+
+@media (max-width: 900px) {
+  .ac-col-4, .ac-col-6, .ac-col-8 { grid-column: span 12; }
+}
+
+.ac-label {
+  font-size: 0.80rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ac-dark-maroon);
+}
+
+.ac-input, .ac-select, .ac-textarea {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: var(--ac-radius-sm);
+  border: 1px solid var(--ac-border);
+  background: var(--ac-card-sub);
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--ac-text);
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.ac-input:focus, .ac-select:focus, .ac-textarea:focus {
+  background: #FFFFFF;
+  border-color: var(--ac-crimson);
+  box-shadow: 0 0 0 3px rgba(166, 25, 46, 0.12);
+}
+
+/* Photo Upload Box */
+.ac-photo-upload-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--ac-card-sub);
+  padding: 16px;
+  border-radius: var(--ac-radius-sm);
+  border: 1px solid var(--ac-border);
+}
+
+.ac-photo-preview-box {
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--ac-crimson);
+  background: #FFFFFF;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(166, 25, 46, 0.15);
+}
+
+.ac-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ac-photo-dropzone {
+  position: relative;
+  flex: 1;
+  border: 2px dashed var(--ac-border);
+  border-radius: 12px;
+  background: #FFFFFF;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ac-photo-dropzone:hover {
+  border-color: var(--ac-crimson);
+  background: var(--ac-crimson-light);
+}
+
+.ac-file-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ac-dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.ac-dropzone-content svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--ac-crimson);
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Action Buttons Container with Spacing */
+.ac-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--ac-border);
+}
+
+.ac-btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ac-crimson);
+  color: #FFFFFF;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--ac-radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: 0 4px 14px rgba(166, 25, 46, 0.30);
+}
+
+.ac-btn-submit:hover {
+  background: var(--ac-crimson-dark);
+  transform: translateY(-1px);
+}
+
+.ac-btn-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--ac-text-muted);
+  border: 1px solid var(--ac-border);
+  padding: 11px 20px;
+  border-radius: var(--ac-radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ac-btn-reset:hover {
+  background: rgba(43, 13, 20, 0.06);
+  color: var(--ac-dark-maroon);
+}
+
+/* =========================================================
+   3. CHURCHES TABLE CARD
+========================================================= */
+
+.ac-table-card {
+  background: var(--ac-card-bg);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius);
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+  overflow: hidden;
+}
+
+.ac-table-header {
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--ac-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ac-table-search {
+  position: relative;
+  width: 320px;
+}
+
+.ac-table-search input {
+  width: 100%;
+  padding: 9px 14px 9px 38px;
+  border-radius: var(--ac-radius-pill);
+  border: 1px solid var(--ac-border);
+  background: var(--ac-card-sub);
+  font-family: inherit;
+  font-size: 0.86rem;
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.ac-table-search input:focus {
+  background: #FFFFFF;
+  border-color: var(--ac-crimson);
+}
+
+.ac-table-search svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  stroke: var(--ac-text-muted);
+  fill: none;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.ac-table-wrapper {
+  overflow-x: auto;
+}
+
+.ac-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.88rem;
+}
+
+.ac-table th {
+  background: var(--ac-card-sub);
+  padding: 14px 20px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ac-text-muted);
+  border-bottom: 1px solid var(--ac-border);
+}
+
+.ac-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(166, 25, 46, 0.06);
+  vertical-align: middle;
+  color: var(--ac-text);
+}
+
+.ac-table tr:hover td {
+  background: rgba(242, 237, 228, 0.6);
+}
+
+.ac-cat-tag {
+  width: 155px;
+  box-sizing: border-box;
+  font-size: 0.70rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.ac-cat-tag--cathedral {
+  background: rgba(166, 25, 46, 0.12);
+  color: var(--ac-crimson);
+  border: 1px solid rgba(166, 25, 46, 0.28);
+}
+
+.ac-cat-tag--parish {
+  background: rgba(43, 13, 20, 0.06);
+  color: var(--ac-dark-maroon);
+  border: 1px solid rgba(43, 13, 20, 0.14);
+}
+
+.ac-cat-tag--mission {
+  background: rgba(200, 151, 42, 0.14);
+  color: #7A570C;
+  border: 1px solid rgba(200, 151, 42, 0.32);
+}
+
+.ac-cat-tag--preaching {
+  background: rgba(102, 86, 89, 0.10);
+  color: #524446;
+  border: 1px solid rgba(102, 86, 89, 0.22);
+}
+
+.ac-thumb-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--ac-border);
+}
+
+.ac-table__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ac-dark-maroon);
+}
+
+.ac-table__sub {
+  font-size: 0.80rem;
+  color: var(--ac-text-muted);
+  margin-top: 2px;
+}
+
+.ac-action-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ac-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--ac-border);
+  background: #FFFFFF;
+  color: var(--ac-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ac-icon-btn:hover {
+  background: var(--ac-crimson);
+  color: #FFFFFF;
+  border-color: var(--ac-crimson);
+}
+
+.ac-icon-btn--danger:hover {
+  background: #C026D3;
+  border-color: #C026D3;
+}
+
+.ac-icon-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Pagination Right-aligned */
+.ac-pagination-wrap {
+  padding: 16px 28px;
+  border-top: 1px solid var(--ac-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ac-card-bg);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ac-pagination-info {
+  font-size: 0.82rem;
+  color: var(--ac-text-muted);
+  font-weight: 500;
+}
+
+.ac-pagination-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.ac-pagination-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ac-page-btn {
+  background: var(--ac-card-sub);
+  border: 1px solid var(--ac-border);
+  color: var(--ac-dark-maroon);
+  padding: 6px 14px;
+  border-radius: var(--ac-radius-pill);
+  font-family: inherit;
+  font-size: 0.80rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ac-page-btn:hover:not(:disabled) {
+  background: var(--ac-crimson);
+  color: #FFFFFF;
+  border-color: var(--ac-crimson);
+}
+
+.ac-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ac-page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ac-num-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--ac-border);
+  background: var(--ac-card-sub);
+  color: var(--ac-dark-maroon);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+}
+
+.ac-num-btn:hover {
+  background: var(--ac-crimson-light);
+  color: var(--ac-crimson);
+}
+
+.ac-num-btn--active {
+  background: var(--ac-crimson) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ac-crimson) !important;
+  box-shadow: 0 2px 8px rgba(166, 25, 46, 0.35);
+}
+
+/* Worship Schedule Dynamic Cards */
+.ac-schedule-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(166, 25, 46, 0.16);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(43, 13, 20, 0.02);
+}
+
+.ac-schedule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(166, 25, 46, 0.12);
+}
+
+.ac-schedule-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ac-crimson);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ac-remove-sched-btn {
+  background: rgba(166, 25, 46, 0.08);
+  color: var(--ac-crimson);
+  border: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: all 0.18s ease;
+}
+
+.ac-remove-sched-btn:hover {
+  background: var(--ac-crimson);
+  color: #FFFFFF;
+}
+
+.ac-add-sched-btn {
+  background: rgba(200, 151, 42, 0.12);
+  color: var(--ac-crimson-dark);
+  border: 1.5px dashed rgba(166, 25, 46, 0.35);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 10px 20px;
+  border-radius: var(--ac-radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.18s ease;
+  margin-top: 4px;
+}
+
+.ac-add-sched-btn:hover {
+  background: var(--ac-dark-maroon);
+  color: #FFFFFF;
+  border-color: var(--ac-dark-maroon);
+}
+
+/* =========================================================
+   4. RESPONSIVE MEDIA QUERIES (IPAD PRO & MOBILE)
+========================================================= */
+
+/* iPad Pro & Tablets (<= 1024px) */
+@media (max-width: 1024px) {
+  .adm-main,
+  .adm-main--collapsed {
+    padding: 84px 20px 32px 20px !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  .ac-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 20px;
+  }
+
+  .ac-table-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .ac-table-search {
+    width: 100%;
+  }
+}
+
+/* Mobile & Standard Tablets (<= 768px) */
+@media (max-width: 768px) {
+  .adm-main {
+    padding: 80px 14px 28px 14px !important;
+    gap: 18px;
+  }
+
+  .ac-header__title {
+    font-size: 1.45rem;
+  }
+
+  .ac-form-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .ac-photo-upload-wrap {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .ac-photo-dropzone {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Form actions -> full width stacked */
+  .ac-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ac-btn-submit,
+  .ac-btn-reset,
+  .ac-add-sched-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+  }
+
+  /* 16px font size prevents iOS browser auto-zoom on input focus */
+  .ac-input, .ac-select, .ac-textarea {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  /* ── TABLE -> CARD STACK CONVERSION ── */
+  .ac-table thead {
+    display: none;
+  }
+
+  .ac-table,
+  .ac-table tbody,
+  .ac-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  /* Each row becomes a card */
+  .ac-table tr {
+    background: var(--ac-card-bg);
+    border: 1px solid var(--ac-border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(43, 13, 20, 0.04);
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  .ac-table tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .ac-table td {
+    display: block;
+    padding: 6px 0;
+    border-bottom: none;
+    font-size: 0.86rem;
+    word-break: break-word;
+    text-align: center;
+  }
+
+  /* Add data label before each td via pseudo-element */
+  .ac-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.70rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ac-text-muted);
+    margin-bottom: 3px;
+    text-align: center;
+  }
+
+  /* First td (Category tag) - centered */
+  .ac-table td:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+
+  .ac-cat-tag {
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Photo td - centered horizontally with 92px preview */
+  .ac-table td[data-label="Photo"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 12px 0;
+  }
+
+  .ac-table td[data-label="Photo"]::before {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .ac-thumb-img {
+    width: 92px;
+    height: 92px;
+    border-radius: 16px;
+    border: 3px solid var(--ac-crimson);
+    margin: 0 auto;
+    display: block;
+    box-shadow: 0 4px 16px rgba(166, 25, 46, 0.24);
+    object-fit: cover;
+  }
+
+  /* Church Title & Address Subtitle centered with safe side padding to avoid top-right buttons */
+  .ac-table td[data-label="Church Name & Address"] {
+    padding-left: 70px;
+    padding-right: 70px;
+  }
+
+  .ac-table__title,
+  .ac-table__sub {
+    text-align: center;
+  }
+
+  /* Actions td - float to top right corner */
+  .ac-table td:last-child {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    padding: 0;
+    z-index: 2;
+  }
+
+  .ac-table td:last-child::before {
+    display: none;
+  }
+
+  /* Pagination stack */
+  .ac-pagination-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+
+  .ac-pagination-right {
+    margin-left: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Small Mobile Devices (<= 480px) */
+@media (max-width: 480px) {
+  .adm-main {
+    padding: 76px 10px 24px 10px !important;
+  }
+
+  .ac-header__title {
+    font-size: 1.3rem;
+  }
+
+  .ac-card-title {
+    font-size: 1.2rem;
+  }
+
+  .ac-form-card {
+    padding: 16px 12px;
+    border-radius: 14px;
+  }
+
+  .ac-table tr {
+    padding: 12px 14px;
+  }
+
+  .ac-table td:last-child {
+    top: 10px;
+    right: 10px;
+  }
+}

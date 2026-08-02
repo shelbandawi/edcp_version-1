@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History Manager — Episcopal Diocese of Central Philippines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="admin_history.css">
+</head>
+
+<body>
+
+  <!-- Mobile / iPad Pro Sticky Top Bar (visible <= 1024px) -->
+  <header class="sb-mobile-header">
+    <a href="admin_dashboard.html" class="sb-mobile-brand">
+      <img src="seal.png" alt="EDCP Seal" class="sb-mobile-seal">
+      <span class="sb-mobile-title">edcp.admin</span>
+    </a>
+    <button class="sb-mobile-toggle" id="sbMobileToggle" title="Open Navigation Menu" aria-label="Open Navigation Menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </header>
+
+  <div class="adm-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sb-sidebar" id="sbSidebar">
+
+      <!-- Top Brand Card -->
+      <a href="admin_dashboard.html" class="sb-brand-card">
+        <div class="sb-brand-left">
+          <img src="seal.png" alt="EDCP Seal" class="sb-brand-seal">
+          <div class="sb-brand-text">
+            <span class="sb-brand-title">edcp.admin</span>
+            <span class="sb-brand-domain">Central Philippines</span>
+          </div>
+        </div>
+        <span class="sb-key-badge">A</span>
+      </a>
+
+      <!-- Navigation Groups Scroll Container -->
+      <div class="sb-scroll-area">
+
+        <!-- Group 1: GENERAL -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">GENERAL</span>
+          <a href="admin_dashboard.html" class="sb-nav-item" data-page="dashboard">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+              <span class="sb-nav-label">Dashboard</span>
+            </div>
+            <span class="sb-key-badge">D</span>
+          </a>
+          <a href="admin_general_info.html" class="sb-nav-item" data-page="general">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+              </svg>
+              <span class="sb-nav-label">General Information</span>
+            </div>
+            <span class="sb-key-badge">I</span>
+          </a>
+          <a href="admin_users.html" class="sb-nav-item" data-page="users">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span class="sb-nav-label">User Management</span>
+            </div>
+            <span class="sb-key-badge">U</span>
+          </a>
+        </div>
+
+        <!-- Group 2: ABOUT THE DIOCESE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ABOUT THE DIOCESE</span>
+          <a href="admin_history.html" class="sb-nav-item sb-nav-item--active" data-page="history">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span class="sb-nav-label">History of the Diocese</span>
+            </div>
+            <span class="sb-key-badge">H</span>
+          </a>
+          <a href="admin_vision_mission.html" class="sb-nav-item" data-page="vision_mission">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span class="sb-nav-label">Mission and Vision</span>
+            </div>
+            <span class="sb-key-badge">V</span>
+          </a>
+          <a href="admin_bishop.html" class="sb-nav-item" data-page="bishop">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              <span class="sb-nav-label">Bishop's Profile</span>
+            </div>
+            <span class="sb-key-badge">B</span>
+          </a>
+          <a href="admin_succession.html" class="sb-nav-item" data-page="succession">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span class="sb-nav-label">Succession of Bishops</span>
+            </div>
+            <span class="sb-key-badge">S</span>
+          </a>
+          <a href="admin_churches.html" class="sb-nav-item" data-page="churches">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+              <span class="sb-nav-label">Churches</span>
+            </div>
+            <span class="sb-key-badge">C</span>
+          </a>
+          <a href="admin_ministries.html" class="sb-nav-item" data-page="ministries">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span class="sb-nav-label">Ministries and Programs</span>
+            </div>
+            <span class="sb-key-badge">M</span>
+          </a>
+        </div>
+
+        <!-- Group 3: ANNOUNCEMENTS & MEDIA -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ANNOUNCEMENTS &amp; MEDIA</span>
+          <a href="admin_news.html" class="sb-nav-item" data-page="news">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <path
+                  d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
+              </svg>
+              <span class="sb-nav-label">News</span>
+            </div>
+            <span class="sb-key-badge">N</span>
+          </a>
+          <a href="admin_events.html" class="sb-nav-item" data-page="events">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span class="sb-nav-label">Events</span>
+            </div>
+            <span class="sb-key-badge">E</span>
+          </a>
+          <a href="admin_gallery.html" class="sb-nav-item" data-page="gallery">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <span class="sb-nav-label">Gallery</span>
+            </div>
+            <span class="sb-key-badge">G</span>
+          </a>
+        </div>
+
+        <!-- Group 4: FAITH & GOVERNANCE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">FAITH &amp; GOVERNANCE</span>
+          <a href="admin_constitution_canons.html" class="sb-nav-item" data-page="constitution">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              <span class="sb-nav-label">ECP Constitution &amp; Canons</span>
+            </div>
+            <span class="sb-key-badge">K</span>
+          </a>
+          <a href="admin_catechism.html" class="sb-nav-item" data-page="catechism">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 1 3-3h7z" />
+              </svg>
+              <span class="sb-nav-label">Catechism</span>
+            </div>
+            <span class="sb-key-badge">T</span>
+          </a>
+        </div>
+
+        <!-- Group 5: COMMUNICATIONS -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">COMMUNICATIONS</span>
+          <a href="admin_messages.html" class="sb-nav-item" data-page="messages">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+              <span class="sb-nav-label">Contact Us (Messages)</span>
+            </div>
+            <span class="sb-unread-badge">3</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer Actions -->
+      <div class="sb-footer-section">
+
+        <!-- User Profile Card (Clickable to View Profile) -->
+        <a href="admin_profile.html" class="sb-user-card" style="text-decoration:none;" title="Click to View Profile">
+          <div class="sb-user-avatar">DS</div>
+          <div class="sb-user-info">
+            <span class="sb-user-name" style="color:var(--sb-gold); font-weight:700;">Diocesan Admin</span>
+            <span class="sb-user-role">Secretariat &bull; View Profile</span>
+          </div>
+        </a>
+
+        <!-- Separate Dedicated Logout Button -->
+        <button class="sb-logout-btn" id="sbLogoutBtn" title="Logout of Admin">
+          <div class="sb-logout-left">
+            <svg class="sb-logout-icon" viewBox="0 0 24 24">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span class="sb-logout-label">Logout</span>
+          </div>
+          <span class="sb-key-badge">L</span>
+        </button>
+
+        <!-- Collapse / Expand Toggle Button -->
+        <button class="sb-toggle-btn" id="sbToggleBtn" title="Toggle Sidebar">
+          <svg class="sb-toggle-icon" viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span class="sb-toggle-text">Collapse Sidebar</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT CANVAS ================= -->
+    <main class="adm-main">
+
+      <!-- 1. Page Header Bar -->
+      <header class="ah-header">
+        <div class="ah-header__title-group">
+          <h1 class="ah-header__title">Diocesan History &amp; Timeline Manager</h1>
+          <span class="ah-header__sub">Edit main historical narrative content and manage chronological milestones</span>
+        </div>
+        <div class="db-header__actions">
+          <a href="../history.html" target="_blank" class="db-action-btn db-action-btn--dark">View Public History Page
+            &nearr;</a>
+        </div>
+      </header>
+
+      <!-- 2. Section 1: Main Diocese Historical Narrative Editor (Matching Provided Image) -->
+      <section class="ah-form-card">
+        <div class="ah-card-header">
+          <h2 class="ah-card-title">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            Edit Main History Content
+          </h2>
+          <span style="font-size: 0.80rem; color: var(--ah-text-muted);">Edit headline and narrative paragraphs
+            displayed on public history.html</span>
+        </div>
+
+        <form id="mainHistoryForm"
+          onsubmit="event.preventDefault(); alert('Main History content saved successfully!');">
+          <div class="ah-form-grid">
+
+            <!-- Main Title Headline -->
+            <div class="ah-form-group ah-col-12">
+              <label class="ah-label" for="historyHeadline">Main History Headline Title *</label>
+              <input type="text" id="historyHeadline" class="ah-input" value="A Legacy of Faith and Service" required>
+            </div>
+
+            <!-- Dynamic Paragraphs Container -->
+            <div class="ah-col-12" id="paragraphsContainer">
+
+              <!-- Paragraph 1 (always visible, cannot be removed) -->
+              <div class="ah-para-block" id="paraBlock_1">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                  <label class="ah-label" style="margin:0;" for="historyParagraph_1">Paragraph 1</label>
+                </div>
+                <textarea id="historyParagraph_1" name="historyParagraph_1" class="ah-textarea" style="min-height:80px;" required>The history of the Episcopal Diocese of Central Philippines is intertwined with the introduction and growth of the Anglican communion in the Philippine archipelago. Beginning in 1898 with the arrival of military chaplains and early missionaries, the Episcopal Church established its early roots in Manila and quickly expanded its witness through pastoral care, healthcare, and educational institutions.</textarea>
+              </div>
+
+            </div><!-- /paragraphsContainer -->
+
+            <!-- Add Paragraph Button -->
+            <div class="ah-col-12" style="margin-top: 4px;">
+              <button type="button" id="addParaBtn" onclick="addParagraph()"
+                style="display:inline-flex; align-items:center; gap:8px; background:transparent; border:1.5px dashed rgba(166,25,46,0.35); color:#A6192E; padding:9px 22px; border-radius:10px; font-size:0.84rem; font-weight:600; cursor:pointer; transition:all 0.18s ease; letter-spacing:0.01em;"
+                onmouseover="this.style.background='rgba(166,25,46,0.06)'; this.style.borderColor='#A6192E';"
+                onmouseout="this.style.background='transparent'; this.style.borderColor='rgba(166,25,46,0.35)';">
+                <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.5;flex-shrink:0;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add Another Paragraph
+              </button>
+            </div>
+
+          </div>
+
+          <div class="ah-form-actions">
+            <button type="submit" class="ah-btn-submit">Save Main History Content</button>
+          </div>
+        </form>
+
+        <script>
+          var _paraCount = 1;
+
+          function addParagraph() {
+            _paraCount++;
+            var container = document.getElementById('paragraphsContainer');
+            var block = document.createElement('div');
+            block.className = 'ah-para-block';
+            block.id = 'paraBlock_' + _paraCount;
+            block.style.marginTop = '16px';
+            block.innerHTML =
+              '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">' +
+                '<label class="ah-label" style="margin:0;" for="historyParagraph_' + _paraCount + '">Paragraph ' + _paraCount + '</label>' +
+                '<button type="button" onclick="removeParagraph(' + _paraCount + ')" title="Remove this paragraph" ' +
+                  'style="display:inline-flex;align-items:center;gap:5px;background:transparent;border:1px solid rgba(166,25,46,0.25);color:#A6192E;padding:4px 12px;border-radius:8px;font-size:0.76rem;font-weight:600;cursor:pointer;transition:all 0.15s ease;letter-spacing:0.01em;"' +
+                  'onmouseover="this.style.background=\'rgba(166,25,46,0.08)\'" onmouseout="this.style.background=\'transparent\'">' +
+                  '<svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.5;"><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
+                  'Remove' +
+                '</button>' +
+              '</div>' +
+              '<textarea id="historyParagraph_' + _paraCount + '" name="historyParagraph_' + _paraCount + '" class="ah-textarea" style="min-height:80px;" placeholder="Enter paragraph ' + _paraCount + ' content..."></textarea>';
+            container.appendChild(block);
+            // Focus the new textarea
+            block.querySelector('textarea').focus();
+            // Renumber visible labels
+            _renumberParagraphs();
+          }
+
+          function removeParagraph(id) {
+            var block = document.getElementById('paraBlock_' + id);
+            if (block) {
+              block.style.transition = 'opacity 0.2s ease, max-height 0.25s ease';
+              block.style.overflow = 'hidden';
+              block.style.opacity = '0';
+              block.style.maxHeight = block.offsetHeight + 'px';
+              setTimeout(function() { block.style.maxHeight = '0'; block.style.marginTop = '0'; }, 10);
+              setTimeout(function() { block.remove(); _renumberParagraphs(); }, 260);
+            }
+          }
+
+          function _renumberParagraphs() {
+            var blocks = document.querySelectorAll('#paragraphsContainer .ah-para-block');
+            blocks.forEach(function(b, i) {
+              var lbl = b.querySelector('.ah-label');
+              if (lbl) lbl.textContent = 'Paragraph ' + (i + 1);
+            });
+          }
+        </script>
+      </section>
+
+
+      <!-- 3. Section 2: Chronological Milestone Form Input -->
+      <section class="ah-form-card">
+        <div class="ah-card-header">
+          <h2 class="ah-card-title">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            Add / Edit Chronological Milestone
+          </h2>
+          <span style="font-size: 0.80rem; color: var(--ah-text-muted);">Add new milestones to the chronological
+            timeline</span>
+        </div>
+
+        <form id="milestoneForm">
+          <div class="ah-form-grid">
+
+            <!-- Milestone Year Input -->
+            <div class="ah-form-group ah-col-3">
+              <label class="ah-label" for="msYear">Milestone Year *</label>
+              <input type="text" id="msYear" class="ah-input" placeholder="e.g. 1898" required>
+            </div>
+
+            <!-- Milestone Title Input -->
+            <div class="ah-form-group ah-col-9">
+              <label class="ah-label" for="msTitle">Milestone Heading Title *</label>
+              <input type="text" id="msTitle" class="ah-input" placeholder="e.g. First Anglican Worship Services"
+                required>
+            </div>
+
+            <!-- Milestone Event Description Input -->
+            <div class="ah-form-group ah-col-12">
+              <label class="ah-label" for="msDesc">Event Description &amp; Historical Narrative *</label>
+              <textarea id="msDesc" class="ah-textarea"
+                placeholder="Enter detailed historical narrative that will display inside the timeline card..."
+                required></textarea>
+            </div>
+
+          </div>
+
+          <div class="ah-form-actions">
+            <button type="button" class="ah-btn-reset" id="resetFormBtn">Clear Inputs</button>
+            <button type="submit" class="ah-btn-submit">+ Save Milestone to Timeline</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 4. Section 3: Chronological Milestones Table -->
+      <section class="ah-table-card">
+        <div class="ah-table-header">
+          <div style="display: flex; flex-direction: column;">
+            <h2 class="ah-card-title" style="font-size: 1.3rem;">
+              Chronological Milestones Table
+            </h2>
+          </div>
+
+          <div class="ah-table-search">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="search" id="historySearchInput" placeholder="Search milestones by year, title, or event...">
+          </div>
+        </div>
+
+        <div class="ah-table-wrapper">
+          <table class="ah-table">
+            <thead>
+              <tr>
+                <th style="width: 100px;">Year</th>
+                <th style="width: 260px;">Milestone Title</th>
+                <th>Event Description &amp; Narrative</th>
+                <th style="width: 110px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr>
+                <td data-label="Year"><span class="ah-year-badge">1898</span></td>
+                <td data-label="Milestone Title">
+                  <div class="ah-table__title">First Anglican Worship Services</div>
+                </td>
+                <td data-label="Description">
+                  <div class="ah-table__desc">Following the end of Spanish rule, early Anglican military chaplains and
+                    missionaries celebrated the first regular English-language services in Manila, laying the
+                    foundations for Episcopal ministry in the country.</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ah-action-btns">
+                    <button class="ah-icon-btn btn-edit" title="Edit Milestone"><svg viewBox="0 0 24 24">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                      </svg></button>
+                    <button class="ah-icon-btn ah-icon-btn--danger btn-delete" title="Delete Milestone"><svg
+                        viewBox="0 0 24 24">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                      </svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Year"><span class="ah-year-badge">1901</span></td>
+                <td data-label="Milestone Title">
+                  <div class="ah-table__title">Establishment of the Missionary District</div>
+                </td>
+                <td data-label="Description">
+                  <div class="ah-table__desc">The General Convention of the Episcopal Church (USA) officially
+                    established the Missionary District of the Philippine Islands. The Rt. Rev. Charles Henry Brent was
+                    elected and consecrated as the first Missionary Bishop.</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ah-action-btns">
+                    <button class="ah-icon-btn btn-edit" title="Edit Milestone"><svg viewBox="0 0 24 24">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                      </svg></button>
+                    <button class="ah-icon-btn ah-icon-btn--danger btn-delete" title="Delete Milestone"><svg
+                        viewBox="0 0 24 24">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                      </svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Year"><span class="ah-year-badge">1907</span></td>
+                <td data-label="Milestone Title">
+                  <div class="ah-table__title">Foundation of St. Luke's Hospital &amp; Cathedral Heights</div>
+                </td>
+                <td data-label="Description">
+                  <div class="ah-table__desc">Bishop Brent oversaw the opening of St. Luke's Dispensary in Manila,
+                    expanding healthcare mission work. Land in Quezon City was acquired, establishing Cathedral Heights
+                    as the eventual administrative and spiritual hub of the Diocese.</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ah-action-btns">
+                    <button class="ah-icon-btn btn-edit" title="Edit Milestone"><svg viewBox="0 0 24 24">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                      </svg></button>
+                    <button class="ah-icon-btn ah-icon-btn--danger btn-delete" title="Delete Milestone"><svg
+                        viewBox="0 0 24 24">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                      </svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Year"><span class="ah-year-badge">1947</span></td>
+                <td data-label="Milestone Title">
+                  <div class="ah-table__title">Post-War Renewal &amp; Reconstruction</div>
+                </td>
+                <td data-label="Description">
+                  <div class="ah-table__desc">Following World War II, the Church underwent a period of physical and
+                    spiritual restoration under Bishop Norman Binsted, rebuilding damaged churches and expanding
+                    indigenous clergy training.</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ah-action-btns">
+                    <button class="ah-icon-btn btn-edit" title="Edit Milestone"><svg viewBox="0 0 24 24">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                      </svg></button>
+                    <button class="ah-icon-btn ah-icon-btn--danger btn-delete" title="Delete Milestone"><svg
+                        viewBox="0 0 24 24">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                      </svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Year"><span class="ah-year-badge">1967</span></td>
+                <td data-label="Milestone Title">
+                  <div class="ah-table__title">Consecration of Bishop Benito C. Cabanban</div>
+                </td>
+                <td data-label="Description">
+                  <div class="ah-table__desc">The Rt. Rev. Benito C. Cabanban was consecrated as Suffragan Bishop,
+                    representing a pivotal moment in the transition toward full indigenous leadership in the Philippine
+                    episcopate.</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ah-action-btns">
+                    <button class="ah-icon-btn btn-edit" title="Edit Milestone"><svg viewBox="0 0 24 24">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                      </svg></button>
+                    <button class="ah-icon-btn ah-icon-btn--danger btn-delete" title="Delete Milestone"><svg
+                        viewBox="0 0 24 24">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                      </svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Year"><span class="ah-year-badge">1971</span></td>
+                <td data-label="Milestone Title">
+                  <div class="ah-table__title">Creation of the Diocese of Central Philippines</div>
+                </td>
+                <td data-label="Description">
+                  <div class="ah-table__desc">The Missionary District was formally divided into autonomous dioceses. The
+                    Episcopal Diocese of Central Philippines (EDCP) was created, with Bishop Benito C. Cabanban
+                    installed as its 1st Diocesan Bishop.</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ah-action-btns">
+                    <button class="ah-icon-btn btn-edit" title="Edit Milestone"><svg viewBox="0 0 24 24">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                      </svg></button>
+                    <button class="ah-icon-btn ah-icon-btn--danger btn-delete" title="Delete Milestone"><svg
+                        viewBox="0 0 24 24">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                      </svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Year"><span class="ah-year-badge">1990</span></td>
+                <td data-label="Milestone Title">
+                  <div class="ah-table__title">Inauguration of the Autonomous Province (ECP)</div>
+                </td>
+                <td data-label="Description">
+                  <div class="ah-table__desc">On May 1, 1990, the Episcopal Church in the Philippines became a fully
+                    autonomous Province of the Anglican Communion. EDCP assumed its position as a constituent diocese,
+                    with Cathedral Heights serving as the national Primatial Center.</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ah-action-btns">
+                    <button class="ah-icon-btn btn-edit" title="Edit Milestone"><svg viewBox="0 0 24 24">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                      </svg></button>
+                    <button class="ah-icon-btn ah-icon-btn--danger btn-delete" title="Delete Milestone"><svg
+                        viewBox="0 0 24 24">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                      </svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Year"><span class="ah-year-badge">2003</span></td>
+                <td data-label="Milestone Title">
+                  <div class="ah-table__title">Dedication of Cathedral of the Resurrection</div>
+                </td>
+                <td data-label="Description">
+                  <div class="ah-table__desc">The Cathedral of the Resurrection in Iloilo City was dedicated as a
+                    regional cathedral center, expanding the pastoral oversight and community programs of the Diocese
+                    across the Visayas.</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ah-action-btns">
+                    <button class="ah-icon-btn btn-edit" title="Edit Milestone"><svg viewBox="0 0 24 24">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                      </svg></button>
+                    <button class="ah-icon-btn ah-icon-btn--danger btn-delete" title="Delete Milestone"><svg
+                        viewBox="0 0 24 24">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                      </svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Year"><span class="ah-year-badge">2021</span></td>
+                <td data-label="Milestone Title">
+                  <div class="ah-table__title">50th Golden Jubilee of the Diocese</div>
+                </td>
+                <td data-label="Description">
+                  <div class="ah-table__desc">EDCP celebrated 50 years of diocesan life (1971–2021), honoring half a
+                    century of mission, parish expansion, healthcare ministry, and spiritual nurture.</div>
+                </td>
+                <td data-label="Actions">
+                  <div class="ah-action-btns">
+                    <button class="ah-icon-btn btn-edit" title="Edit Milestone"><svg viewBox="0 0 24 24">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                      </svg></button>
+                    <button class="ah-icon-btn ah-icon-btn--danger btn-delete" title="Delete Milestone"><svg
+                        viewBox="0 0 24 24">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                      </svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Right-Aligned Pagination Below Table -->
+        <div class="ah-pagination-wrap" id="ahPaginationWrap">
+          <span class="ah-pagination-info" id="ahPaginationInfo">Showing 1-9 of 9 milestones</span>
+          <div class="ah-pagination-right">
+            <div class="ah-pagination-btns">
+              <button class="ah-page-btn" id="ahPrevPageBtn" disabled>&larr; Prev</button>
+              <div class="ah-page-numbers" id="ahPageNumbers">
+                <button class="ah-num-btn ah-num-btn--active">1</button>
+              </div>
+              <button class="ah-page-btn" id="ahNextPageBtn" disabled>Next &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="sidebar.js"></script>
+  <script src="admin_history.js"></script>
+</body>
+
+</html>

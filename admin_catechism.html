@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catechism Manager — Episcopal Diocese of Central Philippines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="admin_history.css">
+  <style>
+    .ct-card {
+      background: #FAF7F2;
+      border: 1px solid rgba(166, 25, 46, 0.12);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+      margin-bottom: 28px;
+    }
+
+    .ct-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .ct-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ct-form-group--full {
+      grid-column: span 2;
+    }
+
+    .ct-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #2B0D14;
+    }
+
+    .ct-input, .ct-select, .ct-textarea {
+      background: #F2EDE4;
+      border: 1px solid rgba(166, 25, 46, 0.18);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.90rem;
+      font-family: inherit;
+      color: #2B0D14;
+      outline: none;
+      transition: border-color 0.20s ease;
+    }
+
+    .ct-input:focus, .ct-select:focus, .ct-textarea:focus {
+      border-color: #A6192E;
+      background: #FFFFFF;
+    }
+
+    .ct-textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .ct-qa-block {
+      background: #FFFFFF;
+      border: 1px solid rgba(166, 25, 46, 0.15);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .ct-qa-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(166, 25, 46, 0.15);
+    }
+
+    .ct-qa-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #A6192E;
+    }
+
+    .ct-btn-primary {
+      background: #A6192E;
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(166, 25, 46, 0.30);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ct-btn-primary:hover {
+      background: #821021;
+    }
+
+    .ct-btn-secondary {
+      background: #2B0D14;
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ct-btn-secondary:hover {
+      background: #4A1924;
+    }
+
+    .ct-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+
+    .ct-btn-danger {
+      background: rgba(166, 25, 46, 0.08);
+      color: #A6192E;
+      border: 1px solid rgba(166, 25, 46, 0.2);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ct-btn-danger:hover {
+      background: #A6192E;
+      color: #FFFFFF;
+    }
+
+    .ct-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    .ct-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+    }
+
+    .ct-table th, .ct-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(166, 25, 46, 0.10);
+      font-size: 0.86rem;
+    }
+
+    .ct-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #665659;
+      background: #F2EDE4;
+    }
+
+    .ct-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(200, 151, 42, 0.16);
+      color: #9E7216;
+    }
+
+    /* Icon Button Action Group Styling */
+    .ct-action-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .ct-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(166, 25, 46, 0.18);
+      background: #FFFFFF;
+      color: #665659;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ct-icon-btn:hover {
+      background: #A6192E;
+      color: #FFFFFF;
+      border-color: #A6192E;
+    }
+
+    .ct-icon-btn--danger:hover {
+      background: #C026D3;
+      color: #FFFFFF;
+      border-color: #C026D3;
+    }
+
+    .ct-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* =========================================================
+       RESPONSIVE MEDIA QUERIES (IPAD PRO & MOBILE)
+    ========================================================= */
+
+    /* iPad Pro & Tablets (<= 1024px) */
+    @media (max-width: 1024px) {
+      .adm-main,
+      .adm-main--collapsed {
+        padding: 84px 20px 32px 20px !important;
+        width: 100% !important;
+        box-sizing: border-box;
+      }
+
+      .db-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px 20px;
+      }
+    }
+
+    /* Mobile & Standard Tablets (<= 768px) */
+    @media (max-width: 768px) {
+      .adm-main {
+        padding: 80px 14px 28px 14px !important;
+        gap: 18px;
+      }
+
+      .ct-card {
+        padding: 20px 16px;
+        border-radius: 16px;
+      }
+
+      .ct-form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .ct-form-group--full {
+        grid-column: span 1;
+      }
+
+      .ct-section-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      /* 16px font size prevents iOS browser auto-zoom on input focus */
+
+      .ct-input, .ct-select, .ct-textarea {
+        font-size: 16px;
+        padding: 12px;
+      }
+
+      /* Form actions -> full width stacked */
+      .ct-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .ct-btn-primary, .ct-btn-secondary {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        min-height: 46px;
+      }
+
+      /* ── TABLE -> CARD STACK CONVERSION ── */
+      .ct-table thead {
+        display: none;
+      }
+
+      .ct-table,
+      .ct-table tbody,
+      .ct-table tr {
+        display: block;
+        width: 100%;
+      }
+
+      /* Each row becomes a card */
+      .ct-table tr {
+        background: #FFFFFF;
+        border: 1px solid rgba(166, 25, 46, 0.16);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 10px rgba(43, 13, 20, 0.04);
+        position: relative;
+        box-sizing: border-box;
+      }
+
+      .ct-table tr:last-child {
+        margin-bottom: 0;
+      }
+
+      .ct-table td {
+        display: block;
+        padding: 6px 0;
+        border-bottom: none;
+        font-size: 0.86rem;
+        word-break: break-word;
+        text-align: center;
+      }
+
+      /* Add data label before each td via pseudo-element */
+      .ct-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.70rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #665659;
+        margin-bottom: 3px;
+        text-align: center;
+      }
+
+      /* Question (Q.) centered with safe side padding to avoid top-right buttons */
+      .ct-table td[data-label="Question (Q.)"] {
+        padding-left: 70px;
+        padding-right: 70px;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #2B0D14;
+        line-height: 1.25;
+      }
+
+      /* Answer (A.) Summary justified narrative text */
+      .ct-table td[data-label="Answer (A.) Summary"] {
+        text-align: justify;
+        text-justify: inter-word;
+        margin-top: 4px;
+      }
+
+      /* Actions td - float top right corner */
+      .ct-table td:last-child {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        padding: 0;
+        z-index: 2;
+      }
+
+      .ct-table td:last-child::before {
+        display: none;
+      }
+    }
+
+    /* Small Mobile Devices (<= 480px) */
+    @media (max-width: 480px) {
+      .adm-main {
+        padding: 76px 10px 24px 10px !important;
+      }
+
+      .ct-card {
+        padding: 16px 12px;
+        border-radius: 14px;
+      }
+
+      .ct-table td[data-label="Question (Q.)"] {
+        padding-left: 60px;
+        padding-right: 60px;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Mobile / iPad Pro Sticky Top Bar (visible <= 1024px) -->
+  <header class="sb-mobile-header">
+    <a href="admin_dashboard.html" class="sb-mobile-brand">
+      <img src="seal.png" alt="EDCP Seal" class="sb-mobile-seal">
+      <span class="sb-mobile-title">edcp.admin</span>
+    </a>
+    <button class="sb-mobile-toggle" id="sbMobileToggle" title="Open Navigation Menu" aria-label="Open Navigation Menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </header>
+
+  <div class="adm-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sb-sidebar" id="sbSidebar">
+
+      <!-- Top Brand Card -->
+      <a href="admin_dashboard.html" class="sb-brand-card">
+        <div class="sb-brand-left">
+          <img src="seal.png" alt="EDCP Seal" class="sb-brand-seal">
+          <div class="sb-brand-text">
+            <span class="sb-brand-title">edcp.admin</span>
+            <span class="sb-brand-domain">Central Philippines</span>
+          </div>
+        </div>
+        <span class="sb-key-badge">A</span>
+      </a>
+
+      <!-- Navigation Groups Scroll Container -->
+      <div class="sb-scroll-area">
+
+        <!-- Group 1: GENERAL -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">GENERAL</span>
+          <a href="admin_dashboard.html" class="sb-nav-item" data-page="dashboard">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span class="sb-nav-label">Dashboard</span>
+            </div>
+            <span class="sb-key-badge">D</span>
+          </a>
+          <a href="admin_general_info.html" class="sb-nav-item" data-page="general">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span class="sb-nav-label">General Information</span>
+            </div>
+            <span class="sb-key-badge">I</span>
+          </a>
+          <a href="admin_users.html" class="sb-nav-item" data-page="users">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">User Management</span>
+            </div>
+            <span class="sb-key-badge">U</span>
+          </a>
+        </div>
+
+        <!-- Group 2: ABOUT THE DIOCESE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ABOUT THE DIOCESE</span>
+          <a href="admin_history.html" class="sb-nav-item" data-page="history">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="sb-nav-label">History of the Diocese</span>
+            </div>
+            <span class="sb-key-badge">H</span>
+          </a>
+          <a href="admin_vision_mission.html" class="sb-nav-item" data-page="vision_mission">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span class="sb-nav-label">Mission and Vision</span>
+            </div>
+            <span class="sb-key-badge">V</span>
+          </a>
+          <a href="admin_bishop.html" class="sb-nav-item" data-page="bishop">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span class="sb-nav-label">Bishop's Profile</span>
+            </div>
+            <span class="sb-key-badge">B</span>
+          </a>
+          <a href="admin_succession.html" class="sb-nav-item" data-page="succession">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Succession of Bishops</span>
+            </div>
+            <span class="sb-key-badge">S</span>
+          </a>
+          <a href="admin_churches.html" class="sb-nav-item" data-page="churches">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span class="sb-nav-label">Churches</span>
+            </div>
+            <span class="sb-key-badge">C</span>
+          </a>
+          <a href="admin_ministries.html" class="sb-nav-item" data-page="ministries">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Ministries and Programs</span>
+            </div>
+            <span class="sb-key-badge">M</span>
+          </a>
+        </div>
+
+        <!-- Group 3: ANNOUNCEMENTS & MEDIA -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ANNOUNCEMENTS &amp; MEDIA</span>
+          <a href="admin_news.html" class="sb-nav-item" data-page="news">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              <span class="sb-nav-label">News</span>
+            </div>
+            <span class="sb-key-badge">N</span>
+          </a>
+          <a href="admin_events.html" class="sb-nav-item" data-page="events">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span class="sb-nav-label">Events</span>
+            </div>
+            <span class="sb-key-badge">E</span>
+          </a>
+          <a href="admin_gallery.html" class="sb-nav-item" data-page="gallery">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span class="sb-nav-label">Gallery</span>
+            </div>
+            <span class="sb-key-badge">G</span>
+          </a>
+        </div>
+
+        <!-- Group 4: FAITH & GOVERNANCE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">FAITH &amp; GOVERNANCE</span>
+          <a href="admin_constitution_canons.html" class="sb-nav-item" data-page="constitution">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span class="sb-nav-label">ECP Constitution &amp; Canons</span>
+            </div>
+            <span class="sb-key-badge">K</span>
+          </a>
+          <a href="admin_catechism.html" class="sb-nav-item sb-nav-item--active" data-page="catechism">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span class="sb-nav-label">Catechism</span>
+            </div>
+            <span class="sb-key-badge">T</span>
+          </a>
+        </div>
+
+        <!-- Group 5: COMMUNICATIONS -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">COMMUNICATIONS</span>
+          <a href="admin_messages.html" class="sb-nav-item" data-page="messages">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span class="sb-nav-label">Contact Us (Messages)</span>
+            </div>
+            <span class="sb-unread-badge">3</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer Actions -->
+      <div class="sb-footer-section">
+
+        <!-- User Profile Card -->
+        <a href="admin_profile.html" class="sb-user-card" style="text-decoration:none;" title="Click to View Profile">
+          <div class="sb-user-avatar">DS</div>
+          <div class="sb-user-info">
+            <span class="sb-user-name" style="color:var(--sb-gold); font-weight:700;">Diocesan Admin</span>
+            <span class="sb-user-role">Secretariat &bull; View Profile</span>
+          </div>
+        </a>
+
+        <!-- Separate Dedicated Logout Button -->
+        <button class="sb-logout-btn" id="sbLogoutBtn" title="Logout of Admin">
+          <div class="sb-logout-left">
+            <svg class="sb-logout-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span class="sb-logout-label">Logout</span>
+          </div>
+          <span class="sb-key-badge">L</span>
+        </button>
+
+        <!-- Collapse / Expand Toggle Button -->
+        <button class="sb-toggle-btn" id="sbToggleBtn" title="Toggle Sidebar">
+          <svg class="sb-toggle-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          <span class="sb-toggle-text">Collapse Sidebar</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- ================= MAIN CANVAS ================= -->
+    <main class="adm-main">
+
+      <!-- Header Bar -->
+      <header class="db-header">
+        <div class="db-header__title-group">
+          <h1 class="db-header__title">Catechism &amp; Outline of Faith Manager</h1>
+          <span class="db-header__sub">Edit and manage point-by-point Questions, Answers, Supporting Scripture Passages, and Topic Modules</span>
+        </div>
+        <div class="db-header__actions">
+          <a href="catechism.html" target="_blank" class="db-action-btn db-action-btn--dark">View Public Catechism &nearr;</a>
+        </div>
+      </header>
+
+      <!-- Catechism Download Files & Meta Card -->
+      <div class="ct-card">
+        <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.4rem; font-weight:700; color:#2B0D14; margin:0 0 6px 0;">Official Downloads &amp; Teaching Meta</h3>
+        <p style="font-size:0.80rem; color:#665659; margin:0 0 20px 0;">Manage downloadable PDF/text versions and source document metadata displayed on the public Catechism page.</p>
+
+        <form id="catechismMetaForm" onsubmit="event.preventDefault(); alert('Catechism files and metadata updated successfully!');">
+          <div class="ct-form-grid">
+            <div class="ct-form-group">
+              <label class="ct-label" for="sourceDoc">Source Document Reference</label>
+              <input type="text" id="sourceDoc" class="ct-input" value="The Book of Common Prayer" required>
+            </div>
+
+            <div class="ct-form-group">
+              <label class="ct-label" for="topicStructure">Structure Overview</label>
+              <input type="text" id="topicStructure" class="ct-input" value="15 Core Teaching Topics" required>
+            </div>
+
+            <div class="ct-form-group">
+              <label class="ct-label">Upload Official PDF Catechism File</label>
+              <input type="file" accept=".pdf" class="ct-input">
+            </div>
+
+            <div class="ct-form-group">
+              <label class="ct-label">Upload Plain Text Catechism File</label>
+              <input type="file" accept=".txt,.doc,.docx" class="ct-input">
+            </div>
+          </div>
+
+          <div class="ct-actions">
+            <button type="submit" class="ct-btn-primary">Save Document Files &amp; Meta</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Add / Edit Catechism Topic & Q&A Form Card -->
+      <div class="ct-card">
+        <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.4rem; font-weight:700; color:#2B0D14; margin:0 0 6px 0;">Add / Edit Catechism Topic &amp; Question Entries</h3>
+        <p style="font-size:0.80rem; color:#665659; margin:0 0 20px 0;">Manage Catechism topic information and add multiple Questions &amp; Answers under a single topic.</p>
+
+        <form id="qaForm" onsubmit="event.preventDefault(); handleSaveQA();">
+          
+          <!-- TOPIC DETAILS SECTION -->
+          <div style="background:#F9F4EC; border:1px solid rgba(166,25,46,0.12); border-radius:14px; padding:20px; margin-bottom:24px;">
+            <h4 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.15rem; font-weight:700; color:#2B0D14; margin:0 0 14px 0;">1. Core Teaching Topic Information</h4>
+            <div class="ct-form-grid">
+              
+              <!-- Topic Selection / Number -->
+              <div class="ct-form-group">
+                <label class="ct-label" for="topicSelect">Topic Number / Code *</label>
+                <select id="topicSelect" class="ct-select" onchange="updateTopicTitleField()" required>
+                  <option value="Topic 01">Topic 01</option>
+                  <option value="Topic 02">Topic 02</option>
+                  <option value="Topic 03">Topic 03</option>
+                  <option value="Topic 04">Topic 04</option>
+                  <option value="Topic 05">Topic 05</option>
+                  <option value="Topic 06">Topic 06</option>
+                  <option value="Topic 07">Topic 07</option>
+                  <option value="Topic 08">Topic 08</option>
+                  <option value="Topic 09">Topic 09</option>
+                  <option value="Topic 10">Topic 10</option>
+                  <option value="Topic 11">Topic 11</option>
+                  <option value="Topic 12">Topic 12</option>
+                  <option value="Topic 13">Topic 13</option>
+                  <option value="Topic 14">Topic 14</option>
+                  <option value="Topic 15">Topic 15</option>
+                  <option value="custom">+ Create New Topic Code...</option>
+                </select>
+              </div>
+
+              <!-- Separate Topic Title -->
+              <div class="ct-form-group">
+                <label class="ct-label" for="topicTitle">Topic Title *</label>
+                <input type="text" id="topicTitle" class="ct-input" placeholder="e.g. Human Nature" value="Human Nature" required>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- QUESTIONS & ANSWERS LIST SECTION -->
+          <div style="margin-bottom:24px;">
+            <div class="ct-section-header">
+              <div>
+                <h4 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.15rem; font-weight:700; color:#2B0D14; margin:0 0 4px 0;">2. Questions &amp; Answers under this Topic</h4>
+                <p style="font-size:0.78rem; color:#665659; margin:0;">Add one or multiple Q&amp;A entries under this topic.</p>
+              </div>
+              <button type="button" class="ct-btn-secondary" onclick="addQAItem()">+ Add More Q&amp;A</button>
+            </div>
+
+            <!-- Dynamic Q&A Container -->
+            <div id="qaListContainer">
+              
+              <!-- Initial Q&A Item Block 1 -->
+              <div class="ct-qa-block">
+                <div class="ct-qa-header">
+                  <span class="ct-qa-title">Question &amp; Answer Entry #1</span>
+                  <button type="button" class="ct-btn-danger" onclick="removeQAItem(this)">Remove</button>
+                </div>
+                <div class="ct-form-grid">
+                  <div class="ct-form-group ct-form-group--full">
+                    <label class="ct-label">Question Order / Sequence Code</label>
+                    <input type="text" class="ct-input qa-seq" placeholder="e.g. Q1, Q2, Q3..." value="Q1" required>
+                  </div>
+
+                  <div class="ct-form-group ct-form-group--full">
+                    <label class="ct-label">Question (Q.) *</label>
+                    <input type="text" class="ct-input qa-question" placeholder="e.g. What are we by nature?" required>
+                  </div>
+
+                  <div class="ct-form-group ct-form-group--full">
+                    <label class="ct-label">Answer (A.) *</label>
+                    <textarea class="ct-textarea qa-answer" placeholder="e.g. We are part of God's Creation, made in the image of God." required></textarea>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div style="text-align:center; margin-top:12px;">
+              <button type="button" class="ct-btn-secondary" style="background:#FAF7F2; color:#A6192E; border:1px dashed #A6192E; width:100%; padding:10px;" onclick="addQAItem()">+ Add Another Question &amp; Answer Entry</button>
+            </div>
+          </div>
+
+          <!-- TOPIC SCRIPTURE PASSAGES SECTION -->
+          <div style="background:#F9F4EC; border:1px solid rgba(166,25,46,0.12); border-radius:14px; padding:20px; margin-bottom:20px;">
+            <div class="ct-section-header">
+              <div>
+                <h4 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.15rem; font-weight:700; color:#2B0D14; margin:0 0 4px 0;">3. Supporting Scripture Passages &amp; Citations</h4>
+                <p style="font-size:0.78rem; color:#665659; margin:0;">Add one or multiple scripture references with explanations for this topic (displayed at the bottom of the public Catechism page).</p>
+              </div>
+              <button type="button" class="ct-btn-secondary" onclick="addScriptureItem()">+ Add Scripture Reference</button>
+            </div>
+
+
+            <!-- Dynamic Scripture Container -->
+            <div id="scriptureListContainer">
+              
+              <!-- Initial Scripture Item Entry 1 -->
+              <div class="ct-qa-block" style="background:#FAF7F2;">
+                <div class="ct-qa-header">
+                  <span class="ct-qa-title" style="color:#2B0D14;">Scripture Passage Entry #1</span>
+                  <button type="button" class="ct-btn-danger" onclick="removeScriptureItem(this)">Remove</button>
+                </div>
+                <div class="ct-form-grid">
+                  <div class="ct-form-group">
+                    <label class="ct-label">Scripture Citation / References *</label>
+                    <input type="text" class="ct-input sc-citation" placeholder="e.g. Gen 1:26-27; 5:1-2; Ps. 139:13" value="Gen 1:26-27; 5:1-2; Ps. 139:13" required>
+                  </div>
+
+                  <div class="ct-form-group">
+                    <label class="ct-label">Explanation / Context Note *</label>
+                    <input type="text" class="ct-input sc-explanation" placeholder="e.g. Humans are created in the image of God." value="Humans are created in the image of God." required>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div style="text-align:center; margin-top:12px;">
+              <button type="button" class="ct-btn-secondary" style="background:#FAF7F2; color:#2B0D14; border:1px dashed #2B0D14; width:100%; padding:10px;" onclick="addScriptureItem()">+ Add Another Scripture Passage Entry</button>
+            </div>
+          </div>
+
+          <div class="ct-actions">
+            <button type="reset" style="background:#2B0D14; color:#FFF; border:none; padding:12px 24px; border-radius:999px; font-size:0.88rem; font-weight:600; cursor:pointer;" onclick="resetQAForm()">Clear Form</button>
+            <button type="submit" class="ct-btn-primary">+ Save Topic &amp; All Entries</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Published Catechism Q&A Table Card -->
+      <div class="ct-card">
+        <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.4rem; font-weight:700; color:#2B0D14; margin:0 0 16px 0;">Published Catechism Q&amp;A Entries</h3>
+        
+        <table class="ct-table">
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>Topic Title</th>
+              <th>Question (Q.)</th>
+              <th>Answer (A.) Summary</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Topic"><span class="ct-badge">Topic 01</span></td>
+              <td data-label="Topic Title"><strong style="font-size:0.84rem;">Human Nature</strong></td>
+              <td data-label="Question (Q.)"><strong>What are we by nature?</strong></td>
+              <td data-label="Answer (A.) Summary">We are part of God’s Creation, made in the image of God.</td>
+              <td data-label="Actions">
+                <div class="ct-action-btns">
+                  <button class="ct-icon-btn btn-edit" title="Edit Q&amp;A" onclick="alert('Edit Q&amp;A');"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="ct-icon-btn ct-icon-btn--danger btn-delete" title="Delete Entry" onclick="if(confirm('Are you sure you want to delete this Q&amp;A entry?')) this.closest('tr').remove();"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><span class="ct-badge">Topic 01</span></td>
+              <td data-label="Topic Title"><strong style="font-size:0.84rem;">Human Nature</strong></td>
+              <td data-label="Question (Q.)"><strong>What does it mean to be created in the image of God?</strong></td>
+              <td data-label="Answer (A.) Summary">It means that we are free to make choices: to love, to create, to reason...</td>
+              <td data-label="Actions">
+                <div class="ct-action-btns">
+                  <button class="ct-icon-btn btn-edit" title="Edit Q&amp;A" onclick="alert('Edit Q&amp;A');"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="ct-icon-btn ct-icon-btn--danger btn-delete" title="Delete Entry" onclick="if(confirm('Are you sure you want to delete this Q&amp;A entry?')) this.closest('tr').remove();"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><span class="ct-badge">Topic 04</span></td>
+              <td data-label="Topic Title"><strong style="font-size:0.84rem;">The Ten Commandments</strong></td>
+              <td data-label="Question (Q.)"><strong>What are the Ten Commandments?</strong></td>
+              <td data-label="Answer (A.) Summary">The Ten Commandments are the laws given to Moses and the people of Israel.</td>
+              <td data-label="Actions">
+                <div class="ct-action-btns">
+                  <button class="ct-icon-btn btn-edit" title="Edit Q&amp;A" onclick="alert('Edit Q&amp;A');"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="ct-icon-btn ct-icon-btn--danger btn-delete" title="Delete Entry" onclick="if(confirm('Are you sure you want to delete this Q&amp;A entry?')) this.closest('tr').remove();"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Topic"><span class="ct-badge">Topic 14</span></td>
+              <td data-label="Topic Title"><strong style="font-size:0.84rem;">The Sacraments</strong></td>
+              <td data-label="Question (Q.)"><strong>What are the Sacraments?</strong></td>
+              <td data-label="Answer (A.) Summary">The sacraments are outward and visible signs of inward and spiritual grace...</td>
+              <td data-label="Actions">
+                <div class="ct-action-btns">
+                  <button class="ct-icon-btn btn-edit" title="Edit Q&amp;A" onclick="alert('Edit Q&amp;A');"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="ct-icon-btn ct-icon-btn--danger btn-delete" title="Delete Entry" onclick="if(confirm('Are you sure you want to delete this Q&amp;A entry?')) this.closest('tr').remove();"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="sidebar.js"></script>
+  <script>
+    const topicTitlesMap = {
+      'Topic 01': 'Human Nature',
+      'Topic 02': 'God the Father',
+      'Topic 03': 'The Old Covenant',
+      'Topic 04': 'The Ten Commandments',
+      'Topic 05': 'Sin and Redemption',
+      'Topic 06': 'God the Son',
+      'Topic 07': 'The New Covenant',
+      'Topic 08': 'The Creeds',
+      'Topic 09': 'The Holy Spirit',
+      'Topic 10': 'The Holy Scriptures',
+      'Topic 11': 'The Church',
+      'Topic 12': 'The Ministry',
+      'Topic 13': 'Prayer & Worship',
+      'Topic 14': 'The Sacraments',
+      'Topic 15': 'The Christian Hope'
+    };
+
+    function updateTopicTitleField() {
+      const select = document.getElementById('topicSelect');
+      const titleInput = document.getElementById('topicTitle');
+      if (select.value === 'custom') {
+        titleInput.value = '';
+        titleInput.placeholder = 'Enter new topic title';
+        titleInput.focus();
+      } else if (topicTitlesMap[select.value]) {
+        titleInput.value = topicTitlesMap[select.value];
+      }
+    }
+
+    let qaCount = 1;
+    let scriptureCount = 1;
+
+    function addQAItem() {
+      qaCount++;
+      const container = document.getElementById('qaListContainer');
+      const block = document.createElement('div');
+      block.className = 'ct-qa-block';
+      block.innerHTML = `
+        <div class="ct-qa-header">
+          <span class="ct-qa-title">Question &amp; Answer Entry #${qaCount}</span>
+          <button type="button" class="ct-btn-danger" onclick="removeQAItem(this)">Remove</button>
+        </div>
+        <div class="ct-form-grid">
+          <div class="ct-form-group ct-form-group--full">
+            <label class="ct-label">Question Order / Sequence Code</label>
+            <input type="text" class="ct-input qa-seq" placeholder="e.g. Q1, Q2, Q3..." value="Q${qaCount}" required>
+          </div>
+
+          <div class="ct-form-group ct-form-group--full">
+            <label class="ct-label">Question (Q.) *</label>
+            <input type="text" class="ct-input qa-question" placeholder="e.g. What is the nature of..." required>
+          </div>
+
+          <div class="ct-form-group ct-form-group--full">
+            <label class="ct-label">Answer (A.) *</label>
+            <textarea class="ct-textarea qa-answer" placeholder="Enter answer details..." required></textarea>
+          </div>
+        </div>
+      `;
+      container.appendChild(block);
+    }
+
+    function removeQAItem(btn) {
+      const container = document.getElementById('qaListContainer');
+      if (container.children.length <= 1) {
+        alert('You must keep at least one Question & Answer entry under a topic.');
+        return;
+      }
+      btn.closest('.ct-qa-block').remove();
+      updateQAIndexes();
+    }
+
+    function updateQAIndexes() {
+      const blocks = document.querySelectorAll('#qaListContainer .ct-qa-block');
+      blocks.forEach((block, idx) => {
+        const title = block.querySelector('.ct-qa-title');
+        if (title) title.innerHTML = `Question &amp; Answer Entry #${idx + 1}`;
+      });
+      qaCount = blocks.length;
+    }
+
+    function addScriptureItem() {
+      scriptureCount++;
+      const container = document.getElementById('scriptureListContainer');
+      const block = document.createElement('div');
+      block.className = 'ct-qa-block';
+      block.style.background = '#FAF7F2';
+      block.innerHTML = `
+        <div class="ct-qa-header">
+          <span class="ct-qa-title" style="color:#2B0D14;">Scripture Passage Entry #${scriptureCount}</span>
+          <button type="button" class="ct-btn-danger" onclick="removeScriptureItem(this)">Remove</button>
+        </div>
+        <div class="ct-form-grid">
+          <div class="ct-form-group">
+            <label class="ct-label">Scripture Citation / References *</label>
+            <input type="text" class="ct-input sc-citation" placeholder="e.g. Gen. 2:15-17" required>
+          </div>
+
+          <div class="ct-form-group">
+            <label class="ct-label">Explanation / Context Note *</label>
+            <input type="text" class="ct-input sc-explanation" placeholder="e.g. God's command vs. man's choice" required>
+          </div>
+        </div>
+      `;
+      container.appendChild(block);
+    }
+
+    function removeScriptureItem(btn) {
+      const container = document.getElementById('scriptureListContainer');
+      if (container.children.length <= 1) {
+        alert('You must keep at least one Scripture Passage entry.');
+        return;
+      }
+      btn.closest('.ct-qa-block').remove();
+      updateScriptureIndexes();
+    }
+
+    function updateScriptureIndexes() {
+      const blocks = document.querySelectorAll('#scriptureListContainer .ct-qa-block');
+      blocks.forEach((block, idx) => {
+        const title = block.querySelector('.ct-qa-title');
+        if (title) title.innerHTML = `Scripture Passage Entry #${idx + 1}`;
+      });
+      scriptureCount = blocks.length;
+    }
+
+    function resetQAForm() {
+      setTimeout(() => {
+        const qaContainer = document.getElementById('qaListContainer');
+        qaContainer.innerHTML = '';
+        qaCount = 0;
+        addQAItem();
+
+        const scContainer = document.getElementById('scriptureListContainer');
+        scContainer.innerHTML = '';
+        scriptureCount = 0;
+        addScriptureItem();
+
+        updateTopicTitleField();
+      }, 50);
+    }
+
+    function handleSaveQA() {
+      const topicCode = document.getElementById('topicSelect').value;
+      const topicTitle = document.getElementById('topicTitle').value;
+      const qBlocks = document.querySelectorAll('#qaListContainer .ct-qa-block');
+      const scBlocks = document.querySelectorAll('#scriptureListContainer .ct-qa-block');
+      alert(`Saved Topic "${topicCode} - ${topicTitle}" with ${qBlocks.length} Q&A entries and ${scBlocks.length} Supporting Scripture passages successfully!`);
+    }
+  </script>
+</body>
+
+</html>

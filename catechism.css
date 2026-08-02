@@ -1,0 +1,666 @@
+/* =========================================================
+   Episcopal Diocese of Central Philippines — The Catechism
+   Design System: Crimson (#A6192E), Gold (#C8972A), Dark Burgundy (#3E0A11), Cream (#FAF8F5), Olive (#2E5B37)
+   ========================================================= */
+
+:root {
+  --cat-red: #A6192E;
+  --cat-red-dark: #7A1220;
+  --cat-red-tint: rgba(166, 25, 46, 0.07);
+  --cat-gold: #C8972A;
+  --cat-gold-tint: rgba(200, 151, 42, 0.12);
+  --cat-olive: #2E5B37;
+  --cat-olive-tint: rgba(46, 91, 55, 0.08);
+  --cat-cream: #FAF8F5;
+  --cat-cream-card: #FFFFFF;
+  --cat-dark-burgundy: #3E0A11;
+  --cat-ink: #1A0F0F;
+  --cat-ink-muted: #5C5252;
+  --cat-border: #E8E2D8;
+
+  --cat-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --cat-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --cat-max-w: 1240px;
+  --cat-radius: 12px;
+  --cat-radius-sm: 8px;
+  --cat-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Global Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--cat-cream);
+  color: var(--cat-ink);
+  font-family: var(--cat-font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -------------------------------------------------------
+   HERO SECTION
+------------------------------------------------------- */
+.cat-hero {
+  position: relative;
+  background-color: var(--cat-dark-burgundy);
+  color: #FFFFFF;
+  padding: 64px 24px 72px;
+  overflow: hidden;
+}
+
+.cat-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: contrast(1.1) brightness(0.4);
+  opacity: 0.35;
+}
+
+.cat-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(62, 10, 17, 0.85) 0%, rgba(62, 10, 17, 0.96) 100%);
+}
+
+.cat-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--cat-max-w);
+  margin: 0 auto;
+}
+
+.cat-breadcrumb ol {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.cat-breadcrumb a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.cat-breadcrumb a:hover {
+  color: var(--cat-gold);
+  text-decoration: underline;
+}
+
+.cat-hero__eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--cat-gold);
+  margin-bottom: 8px;
+}
+
+.cat-hero__title {
+  font-family: var(--cat-font-serif);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 700;
+  margin: 0 0 16px;
+  line-height: 1.15;
+  color: #FFFFFF;
+}
+
+.cat-hero__subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 68ch;
+  margin: 0 0 32px;
+  line-height: 1.55;
+}
+
+.cat-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.cat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  font-family: var(--cat-font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s var(--cat-ease);
+  border: 1px solid transparent;
+}
+
+.cat-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+  stroke: currentColor;
+  fill: none;
+}
+
+.cat-btn--primary {
+  background: var(--cat-gold);
+  color: var(--cat-dark-burgundy);
+  border-color: var(--cat-gold);
+}
+
+.cat-btn--primary:hover {
+  background: #D8A638;
+  box-shadow: 0 4px 16px rgba(200, 151, 42, 0.35);
+  transform: translateY(-2px);
+}
+
+.cat-btn--secondary {
+  background: var(--cat-red);
+  color: #FFFFFF;
+  border-color: var(--cat-red);
+}
+
+.cat-btn--secondary:hover {
+  background: var(--cat-red-dark);
+  box-shadow: 0 4px 16px rgba(166, 25, 46, 0.35);
+  transform: translateY(-2px);
+}
+
+.cat-btn--ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.cat-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.20);
+  border-color: rgba(255, 255, 255, 0.40);
+  transform: translateY(-2px);
+}
+
+.cat-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.70);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 20px;
+}
+
+.cat-meta-dot {
+  color: var(--cat-gold);
+}
+
+/* -------------------------------------------------------
+   TOOLBAR & SEARCH BAR
+------------------------------------------------------- */
+.cat-toolbar {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--cat-border);
+  padding: 16px 24px;
+}
+
+.cat-toolbar__inner {
+  max-width: var(--cat-max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cat-search-box {
+  position: relative;
+  flex: 1;
+  min-width: 280px;
+  max-width: 640px;
+}
+
+.cat-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  stroke: var(--cat-ink-muted);
+  fill: none;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.cat-search-input {
+  width: 100%;
+  padding: 10px 38px 10px 42px;
+  font-family: var(--cat-font-sans);
+  font-size: 0.94rem;
+  border: 1px solid var(--cat-border);
+  border-radius: 999px;
+  background: var(--cat-cream);
+  color: var(--cat-ink);
+  outline: none;
+  transition: all 0.2s var(--cat-ease);
+}
+
+.cat-search-input:focus {
+  border-color: var(--cat-red);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(166, 25, 46, 0.12);
+}
+
+.cat-search-clear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--cat-ink-muted);
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.cat-search-clear:hover {
+  color: var(--cat-red);
+}
+
+.cat-search-status {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--cat-ink-muted);
+}
+
+/* -------------------------------------------------------
+   MAIN CONTAINER (SIDEBAR INDEX + BODY)
+------------------------------------------------------- */
+.cat-main-section {
+  padding: 48px 24px 80px;
+}
+
+.cat-container {
+  max-width: var(--cat-max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Sidebar Table of Contents */
+.cat-toc-sidebar {
+  position: sticky;
+  top: 90px;
+}
+
+.cat-toc-card {
+  background: #FFFFFF;
+  border: 1px solid var(--cat-border);
+  border-radius: var(--cat-radius);
+  padding: 24px 20px;
+  box-shadow: 0 4px 20px rgba(26, 15, 15, 0.03);
+}
+
+.cat-toc-title {
+  font-family: var(--cat-font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cat-dark-burgundy);
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--cat-gold);
+}
+
+.cat-toc-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.cat-toc-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.cat-toc-nav::-webkit-scrollbar-thumb {
+  background: rgba(166, 25, 46, 0.2);
+  border-radius: 4px;
+}
+
+.cat-toc-link {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--cat-ink-muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: var(--cat-radius-sm);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cat-toc-link--sub {
+  padding-left: 20px;
+  font-size: 0.82rem;
+}
+
+.cat-toc-link:hover {
+  color: var(--cat-red);
+  background: var(--cat-red-tint);
+}
+
+.cat-toc-link--active {
+  color: var(--cat-red);
+  font-weight: 600;
+  background: var(--cat-red-tint);
+  border-left: 3px solid var(--cat-red);
+}
+
+/* -------------------------------------------------------
+   CATECHISM CONTENT BODY & TOPIC CARDS
+------------------------------------------------------- */
+.cat-content-body {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.cat-topic-card {
+  background: var(--cat-cream-card);
+  border: 1px solid var(--cat-border);
+  border-radius: var(--cat-radius);
+  padding: 36px 40px;
+  box-shadow: 0 4px 18px rgba(26, 15, 15, 0.03);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cat-topic-card:hover {
+  box-shadow: 0 6px 24px rgba(46, 91, 55, 0.08);
+  border-color: rgba(46, 91, 55, 0.25);
+}
+
+.cat-topic-header {
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--cat-olive);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cat-topic-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--cat-olive-tint);
+  color: var(--cat-olive);
+  border: 1px solid rgba(46, 91, 55, 0.3);
+}
+
+.cat-topic-title {
+  font-family: var(--cat-font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--cat-dark-burgundy);
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Q&A List */
+.cat-qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cat-qa-item {
+  background: var(--cat-cream);
+  border-left: 4px solid var(--cat-gold);
+  border-radius: 0 var(--cat-radius-sm) var(--cat-radius-sm) 0;
+  padding: 16px 20px;
+}
+
+.cat-q {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--cat-dark-burgundy);
+  margin: 0 0 8px;
+}
+
+.cat-q span {
+  color: var(--cat-red);
+  font-family: var(--cat-font-serif);
+  font-size: 1.15rem;
+  margin-right: 4px;
+}
+
+.cat-a {
+  font-size: 0.98rem;
+  color: var(--cat-ink);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.cat-a span {
+  color: var(--cat-olive);
+  font-family: var(--cat-font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.cat-sub-list {
+  margin: 8px 0 0 20px;
+  padding: 0;
+}
+
+.cat-sub-list li {
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+/* Subsections inside Topics (e.g. Sacraments) */
+.cat-sub-block {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--cat-border);
+}
+
+.cat-sub-title {
+  font-family: var(--cat-font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cat-red-dark);
+  margin: 0 0 16px;
+}
+
+/* Scripture Accordion Passages */
+.cat-passages {
+  margin-top: 24px;
+  background: var(--cat-olive-tint);
+  border: 1px solid rgba(46, 91, 55, 0.2);
+  border-radius: var(--cat-radius-sm);
+  overflow: hidden;
+}
+
+.cat-passages summary {
+  padding: 12px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cat-olive);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  transition: background 0.15s ease;
+}
+
+.cat-passages summary:hover {
+  background: rgba(46, 91, 55, 0.12);
+}
+
+.cat-passages-icon {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+.cat-passages-body {
+  padding: 14px 18px 18px;
+  font-size: 0.88rem;
+  border-top: 1px solid rgba(46, 91, 55, 0.15);
+  background: #FFFFFF;
+}
+
+.cat-passages-body ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.cat-passages-body li {
+  margin-bottom: 6px;
+  color: var(--cat-ink-muted);
+}
+
+.cat-passages-body em {
+  color: var(--cat-dark-burgundy);
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* -------------------------------------------------------
+   CALL TO ACTION SECTION
+------------------------------------------------------- */
+.cat-cta-section {
+  max-width: var(--cat-max-w);
+  margin: 40px auto 0;
+  padding: 0 24px;
+}
+
+.cat-cta-inner {
+  background: #FFFFFF;
+  border: 1px solid var(--cat-border);
+  border-radius: var(--cat-radius);
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(26, 15, 15, 0.04);
+}
+
+.cat-cta-title {
+  font-family: var(--cat-font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--cat-dark-burgundy);
+  margin: 0 0 12px;
+}
+
+.cat-cta-desc {
+  font-size: 0.98rem;
+  color: var(--cat-ink-muted);
+  max-width: 60ch;
+  margin: 0 auto 24px;
+}
+
+.cat-cta-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* -------------------------------------------------------
+   RESPONSIVE DESIGN
+------------------------------------------------------- */
+@media (max-width: 992px) {
+  .cat-container {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-toc-sidebar {
+    position: static;
+  }
+
+  .cat-toc-nav {
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cat-topic-card {
+    padding: 24px 20px;
+  }
+
+  .cat-hero {
+    padding: 44px 16px 52px;
+  }
+
+  .cat-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cat-btn {
+    justify-content: center;
+  }
+}
+
+/* -------------------------------------------------------
+   PRINT STYLES
+------------------------------------------------------- */
+@media print {
+  .ecp-nav,
+  .ecp-footer,
+  .cat-hero__actions,
+  .cat-toolbar,
+  .cat-toc-sidebar,
+  .cat-cta-section {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF;
+    color: #000000;
+  }
+
+  .cat-container {
+    grid-template-columns: 1fr;
+  }
+
+  .cat-topic-card {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    margin-bottom: 24pt;
+    page-break-inside: avoid;
+  }
+
+  .cat-passages {
+    display: block !important;
+  }
+}

@@ -1,0 +1,973 @@
+/* =============================================================
+   Episcopal Diocese of Central Philippines — Admin Events CSS
+   admin_events.css | Events & Calendar Manager Styling
+   ============================================================= */
+
+:root {
+  /* EDCP Brand Colors */
+  --ae-crimson: #A6192E;
+  --ae-crimson-dark: #821021;
+  --ae-crimson-light: rgba(166, 25, 46, 0.08);
+  --ae-gold: #C8972A;
+  --ae-gold-light: #E5BA57;
+  --ae-dark-maroon: #2B0D14;
+
+  /* Surface Colors */
+  --ae-bg: #ECE8E1;
+  --ae-card-bg: #FAF7F2;
+  --ae-card-sub: #F2EDE4;
+  --ae-border: rgba(166, 25, 46, 0.12);
+  --ae-text: #2B0D14;
+  --ae-text-muted: #665659;
+
+  --ae-radius: 20px;
+  --ae-radius-sm: 10px;
+  --ae-radius-pill: 999px;
+  --ae-transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--ae-bg);
+  color: var(--ae-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+.adm-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.adm-main {
+  flex: 1;
+  padding: 24px 32px 32px 336px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  box-sizing: border-box;
+  transition: padding var(--ae-transition);
+}
+
+.adm-main--collapsed {
+  padding-left: 104px;
+}
+
+/* =========================================================
+   1. PAGE HEADER BAR
+========================================================= */
+
+.ae-header {
+  background: var(--ae-card-bg);
+  border: 1px solid var(--ae-border);
+  border-radius: var(--ae-radius);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+}
+
+.ae-header__title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.ae-header__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--ae-dark-maroon);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.ae-header__sub {
+  font-size: 0.82rem;
+  color: var(--ae-text-muted);
+  margin-top: 4px;
+}
+
+/* =========================================================
+   2. FORM INPUT CARD
+========================================================= */
+
+.ae-form-card {
+  background: var(--ae-card-bg);
+  border: 1px solid var(--ae-border);
+  border-radius: var(--ae-radius);
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ae-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ae-border);
+  padding-bottom: 14px;
+}
+
+.ae-card-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ae-dark-maroon);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+/* Form Grid */
+.ae-form-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+.ae-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ae-col-3 { grid-column: span 3; }
+.ae-col-4 { grid-column: span 4; }
+.ae-col-6 { grid-column: span 6; }
+.ae-col-8 { grid-column: span 8; }
+.ae-col-12 { grid-column: span 12; }
+
+@media (max-width: 900px) {
+  .ae-col-3, .ae-col-4, .ae-col-6, .ae-col-8 { grid-column: span 12; }
+}
+
+.ae-label {
+  font-size: 0.80rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ae-dark-maroon);
+  height: 22px;
+  display: flex;
+  align-items: center;
+}
+
+.ae-input, .ae-select, .ae-textarea {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: var(--ae-radius-sm);
+  border: 1px solid var(--ae-border);
+  background: var(--ae-card-sub);
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--ae-text);
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.ae-input:focus, .ae-select:focus, .ae-textarea:focus {
+  background: #FFFFFF;
+  border-color: var(--ae-crimson);
+  box-shadow: 0 0 0 3px rgba(166, 25, 46, 0.12);
+}
+
+.ae-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Time Picker Flex Row */
+.ae-time-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ae-time-picker-row .ae-select {
+  padding: 10px 8px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.ae-time-colon {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--ae-dark-maroon);
+}
+
+/* Photo Upload Box */
+.ae-photo-upload-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--ae-card-sub);
+  padding: 16px;
+  border-radius: var(--ae-radius-sm);
+  border: 1px solid var(--ae-border);
+}
+
+.ae-photo-preview-box {
+  width: 110px;
+  height: 75px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid var(--ae-crimson);
+  background: #FFFFFF;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(166, 25, 46, 0.15);
+}
+
+.ae-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ae-photo-dropzone {
+  position: relative;
+  flex: 1;
+  border: 2px dashed var(--ae-border);
+  border-radius: 12px;
+  background: #FFFFFF;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ae-photo-dropzone:hover {
+  border-color: var(--ae-crimson);
+  background: var(--ae-crimson-light);
+}
+
+.ae-file-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ae-dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.ae-dropzone-content svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--ae-crimson);
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Action Buttons Container with Spacing */
+.ae-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--ae-border);
+}
+
+.ae-btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ae-crimson);
+  color: #FFFFFF;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--ae-radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: 0 4px 14px rgba(166, 25, 46, 0.30);
+}
+
+.ae-btn-submit:hover {
+  background: var(--ae-crimson-dark);
+  transform: translateY(-1px);
+}
+
+.ae-btn-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--ae-text-muted);
+  border: 1px solid var(--ae-border);
+  padding: 11px 20px;
+  border-radius: var(--ae-radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ae-btn-reset:hover {
+  background: rgba(43, 13, 20, 0.06);
+  color: var(--ae-dark-maroon);
+}
+
+/* =========================================================
+   3. EVENTS TABLE CARD
+========================================================= */
+
+.ae-table-card {
+  background: var(--ae-card-bg);
+  border: 1px solid var(--ae-border);
+  border-radius: var(--ae-radius);
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+  overflow: hidden;
+}
+
+.ae-table-header {
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--ae-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ae-table-search {
+  position: relative;
+  width: 320px;
+}
+
+.ae-table-search input {
+  width: 100%;
+  padding: 9px 14px 9px 38px;
+  border-radius: var(--ae-radius-pill);
+  border: 1px solid var(--ae-border);
+  background: var(--ae-card-sub);
+  font-family: inherit;
+  font-size: 0.86rem;
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.ae-table-search input:focus {
+  background: #FFFFFF;
+  border-color: var(--ae-crimson);
+}
+
+.ae-table-search svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  stroke: var(--ae-text-muted);
+  fill: none;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.ae-table-wrapper {
+  overflow-x: auto;
+}
+
+.ae-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.88rem;
+}
+
+.ae-table th {
+  background: var(--ae-card-sub);
+  padding: 14px 20px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ae-text-muted);
+  border-bottom: 1px solid var(--ae-border);
+}
+
+.ae-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(166, 25, 46, 0.06);
+  vertical-align: middle;
+  color: var(--ae-text);
+}
+
+.ae-table tr:hover td {
+  background: rgba(242, 237, 228, 0.6);
+}
+
+.ae-date-cell {
+  font-weight: 600;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
+.ae-time-sub {
+  font-size: 0.78rem;
+  color: var(--ae-text-muted);
+  white-space: nowrap;
+}
+
+/* Category Badge (Fixed uniform 150px width) */
+.ae-cat-tag {
+  width: 150px;
+  box-sizing: border-box;
+  font-size: 0.70rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.2;
+  background: var(--ae-crimson-light);
+  color: var(--ae-crimson);
+  border: 1px solid rgba(166, 25, 46, 0.25);
+}
+
+.ae-thumb-img {
+  width: 56px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--ae-border);
+}
+
+.ae-table__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ae-dark-maroon);
+}
+
+.ae-table__sub {
+  font-size: 0.80rem;
+  color: var(--ae-text-muted);
+}
+
+.ae-table__desc {
+  font-size: 0.82rem;
+  color: var(--ae-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 360px;
+}
+
+.ae-action-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ae-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--ae-border);
+  background: #FFFFFF;
+  color: var(--ae-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ae-icon-btn:hover {
+  background: var(--ae-crimson);
+  color: #FFFFFF;
+  border-color: var(--ae-crimson);
+}
+
+.ae-icon-btn--danger:hover {
+  background: #C026D3;
+  border-color: #C026D3;
+}
+
+.ae-icon-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Pagination Right-aligned */
+.ae-pagination-wrap {
+  padding: 16px 28px;
+  border-top: 1px solid var(--ae-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ae-card-bg);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ae-pagination-info {
+  font-size: 0.82rem;
+  color: var(--ae-text-muted);
+  font-weight: 500;
+}
+
+.ae-pagination-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.ae-pagination-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ae-page-btn {
+  background: var(--ae-card-sub);
+  border: 1px solid var(--ae-border);
+  color: var(--ae-dark-maroon);
+  padding: 6px 14px;
+  border-radius: var(--ae-radius-pill);
+  font-family: inherit;
+  font-size: 0.80rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ae-page-btn:hover:not(:disabled) {
+  background: var(--ae-crimson);
+  color: #FFFFFF;
+  border-color: var(--ae-crimson);
+}
+
+.ae-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ae-page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ae-num-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--ae-border);
+  background: var(--ae-card-sub);
+  color: var(--ae-dark-maroon);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+}
+
+.ae-num-btn:hover {
+  background: var(--ae-crimson-light);
+  color: var(--ae-crimson);
+}
+
+.ae-num-btn--active {
+  background: var(--ae-crimson) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ae-crimson) !important;
+  box-shadow: 0 2px 8px rgba(166, 25, 46, 0.35);
+}
+
+/* =========================================================
+   4. RESPONSIVE MEDIA QUERIES (IPAD PRO & MOBILE)
+========================================================= */
+
+/* iPad Pro & Tablets (<= 1024px) */
+@media (max-width: 1024px) {
+  .adm-main,
+  .adm-main--collapsed {
+    padding: 84px 20px 32px 20px !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  .ae-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 20px;
+  }
+
+  .ae-table-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .ae-table-search {
+    width: 100%;
+  }
+}
+
+/* Mobile & Standard Tablets (<= 768px) */
+@media (max-width: 768px) {
+  .adm-main {
+    padding: 80px 14px 28px 14px !important;
+    gap: 18px;
+  }
+
+  .ae-header__title {
+    font-size: 1.45rem;
+  }
+
+  .ae-form-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .ae-photo-upload-wrap {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .ae-photo-dropzone {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Form actions -> full width stacked */
+  .ae-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ae-btn-submit,
+  .ae-btn-reset {
+    width: 100%;
+    justify-content: center;
+    min-height: 46px;
+  }
+
+  /* 16px font size prevents iOS browser auto-zoom on input focus */
+  .ae-input, .ae-select, .ae-textarea {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .ae-time-picker-row {
+    width: 100%;
+  }
+
+  .ae-time-picker-row .ae-select {
+    flex: 1;
+  }
+
+  /* ── TABLE -> CARD STACK CONVERSION ── */
+  .ae-table thead {
+    display: none;
+  }
+
+  .ae-table,
+  .ae-table tbody,
+  .ae-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  /* Each row becomes a card */
+  .ae-table tr {
+    background: var(--ae-card-bg);
+    border: 1px solid var(--ae-border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(43, 13, 20, 0.04);
+    position: relative;
+    box-sizing: border-box;
+  }
+
+  .ae-table tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .ae-table td {
+    display: block;
+    padding: 6px 0;
+    border-bottom: none;
+    font-size: 0.86rem;
+    word-break: break-word;
+    text-align: center;
+  }
+
+  /* Add data label before each td via pseudo-element */
+  .ae-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.70rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ae-text-muted);
+    margin-bottom: 3px;
+    text-align: center;
+  }
+
+  /* Date & Time Cell Centered Badges */
+  .ae-date-cell {
+    display: inline-block;
+    background: var(--ae-card-sub);
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--ae-border);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .ae-time-sub {
+    font-size: 0.78rem;
+    color: var(--ae-text-muted);
+    margin-top: 2px;
+  }
+
+  /* Category Tag Centered */
+  .ae-table td[data-label="Category"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 6px 0;
+  }
+
+  .ae-cat-tag {
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Cover Photo - 140x90px preview */
+  .ae-table td[data-label="Cover Photo"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+  }
+
+  .ae-thumb-img {
+    width: 140px;
+    height: 90px;
+    border-radius: 10px;
+    border: 2px solid var(--ae-crimson);
+    margin: 0 auto;
+    display: block;
+    box-shadow: 0 4px 14px rgba(166, 25, 46, 0.20);
+    object-fit: cover;
+  }
+
+  /* Event Name & Location centered with safe side padding to avoid top-right buttons */
+  .ae-table td[data-label="Event Name & Where"] {
+    padding-left: 70px;
+    padding-right: 70px;
+  }
+
+  .ae-table__title {
+    font-size: 1.15rem;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .ae-table__sub {
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  /* Description - justified narrative text */
+  .ae-table td[data-label="Description"] {
+    text-align: justify;
+    text-justify: inter-word;
+    margin-top: 6px;
+  }
+
+  .ae-table__desc {
+    max-width: 100%;
+    text-align: justify;
+    text-justify: inter-word;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    -webkit-line-clamp: 4;
+  }
+
+  /* Actions td - float top right corner */
+  .ae-table td:last-child {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    padding: 0;
+    z-index: 2;
+  }
+
+  .ae-table td:last-child::before {
+    display: none;
+  }
+
+  /* Pagination stack */
+  .ae-pagination-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+
+  .ae-pagination-right {
+    margin-left: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Small Mobile Devices (<= 480px) */
+@media (max-width: 480px) {
+  .adm-main {
+    padding: 76px 10px 24px 10px !important;
+  }
+
+  .ae-header__title {
+    font-size: 1.3rem;
+  }
+
+  .ae-card-title {
+    font-size: 1.2rem;
+  }
+
+  .ae-form-card {
+    padding: 16px 12px;
+    border-radius: 14px;
+  }
+
+  .ae-table tr {
+    padding: 14px 12px;
+  }
+
+  .ae-table td[data-label="Event Name & Where"] {
+    padding-left: 60px;
+    padding-right: 60px;
+  }
+}
+
+/* =========================================================
+   MULTI-DAY EVENT TOGGLE & DATE WRAPPER
+========================================================= */
+
+.ae-date-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 22px;
+  width: 100%;
+}
+
+.ae-multiday-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid rgba(166, 25, 46, 0.22);
+  color: #665659;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.ae-multiday-toggle:hover {
+  background: rgba(166, 25, 46, 0.07);
+  border-color: #A6192E;
+  color: #A6192E;
+}
+
+.ae-multiday-toggle--active {
+  background: rgba(166, 25, 46, 0.12);
+  border-color: #A6192E;
+  color: #A6192E;
+}
+
+.ae-multiday-toggle__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+  transition: opacity 0.18s;
+}
+
+.ae-multiday-toggle--active .ae-multiday-toggle__dot {
+  opacity: 1;
+}
+
+/* Date Inputs Flex Container */
+.ae-date-inputs-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.ae-date-inputs-wrap > .ae-input {
+  flex: 1 1 0%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.ae-date-separator {
+  color: #A6192E;
+  font-weight: 700;
+  font-size: 0.90rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .ae-date-inputs-wrap .ae-input {
+    padding: 10px 6px !important;
+    font-size: 0.82rem !important;
+  }
+}
+

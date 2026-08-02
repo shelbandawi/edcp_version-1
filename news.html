@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News &amp; Statements — Episcopal Diocese of Central Philippines</title>
+  <meta name="description"
+    content="Official news, pastoral statements, press releases, and ministry reports from the Episcopal Diocese of Central Philippines.">
+  <meta name="keywords"
+    content="News, Announcements, Pastoral Letters, Press Release, Episcopal Diocese, Central Philippines, ECP">
+  <meta property="og:title" content="News &amp; Statements — Episcopal Diocese of Central Philippines">
+  <meta property="og:description"
+    content="Stay updated with the latest news, statements, and stories from across the Diocese.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="news.css">
+</head>
+
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="ecp-nav">
+    <div class="ecp-nav__inner">
+      <a href="index.html" class="ecp-brand">
+        <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-brand__seal">
+        <span class="ecp-brand__text">
+          <span class="ecp-brand__name">Episcopal Diocese of<br>Central Philippines</span>
+        </span>
+      </a>
+
+      <button class="ecp-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="ecp-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="ecp-menu" id="ecp-menu">
+        <ul class="ecp-menu__list">
+          <li class="ecp-menu__item">
+            <a href="index.html" class="ecp-menu__link ecp-menu__link--active">Home</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              About Us <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="history.html" class="ecp-dropdown__link">History of the Diocese</a></li>
+              <li><a href="vision_mission.html" class="ecp-dropdown__link">Vision and Mission</a></li>
+              <li><a href="bishop.html" class="ecp-dropdown__link">Bishop's Profile</a></li>
+              <li><a href="bishop_succession.html" class="ecp-dropdown__link">Succession of Bishops</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="churches.html" class="ecp-menu__link">Churches</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              Announcements <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="news.html" class="ecp-dropdown__link">News</a></li>
+              <li><a href="events.html" class="ecp-dropdown__link">Events</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="ministries.html" class="ecp-menu__link">Ministries &amp; Programs</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              Resources <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="constitution_canons.html" class="ecp-dropdown__link">ECP Constitution and Canons</a></li>
+              <li><a href="catechism.html" class="ecp-dropdown__link">Catechism</a></li>
+              <li><a href="#" class="ecp-dropdown__link">Downloadable Forms</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="gallery.html" class="ecp-menu__link">Gallery</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--cta">
+            <a href="contact.html" class="ecp-btn">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main id="main-content">
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="nw-hero" aria-label="News section header">
+      <div class="nw-hero__bg" style="background-image: url('gallery_convention.png');" aria-hidden="true">
+        <div class="nw-hero__overlay" aria-hidden="true"></div>
+      </div>
+      <div class="nw-hero__inner">
+        <nav class="nw-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-hidden="true">›</li>
+            <li><a href="#">Announcements</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">News</li>
+          </ol>
+        </nav>
+        <p class="nw-hero__eyebrow">Diocesan Communications</p>
+        <h1 class="nw-hero__title">News &amp; Statements</h1>
+        <p class="nw-hero__subtitle">Official announcements, pastoral letters, ministry updates, and stories of faith
+          from across Central Philippines.</p>
+      </div>
+    </section>
+
+    <!-- ===== DROPDOWN FILTER BAR ===== -->
+    <section class="nw-filter-section" aria-label="News filters and search">
+      <div class="nw-filter-section__inner">
+        <div class="nw-dropdown-grid">
+
+          <!-- Category Filter Dropdown -->
+          <div class="nw-filter-group">
+            <label class="nw-filter-label" for="categorySelect">Ministry Category</label>
+            <div class="nw-select-wrapper">
+              <select id="categorySelect" class="nw-select">
+                <option value="all" selected>All Categories</option>
+                <option value="pastoral">Pastoral Letters</option>
+                <option value="diocesan">Diocesan News</option>
+                <option value="outreach">Outreach &amp; Service</option>
+                <option value="youth">Youth &amp; Formation</option>
+              </select>
+              <svg class="nw-select-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Year Filter Dropdown -->
+          <div class="nw-filter-group">
+            <label class="nw-filter-label" for="yearSelect">Filter by Year</label>
+            <div class="nw-select-wrapper">
+              <select id="yearSelect" class="nw-select">
+                <option value="all" selected>All Years</option>
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+              </select>
+              <svg class="nw-select-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Month Filter Dropdown -->
+          <div class="nw-filter-group">
+            <label class="nw-filter-label" for="monthSelect">Filter by Month</label>
+            <div class="nw-select-wrapper">
+              <select id="monthSelect" class="nw-select">
+                <option value="all" selected>All Months</option>
+                <option value="01">January</option>
+                <option value="02">February</option>
+                <option value="03">March</option>
+                <option value="04">April</option>
+                <option value="05">May</option>
+                <option value="06">June</option>
+                <option value="07">July</option>
+                <option value="08">August</option>
+                <option value="09">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+              <svg class="nw-select-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Keyword Search Input -->
+          <div class="nw-filter-group">
+            <label class="nw-filter-label" for="newsSearchInput">Search Keywords</label>
+            <div class="nw-search-box">
+              <svg viewBox="0 0 24 24" class="nw-search-icon" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="search" id="newsSearchInput" class="nw-search-input" placeholder="Search news by keyword..."
+                aria-label="Search news articles">
+            </div>
+          </div>
+
+          <!-- Reset Button -->
+          <div class="nw-filter-group nw-filter-group--btn">
+            <button id="resetDropdownsBtn" class="nw-reset-btn">Reset Filters</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FEATURED LEAD NEWS STORY ===== -->
+    <section class="nw-lead-section" aria-labelledby="leadStoryHeading">
+      <div class="nw-lead-section__inner">
+        <div class="nw-lead-card" id="leadNewsCard" data-news-id="1" data-category="diocesan">
+          <div class="nw-lead-card__img-wrap">
+            <img src="gallery_convention.png" alt="Delegates assembled at the 45th Annual Diocesan Convention"
+              class="nw-lead-card__img">
+            <span class="nw-lead-card__badge">Featured Headline</span>
+          </div>
+          <div class="nw-lead-card__content">
+            <div class="nw-lead-card__meta">
+              <span class="nw-tag nw-tag--red">Diocesan News</span>
+              <span class="nw-date">Nov 14, 2025</span>
+              <span class="nw-dot">&bull;</span>
+              <span class="nw-read-time">5 min read</span>
+            </div>
+            <h2 class="nw-lead-card__title" id="leadStoryHeading">
+              45th Annual Diocesan Convention Convenes with Focus on Mission and Community Renewal
+            </h2>
+            <p class="nw-lead-card__excerpt">
+              Clergy and lay delegates from across Central Philippines gathered at the Diocesan Center Auditorium for
+              three days of worship, legislative synod meetings, and strategic mission planning for the upcoming year.
+            </p>
+            <div class="nw-lead-card__footer">
+              <div class="nw-author">
+                <span class="nw-author__name">Office of the Diocesan Communications</span>
+              </div>
+              <button class="nw-btn-read" aria-label="Read full article: 45th Annual Diocesan Convention">
+                Read Full Article &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NEWS ARTICLES GRID SECTION ===== -->
+    <section class="nw-grid-section" aria-labelledby="newsGridHeading">
+      <div class="nw-grid-section__inner">
+        <div class="nw-section-header">
+          <div>
+            <p class="nw-label">Latest Articles</p>
+            <h2 class="nw-heading" id="newsGridHeading">Recent News &amp; Updates</h2>
+          </div>
+          <p class="nw-section-sub">Showing <span id="visibleCount">6</span> articles</p>
+        </div>
+
+        <!-- Articles Grid -->
+        <div class="nw-grid" id="newsGrid">
+
+          <!-- Article 2 (Pastoral Letter) -->
+          <article class="nw-card nw-animate" data-news-id="2" data-category="pastoral">
+            <div class="nw-card__img-wrap">
+              <img src="bishop.png" alt="The Diocesan Bishop" class="nw-card__img" loading="lazy">
+              <span class="nw-tag nw-tag--gold">Pastoral Letter</span>
+            </div>
+            <div class="nw-card__body">
+              <div class="nw-card__meta">
+                <span class="nw-date">Dec 01, 2025</span>
+                <span class="nw-dot">&bull;</span>
+                <span class="nw-read-time">4 min read</span>
+              </div>
+              <h3 class="nw-card__title">Bishop's Advent Pastoral Letter: Walking in Hope and Light</h3>
+              <p class="nw-card__excerpt">The Rt. Rev. Diocesan Bishop issues his annual pastoral message for Advent,
+                urging congregations to embrace peace, hospitality, and prayer during this holy season.</p>
+              <div class="nw-card__footer">
+                <span class="nw-card__author">Office of the Bishop</span>
+                <span class="nw-card__link">Read Article &rarr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 3 (Outreach) -->
+          <article class="nw-card nw-animate" data-news-id="3" data-category="outreach">
+            <div class="nw-card__img-wrap">
+              <img src="gallery_outreach.png" alt="Medical mission in rural village" class="nw-card__img"
+                loading="lazy">
+              <span class="nw-tag nw-tag--green">Outreach &amp; Service</span>
+            </div>
+            <div class="nw-card__body">
+              <div class="nw-card__meta">
+                <span class="nw-date">Oct 18, 2025</span>
+                <span class="nw-dot">&bull;</span>
+                <span class="nw-read-time">3 min read</span>
+              </div>
+              <h3 class="nw-card__title">Diocesan Medical Mission Reaches Over 500 Families in Remote Parishes</h3>
+              <p class="nw-card__excerpt">Volunteer medical professionals and diocesan outreach workers provided free
+                consultations, medicines, and nutrition kits to underserved rural communities.</p>
+              <div class="nw-card__footer">
+                <span class="nw-card__author">Episcopal Community Services</span>
+                <span class="nw-card__link">Read Article &rarr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 4 (Worship / Diocesan) -->
+          <article class="nw-card nw-animate" data-news-id="4" data-category="diocesan">
+            <div class="nw-card__img-wrap">
+              <img src="gallery_worship.png" alt="Cathedral liturgy" class="nw-card__img" loading="lazy">
+              <span class="nw-tag nw-tag--red">Diocesan News</span>
+            </div>
+            <div class="nw-card__body">
+              <div class="nw-card__meta">
+                <span class="nw-date">Sep 28, 2025</span>
+                <span class="nw-dot">&bull;</span>
+                <span class="nw-read-time">4 min read</span>
+              </div>
+              <h3 class="nw-card__title">Diocese Celebrates Festival of Choral Music and Sacred Liturgy</h3>
+              <p class="nw-card__excerpt">Choirs from across six archdeaconries gathered at the Cathedral for a day of
+                choral worship, organ recitals, and liturgical workshops.</p>
+              <div class="nw-card__footer">
+                <span class="nw-card__author">Diocesan Music Commission</span>
+                <span class="nw-card__link">Read Article &rarr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 5 (Youth) -->
+          <article class="nw-card nw-animate" data-news-id="5" data-category="youth">
+            <div class="nw-card__img-wrap">
+              <img src="gallery_youth.png" alt="Youth camp fellowship" class="nw-card__img" loading="lazy">
+              <span class="nw-tag nw-tag--blue">Youth &amp; Formation</span>
+            </div>
+            <div class="nw-card__body">
+              <div class="nw-card__meta">
+                <span class="nw-date">Aug 12, 2025</span>
+                <span class="nw-dot">&bull;</span>
+                <span class="nw-read-time">3 min read</span>
+              </div>
+              <h3 class="nw-card__title">Episcopal Youth Assembly Gathers 200 Young Leaders for Annual Summit</h3>
+              <p class="nw-card__excerpt">Youth representatives engaged in discussions on servant leadership, climate
+                action, and digital ministry at the annual Diocesan Youth Leadership Summit.</p>
+              <div class="nw-card__footer">
+                <span class="nw-card__author">Diocesan Youth Ministry</span>
+                <span class="nw-card__link">Read Article &rarr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Article 6 (Pastoral Letter) -->
+          <article class="nw-card nw-animate" data-news-id="6" data-category="pastoral">
+            <div class="nw-card__img-wrap">
+              <img src="bishop_hero.png" alt="Cathedral interior" class="nw-card__img" loading="lazy">
+              <span class="nw-tag nw-tag--gold">Pastoral Letter</span>
+            </div>
+            <div class="nw-card__body">
+              <div class="nw-card__meta">
+                <span class="nw-date">Jul 05, 2025</span>
+                <span class="nw-dot">&bull;</span>
+                <span class="nw-read-time">5 min read</span>
+              </div>
+              <h3 class="nw-card__title">Joint Pastoral Statement on Care for Creation and Climate Stewardship</h3>
+              <p class="nw-card__excerpt">The Diocesan Council and Bishop release a call to action encouraging parishes
+                to adopt sustainable practices and environmental protection projects.</p>
+              <div class="nw-card__footer">
+                <span class="nw-card__author">Diocesan Council</span>
+                <span class="nw-card__link">Read Article &rarr;</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="nw-pagination-wrap" id="paginationWrap">
+          <button class="nw-page-btn" id="prevPageBtn" aria-label="Previous page" disabled>&larr; Previous</button>
+          <div class="nw-page-numbers" id="pageNumbers"></div>
+          <button class="nw-page-btn" id="nextPageBtn" aria-label="Next page">Next &rarr;</button>
+        </div>
+
+        <!-- Empty state when search or filter returns 0 items -->
+        <div class="nw-empty-state" id="emptyState" hidden>
+          <div class="nw-empty-state__icon" aria-hidden="true">📰</div>
+          <h3 class="nw-empty-state__title">No articles found</h3>
+          <p class="nw-empty-state__desc">No news stories matched your search or category filter. Try clearing your
+            search term or selecting another category.</p>
+          <button class="nw-empty-state__btn" id="resetNewsBtn">View All News</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== ARTICLE DETAIL MODAL ===== -->
+    <div class="nw-modal" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="nw-modal__backdrop" id="modalBackdrop"></div>
+      <div class="nw-modal__dialog">
+        <button class="nw-modal__close" id="modalCloseBtn" aria-label="Close article">&times;</button>
+
+        <article class="nw-modal__content">
+          <header class="nw-modal__header">
+            <div class="nw-modal__tags">
+              <span class="nw-tag nw-tag--red" id="modalTag">Category</span>
+              <span class="nw-date" id="modalDate">Date</span>
+              <span class="nw-dot">&bull;</span>
+              <span class="nw-read-time" id="modalReadTime">Read Time</span>
+            </div>
+            <h1 class="nw-modal__title" id="modalTitle">Article Title</h1>
+            <p class="nw-modal__byline" id="modalByline">By Office of Diocesan Communications</p>
+          </header>
+
+          <div class="nw-modal__cover">
+            <img src="" alt="" id="modalImg" class="nw-modal__img">
+          </div>
+
+          <div class="nw-modal__body" id="modalBody">
+            <!-- Article paragraphs injected by JS -->
+          </div>
+
+          <footer class="nw-modal__footer">
+            <div class="nw-modal__share">
+              <span>Share this statement:</span>
+              <a href="#" class="nw-share-link"
+                onclick="navigator.clipboard.writeText(window.location.href); alert('Link copied to clipboard!'); return false;">Copy
+                Link</a>
+            </div>
+            <button class="nw-modal__done-btn" id="modalDoneBtn">Close Article</button>
+          </footer>
+        </article>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="ecp-footer" role="contentinfo">
+    <div class="ecp-footer__top">
+      <div class="ecp-footer__inner">
+
+        <!-- Brand -->
+        <div class="ecp-footer__brand">
+          <a href="index.html" class="ecp-footer__logo">
+            <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-footer__seal">
+            <span class="ecp-footer__name">Episcopal Diocese of<br>Central Philippines</span>
+          </a>
+          <p class="ecp-footer__tagline">A community of faith serving Central Philippines in mission and unity.</p>
+
+          <a href="#" class="ecp-social" aria-label="Visit our Facebook page" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" class="ecp-social__icon" aria-hidden="true">
+              <path d="M15.12 8.5H13V7c0-.69.46-.85.78-.85h1.3V4.02L13.1 4C10.9 4 10 5.6 10 7.13V8.5H8.5v2.4H10V20h3v-9.1h1.94l.3-2.4z"/>
+            </svg>
+            <span class="ecp-social__label">Official Facebook Page</span>
+          </a>
+        </div>
+
+        <!-- Quick Links (Spacious 2-Column Grid) -->
+        <div class="ecp-footer__col ecp-footer__col--wide">
+          <h4 class="ecp-footer__heading">Quick Navigation</h4>
+          <ul class="ecp-footer__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="churches.html">Churches Directory</a></li>
+            <li><a href="history.html">History of the Diocese</a></li>
+            <li><a href="news.html">News &amp; Statements</a></li>
+            <li><a href="vision_mission.html">Vision &amp; Mission</a></li>
+            <li><a href="events.html">Events Calendar</a></li>
+            <li><a href="bishop.html">Bishop's Profile</a></li>
+            <li><a href="ministries.html">Ministries &amp; Programs</a></li>
+            <li><a href="bishop_succession.html">Succession of Bishops</a></li>
+            <li><a href="constitution_canons.html">ECP Constitution &amp; Canons</a></li>
+            <li><a href="catechism.html">The Catechism</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="ecp-footer__col">
+          <h4 class="ecp-footer__heading">Diocesan Secretariat</h4>
+          <ul class="ecp-footer__contact">
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              </div>
+              <span>Cathedral of the Resurrection Complex, Gen. Luna St., Iloilo City, Iloilo 5000</span>
+            </li>
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.9 21 3 12.1 3 1c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+              </div>
+              <span>(+63 33) 337-1290 &bull; (+63 2) 8723-0441</span>
+            </li>
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2-8 6-8-6z"/></svg>
+              </div>
+              <span>diocesan.office@edcp.ph</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="ecp-footer__bottom">
+      <div class="ecp-footer__bottom-inner">
+        <p>&copy; <span id="ecp-year">2026</span> Episcopal Diocese of Central Philippines. All Rights Reserved.</p>
+        <span class="ecp-footer__affiliation">A Jurisdiction of the Episcopal Church in the Philippines &bull; Anglican Communion</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="navbar.js"></script>
+  <script src="footer.js"></script>
+  <script src="news.js"></script>
+</body>
+
+</html>

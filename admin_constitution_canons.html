@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECP Constitution &amp; Canons Manager — Episcopal Diocese of Central Philippines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="admin_history.css">
+  <style>
+    .cc-card {
+      background: #FAF7F2;
+      border: 1px solid rgba(166, 25, 46, 0.12);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+      margin-bottom: 28px;
+    }
+
+    .cc-tab-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid rgba(166, 25, 46, 0.12);
+      padding-bottom: 12px;
+    }
+
+    .cc-tab-btn {
+      background: #F2EDE4;
+      border: 1px solid rgba(166, 25, 46, 0.18);
+      color: #2B0D14;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cc-tab-btn--active {
+      background: #2B0D14;
+      color: #FFFFFF;
+      border-color: #2B0D14;
+    }
+
+    .cc-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .cc-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cc-form-group--full {
+      grid-column: span 2;
+    }
+
+    .cc-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #2B0D14;
+    }
+
+    .cc-input, .cc-select, .cc-textarea {
+      background: #F2EDE4;
+      border: 1px solid rgba(166, 25, 46, 0.18);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.90rem;
+      font-family: inherit;
+      color: #2B0D14;
+      outline: none;
+      transition: border-color 0.20s ease;
+    }
+
+    .cc-input:focus, .cc-select:focus, .cc-textarea:focus {
+      border-color: #A6192E;
+      background: #FFFFFF;
+    }
+
+    .cc-textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .cc-btn-primary {
+      background: #A6192E;
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(166, 25, 46, 0.30);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cc-btn-primary:hover {
+      background: #821021;
+    }
+
+
+    .cc-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    .cc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+    }
+
+    .cc-table th, .cc-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(166, 25, 46, 0.10);
+      font-size: 0.86rem;
+    }
+
+    .cc-table th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #665659;
+      background: #F2EDE4;
+    }
+
+    .cc-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .cc-badge--constitution { background: rgba(200, 151, 42, 0.16); color: #9E7216; }
+    .cc-badge--canon { background: rgba(166, 25, 46, 0.14); color: #A6192E; }
+
+    /* Dynamic Entry Cards for Sections & Canons */
+    .cc-entry-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(166, 25, 46, 0.16);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+      box-shadow: 0 2px 10px rgba(43, 13, 20, 0.02);
+    }
+
+    .cc-entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(166, 25, 46, 0.12);
+    }
+
+    .cc-entry-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #A6192E;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cc-remove-btn {
+      background: rgba(166, 25, 46, 0.08);
+      color: #A6192E;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.18s ease;
+    }
+
+    .cc-remove-btn:hover {
+      background: #A6192E;
+      color: #FFFFFF;
+    }
+
+    .cc-add-btn {
+      background: rgba(200, 151, 42, 0.12);
+      color: #821021;
+      border: 1.5px dashed rgba(166, 25, 46, 0.35);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .cc-add-btn:hover {
+      background: #2B0D14;
+      color: #FFFFFF;
+      border-color: #2B0D14;
+    }
+
+    /* Icon Button Styling for Actions */
+    .cc-action-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .cc-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(166, 25, 46, 0.18);
+      background: #FFFFFF;
+      color: #665659;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cc-icon-btn:hover {
+      background: #A6192E;
+      color: #FFFFFF;
+      border-color: #A6192E;
+    }
+
+    .cc-icon-btn--danger:hover {
+      background: #C026D3;
+      color: #FFFFFF;
+      border-color: #C026D3;
+    }
+
+    .cc-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+
+
+    /* =========================================================
+       RESPONSIVE MEDIA QUERIES (IPAD PRO & MOBILE)
+    ========================================================= */
+
+    /* iPad Pro & Tablets (<= 1024px) */
+    @media (max-width: 1024px) {
+      .adm-main,
+      .adm-main--collapsed {
+        padding: 84px 20px 32px 20px !important;
+        width: 100% !important;
+        box-sizing: border-box;
+      }
+
+      .db-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px 20px;
+      }
+    }
+
+    /* Mobile & Standard Tablets (<= 768px) */
+    @media (max-width: 768px) {
+      .adm-main {
+        padding: 80px 14px 28px 14px !important;
+        gap: 18px;
+      }
+
+      .cc-card {
+        padding: 20px 16px;
+        border-radius: 16px;
+      }
+
+      .cc-form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .cc-form-group--full {
+        grid-column: span 1;
+      }
+
+      /* 16px font size prevents iOS browser auto-zoom on input focus */
+      .cc-input, .cc-select, .cc-textarea {
+        font-size: 16px;
+        padding: 12px;
+      }
+
+      /* Action buttons -> full width stacked */
+      .cc-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .cc-btn-primary, .cc-btn-secondary {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        min-height: 46px;
+      }
+
+      /* ── TABLE -> CARD STACK CONVERSION ── */
+      .cc-table thead {
+        display: none;
+      }
+
+      .cc-table,
+      .cc-table tbody,
+      .cc-table tr {
+        display: block;
+        width: 100%;
+      }
+
+      /* Each row becomes a card */
+      .cc-table tr {
+        background: #FFFFFF;
+        border: 1px solid rgba(166, 25, 46, 0.16);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 10px rgba(43, 13, 20, 0.04);
+        position: relative;
+        box-sizing: border-box;
+      }
+
+      .cc-table tr:last-child {
+        margin-bottom: 0;
+      }
+
+      .cc-table td {
+        display: block;
+        padding: 6px 0;
+        border-bottom: none;
+        font-size: 0.86rem;
+        word-break: break-word;
+        text-align: center;
+      }
+
+      /* Add data label before each td via pseudo-element */
+      .cc-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.70rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #665659;
+        margin-bottom: 3px;
+        text-align: center;
+      }
+
+      /* Heading Title centered with safe side padding to avoid top-right buttons */
+      .cc-table td[data-label="Heading Title"] {
+        padding-left: 70px;
+        padding-right: 70px;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #2B0D14;
+        line-height: 1.25;
+      }
+
+      /* Actions td - float top right corner */
+      .cc-table td:last-child {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        padding: 0;
+        z-index: 2;
+      }
+
+      .cc-table td:last-child::before {
+        display: none;
+      }
+    }
+
+    /* Small Mobile Devices (<= 480px) */
+    @media (max-width: 480px) {
+      .adm-main {
+        padding: 76px 10px 24px 10px !important;
+      }
+
+      .cc-card {
+        padding: 16px 12px;
+        border-radius: 14px;
+      }
+
+      .cc-table td[data-label="Heading Title"] {
+        padding-left: 60px;
+        padding-right: 60px;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Mobile / iPad Pro Sticky Top Bar (visible <= 1024px) -->
+  <header class="sb-mobile-header">
+    <a href="admin_dashboard.html" class="sb-mobile-brand">
+      <img src="seal.png" alt="EDCP Seal" class="sb-mobile-seal">
+      <span class="sb-mobile-title">edcp.admin</span>
+    </a>
+    <button class="sb-mobile-toggle" id="sbMobileToggle" title="Open Navigation Menu" aria-label="Open Navigation Menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </header>
+
+  <div class="adm-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sb-sidebar" id="sbSidebar">
+
+      <!-- Top Brand Card -->
+      <a href="admin_dashboard.html" class="sb-brand-card">
+        <div class="sb-brand-left">
+          <img src="seal.png" alt="EDCP Seal" class="sb-brand-seal">
+          <div class="sb-brand-text">
+            <span class="sb-brand-title">edcp.admin</span>
+            <span class="sb-brand-domain">Central Philippines</span>
+          </div>
+        </div>
+        <span class="sb-key-badge">A</span>
+      </a>
+
+      <!-- Navigation Groups Scroll Container -->
+      <div class="sb-scroll-area">
+
+        <!-- Group 1: GENERAL -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">GENERAL</span>
+          <a href="admin_dashboard.html" class="sb-nav-item" data-page="dashboard">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span class="sb-nav-label">Dashboard</span>
+            </div>
+            <span class="sb-key-badge">D</span>
+          </a>
+          <a href="admin_general_info.html" class="sb-nav-item" data-page="general">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span class="sb-nav-label">General Information</span>
+            </div>
+            <span class="sb-key-badge">I</span>
+          </a>
+          <a href="admin_users.html" class="sb-nav-item" data-page="users">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">User Management</span>
+            </div>
+            <span class="sb-key-badge">U</span>
+          </a>
+        </div>
+
+        <!-- Group 2: ABOUT THE DIOCESE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ABOUT THE DIOCESE</span>
+          <a href="admin_history.html" class="sb-nav-item" data-page="history">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="sb-nav-label">History of the Diocese</span>
+            </div>
+            <span class="sb-key-badge">H</span>
+          </a>
+          <a href="admin_vision_mission.html" class="sb-nav-item" data-page="vision_mission">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span class="sb-nav-label">Mission and Vision</span>
+            </div>
+            <span class="sb-key-badge">V</span>
+          </a>
+          <a href="admin_bishop.html" class="sb-nav-item" data-page="bishop">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span class="sb-nav-label">Bishop's Profile</span>
+            </div>
+            <span class="sb-key-badge">B</span>
+          </a>
+          <a href="admin_succession.html" class="sb-nav-item" data-page="succession">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Succession of Bishops</span>
+            </div>
+            <span class="sb-key-badge">S</span>
+          </a>
+          <a href="admin_churches.html" class="sb-nav-item" data-page="churches">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span class="sb-nav-label">Churches</span>
+            </div>
+            <span class="sb-key-badge">C</span>
+          </a>
+          <a href="admin_ministries.html" class="sb-nav-item" data-page="ministries">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Ministries and Programs</span>
+            </div>
+            <span class="sb-key-badge">M</span>
+          </a>
+        </div>
+
+        <!-- Group 3: ANNOUNCEMENTS & MEDIA -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ANNOUNCEMENTS &amp; MEDIA</span>
+          <a href="admin_news.html" class="sb-nav-item" data-page="news">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              <span class="sb-nav-label">News</span>
+            </div>
+            <span class="sb-key-badge">N</span>
+          </a>
+          <a href="admin_events.html" class="sb-nav-item" data-page="events">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span class="sb-nav-label">Events</span>
+            </div>
+            <span class="sb-key-badge">E</span>
+          </a>
+          <a href="admin_gallery.html" class="sb-nav-item" data-page="gallery">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span class="sb-nav-label">Gallery</span>
+            </div>
+            <span class="sb-key-badge">G</span>
+          </a>
+        </div>
+
+        <!-- Group 4: FAITH & GOVERNANCE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">FAITH &amp; GOVERNANCE</span>
+          <a href="admin_constitution_canons.html" class="sb-nav-item sb-nav-item--active" data-page="constitution">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span class="sb-nav-label">ECP Constitution &amp; Canons</span>
+            </div>
+            <span class="sb-key-badge">K</span>
+          </a>
+          <a href="admin_catechism.html" class="sb-nav-item" data-page="catechism">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 1 3-3h7z"/></svg>
+              <span class="sb-nav-label">Catechism</span>
+            </div>
+            <span class="sb-key-badge">T</span>
+          </a>
+        </div>
+
+        <!-- Group 5: COMMUNICATIONS -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">COMMUNICATIONS</span>
+          <a href="admin_messages.html" class="sb-nav-item" data-page="messages">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span class="sb-nav-label">Contact Us (Messages)</span>
+            </div>
+            <span class="sb-unread-badge">3</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer Actions -->
+      <div class="sb-footer-section">
+
+        <!-- User Profile Card -->
+        <a href="admin_profile.html" class="sb-user-card" style="text-decoration:none;" title="Click to View Profile">
+          <div class="sb-user-avatar">DS</div>
+          <div class="sb-user-info">
+            <span class="sb-user-name" style="color:var(--sb-gold); font-weight:700;">Diocesan Admin</span>
+            <span class="sb-user-role">Secretariat &bull; View Profile</span>
+          </div>
+        </a>
+
+        <!-- Separate Dedicated Logout Button -->
+        <button class="sb-logout-btn" id="sbLogoutBtn" title="Logout of Admin">
+          <div class="sb-logout-left">
+            <svg class="sb-logout-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span class="sb-logout-label">Logout</span>
+          </div>
+          <span class="sb-key-badge">L</span>
+        </button>
+
+        <!-- Collapse / Expand Toggle Button -->
+        <button class="sb-toggle-btn" id="sbToggleBtn" title="Toggle Sidebar">
+          <svg class="sb-toggle-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          <span class="sb-toggle-text">Collapse Sidebar</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- ================= MAIN CANVAS ================= -->
+    <main class="adm-main">
+
+      <!-- Header Bar -->
+      <header class="db-header">
+        <div class="db-header__title-group">
+          <h1 class="db-header__title">ECP Constitution &amp; Canons Manager</h1>
+          <span class="db-header__sub">Edit and manage official articles, canonical titles, preamble, and downloadable PDF/text documents</span>
+        </div>
+        <div class="db-header__actions">
+          <a href="constitution_canons.html" target="_blank" class="db-action-btn db-action-btn--dark">View Public Reader &nearr;</a>
+        </div>
+      </header>
+
+      <!-- Document Download Files Management Card -->
+      <div class="cc-card">
+        <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.4rem; font-weight:700; color:#2B0D14; margin:0 0 6px 0;">Official Downloads &amp; Revision Meta</h3>
+        <p style="font-size:0.80rem; color:#665659; margin:0 0 20px 0;">Upload downloadable PDF or Text versions and update revision metadata displayed on the public page.</p>
+
+        <form id="filesMetaForm" onsubmit="event.preventDefault(); alert('Document files and metadata updated successfully!');">
+          <div class="cc-form-grid">
+            <div class="cc-form-group">
+              <label class="cc-label" for="synodRevision">Latest Revision Info</label>
+              <input type="text" id="synodRevision" class="cc-input" value="12th Provincial Synod (October 2024)" required>
+            </div>
+
+            <div class="cc-form-group">
+              <label class="cc-label" for="originalEnactment">Original Enactment Year</label>
+              <input type="text" id="originalEnactment" class="cc-input" value="1990 Provincial Synod" required>
+            </div>
+
+            <div class="cc-form-group">
+              <label class="cc-label">Upload Official PDF Document</label>
+              <input type="file" accept=".pdf" class="cc-input">
+            </div>
+
+            <div class="cc-form-group">
+              <label class="cc-label">Upload Plain Text Document</label>
+              <input type="file" accept=".txt,.doc,.docx" class="cc-input">
+            </div>
+          </div>
+
+          <div class="cc-actions">
+            <button type="submit" class="cc-btn-primary">Save Document Files &amp; Meta</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Add / Edit Canonical Article & Title Form Card -->
+      <div class="cc-card">
+        <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.4rem; font-weight:700; color:#2B0D14; margin:0 0 6px 0;" id="formTitle">Add / Edit Canonical Article or Title</h3>
+        <p style="font-size:0.80rem; color:#665659; margin:0 0 20px 0;">Configure governance provisions for both The Constitution (Article &amp; Sections) and The Canons (Title &amp; Canons).</p>
+
+        <form id="canonForm" onsubmit="event.preventDefault(); handleSaveGovernance();">
+          
+          <!-- Step 1: Governance Section Type -->
+          <div class="cc-form-grid" style="margin-bottom: 24px;">
+            <div class="cc-form-group cc-form-group--full">
+              <label class="cc-label" for="canonType">Governance Document Type *</label>
+              <select id="canonType" class="cc-select" onchange="onGovernanceTypeChange()" required style="font-weight:700; color:#A6192E;">
+                <option value="Constitution">The Constitution (Article choice/input + Multiple Sections &amp; Messages)</option>
+                <option value="Canons">The Canons (Title choice/input + Multiple Canons &amp; Messages)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ================= CONSTITUTION CONTAINER ================= -->
+          <div id="constitutionContainer">
+            
+            <div class="cc-form-grid" style="margin-bottom: 20px;">
+              <!-- Article Choice / Input -->
+              <div class="cc-form-group">
+                <label class="cc-label" for="articleSelect">Article Choice / Input (I, II, III...) *</label>
+                <select id="articleSelect" class="cc-select" onchange="onArticleSelectChange()">
+                  <option value="Article I">Article I</option>
+                  <option value="Article II">Article II</option>
+                  <option value="Article III">Article III</option>
+                  <option value="Article IV">Article IV</option>
+                  <option value="Article V">Article V</option>
+                  <option value="Article VI">Article VI</option>
+                  <option value="Article VII">Article VII</option>
+                  <option value="Article VIII">Article VIII</option>
+                  <option value="Article IX">Article IX</option>
+                  <option value="Article X">Article X</option>
+                  <option value="Article XI">Article XI</option>
+                  <option value="Article XII">Article XII</option>
+                  <option value="custom">Custom / Other Input...</option>
+                </select>
+                <input type="text" id="articleCustomInput" class="cc-input" placeholder="e.g. Article XIII or Roman numeral (I, II, etc.)" style="display:none; margin-top:6px;">
+              </div>
+
+              <!-- Article Heading / Title -->
+              <div class="cc-form-group">
+                <label class="cc-label" for="articleHeading">Article Heading / Title *</label>
+                <input type="text" id="articleHeading" class="cc-input" placeholder="e.g. Of the Church Province">
+              </div>
+            </div>
+
+            <!-- Sections Container (Multiple Entries) -->
+            <div style="margin-top: 24px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <label class="cc-label" style="font-size:0.95rem; color:#A6192E;">Sections Under Article (Multiple Entries &amp; Messages)</label>
+                <span style="font-size:0.75rem; color:#665659;">Add multiple section entries (Section 1, Section 2...) with text messages</span>
+              </div>
+
+              <div id="sectionsList">
+                <!-- Section Card Entry #1 -->
+                <div class="cc-entry-card">
+                  <div class="cc-entry-header">
+                    <span class="cc-entry-title">Section Entry #1</span>
+                    <button type="button" class="cc-remove-btn" onclick="removeEntry(this)" title="Remove Section">&times;</button>
+                  </div>
+                  <div class="cc-form-grid">
+                    <div class="cc-form-group">
+                      <label class="cc-label">Section Number / Label *</label>
+                      <input type="text" class="cc-input sec-number" placeholder="e.g. Section 1 (or 1, 2)" value="Section 1">
+                    </div>
+                    <div class="cc-form-group">
+                      <label class="cc-label">Section Title / Heading</label>
+                      <input type="text" class="cc-input sec-title" placeholder="e.g. Canonical Status &amp; Anglican Communion">
+                    </div>
+                    <div class="cc-form-group cc-form-group--full">
+                      <label class="cc-label">Section Text / Message *</label>
+                      <textarea class="cc-textarea sec-body" placeholder="Enter constitutional text / message for this section..."></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="cc-add-btn" onclick="addSectionEntry()">+ Add Another Section Entry</button>
+            </div>
+
+          </div>
+
+          <!-- ================= CANONS CONTAINER ================= -->
+          <div id="canonsContainer" style="display: none;">
+            
+            <div class="cc-form-grid" style="margin-bottom: 20px;">
+              <!-- Title Choice / Input -->
+              <div class="cc-form-group">
+                <label class="cc-label" for="titleSelect">Title Choice / Input (I, II, III...) *</label>
+                <select id="titleSelect" class="cc-select" onchange="onTitleSelectChange()">
+                  <option value="Title I">Title I</option>
+                  <option value="Title II">Title II</option>
+                  <option value="Title III">Title III</option>
+                  <option value="Title IV">Title IV</option>
+                  <option value="Title V">Title V</option>
+                  <option value="custom">Custom / Other Input...</option>
+                </select>
+                <input type="text" id="titleCustomInput" class="cc-input" placeholder="e.g. Title VI or Roman numeral (I, II, etc.)" style="display:none; margin-top:6px;">
+              </div>
+
+              <!-- Title Heading -->
+              <div class="cc-form-group">
+                <label class="cc-label" for="titleHeading">Title Heading *</label>
+                <input type="text" id="titleHeading" class="cc-input" placeholder="e.g. Organization &amp; Administration">
+              </div>
+            </div>
+
+            <!-- Canons Container (Multiple Entries) -->
+            <div style="margin-top: 24px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <label class="cc-label" style="font-size:0.95rem; color:#A6192E;">Canons Under Title (Multiple Entries &amp; Messages)</label>
+                <span style="font-size:0.75rem; color:#665659;">Add multiple canon entries (Canon 1, Canon 2...) with text messages</span>
+              </div>
+
+              <div id="canonsList">
+                <!-- Canon Card Entry #1 -->
+                <div class="cc-entry-card">
+                  <div class="cc-entry-header">
+                    <span class="cc-entry-title">Canon Entry #1</span>
+                    <button type="button" class="cc-remove-btn" onclick="removeEntry(this)" title="Remove Canon">&times;</button>
+                  </div>
+                  <div class="cc-form-grid">
+                    <div class="cc-form-group">
+                      <label class="cc-label">Canon Number / Label *</label>
+                      <input type="text" class="cc-input can-number" placeholder="e.g. Canon 1 (or 1, 2)" value="Canon 1">
+                    </div>
+                    <div class="cc-form-group">
+                      <label class="cc-label">Canon Title / Heading</label>
+                      <input type="text" class="cc-input can-title" placeholder="e.g. Of the Provincial Synod">
+                    </div>
+                    <div class="cc-form-group cc-form-group--full">
+                      <label class="cc-label">Canon Text / Message *</label>
+                      <textarea class="cc-textarea can-body" placeholder="Enter canonical text / message for this canon..."></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="cc-add-btn" onclick="addCanonEntry()">+ Add Another Canon Entry</button>
+            </div>
+
+          </div>
+
+          <!-- Form Action Buttons -->
+          <div class="cc-actions">
+            <button type="reset" class="cc-btn-secondary" onclick="resetFormState()" style="background:#2B0D14; color:#FFF; border:none; padding:12px 24px; border-radius:999px; font-size:0.88rem; font-weight:600; cursor:pointer;">Clear Form</button>
+            <button type="submit" class="cc-btn-primary">+ Save Governance Provisions</button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Existing Articles Table -->
+      <div class="cc-card">
+        <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.4rem; font-weight:700; color:#2B0D14; margin:0 0 16px 0;">Published Constitution Articles &amp; Canons</h3>
+        
+        <table class="cc-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Reference</th>
+              <th>Heading Title</th>
+              <th>Provisions &amp; Entries</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="governanceTableBody">
+            <tr>
+              <td data-label="Type"><span class="cc-badge cc-badge--constitution">Constitution</span></td>
+              <td data-label="Reference"><strong>Article I</strong></td>
+              <td data-label="Heading Title">Of the Church Province</td>
+              <td data-label="Provisions &amp; Entries">3 Sections (Section 1, Section 2, Section 3)</td>
+              <td data-label="Actions">
+                <div class="cc-action-btns">
+                  <button class="cc-icon-btn btn-edit" title="Edit Article I" onclick="alert('Edit Article I');"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="cc-icon-btn cc-icon-btn--danger btn-delete" title="Delete Article I" onclick="if(confirm('Are you sure you want to delete Article I?')) this.closest('tr').remove();"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Type"><span class="cc-badge cc-badge--constitution">Constitution</span></td>
+              <td data-label="Reference"><strong>Article II</strong></td>
+              <td data-label="Heading Title">Of the Ministry</td>
+              <td data-label="Provisions &amp; Entries">2 Sections (Section 1, Section 2)</td>
+              <td data-label="Actions">
+                <div class="cc-action-btns">
+                  <button class="cc-icon-btn btn-edit" title="Edit Article II" onclick="alert('Edit Article II');"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="cc-icon-btn cc-icon-btn--danger btn-delete" title="Delete Article II" onclick="if(confirm('Are you sure you want to delete Article II?')) this.closest('tr').remove();"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Type"><span class="cc-badge cc-badge--canon">Canons</span></td>
+              <td data-label="Reference"><strong>Title I</strong></td>
+              <td data-label="Heading Title">Organization &amp; Administration</td>
+              <td data-label="Provisions &amp; Entries">4 Canons (Canon 1, Canon 2, Canon 3, Canon 4)</td>
+              <td data-label="Actions">
+                <div class="cc-action-btns">
+                  <button class="cc-icon-btn btn-edit" title="Edit Title I" onclick="alert('Edit Title I');"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="cc-icon-btn cc-icon-btn--danger btn-delete" title="Delete Title I" onclick="if(confirm('Are you sure you want to delete Title I?')) this.closest('tr').remove();"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Type"><span class="cc-badge cc-badge--canon">Canons</span></td>
+              <td data-label="Reference"><strong>Title II</strong></td>
+              <td data-label="Heading Title">Worship &amp; Laity</td>
+              <td data-label="Provisions &amp; Entries">3 Canons (Canon 1, Canon 2, Canon 3)</td>
+              <td data-label="Actions">
+                <div class="cc-action-btns">
+                  <button class="cc-icon-btn btn-edit" title="Edit Title II" onclick="alert('Edit Title II');"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                  <button class="cc-icon-btn cc-icon-btn--danger btn-delete" title="Delete Title II" onclick="if(confirm('Are you sure you want to delete Title II?')) this.closest('tr').remove();"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="sidebar.js"></script>
+  <script>
+    var sectionCount = 1;
+    var canonCount = 1;
+
+    function onGovernanceTypeChange() {
+      var type = document.getElementById('canonType').value;
+      var constContainer = document.getElementById('constitutionContainer');
+      var canonsContainer = document.getElementById('canonsContainer');
+
+      if (type === 'Constitution') {
+        constContainer.style.display = 'block';
+        canonsContainer.style.display = 'none';
+      } else {
+        constContainer.style.display = 'none';
+        canonsContainer.style.display = 'block';
+      }
+    }
+
+    function onArticleSelectChange() {
+      var val = document.getElementById('articleSelect').value;
+      var customInput = document.getElementById('articleCustomInput');
+      if (val === 'custom') {
+        customInput.style.display = 'block';
+      } else {
+        customInput.style.display = 'none';
+      }
+    }
+
+    function onTitleSelectChange() {
+      var val = document.getElementById('titleSelect').value;
+      var customInput = document.getElementById('titleCustomInput');
+      if (val === 'custom') {
+        customInput.style.display = 'block';
+      } else {
+        customInput.style.display = 'none';
+      }
+    }
+
+    function addSectionEntry() {
+      sectionCount++;
+      var list = document.getElementById('sectionsList');
+      var div = document.createElement('div');
+      div.className = 'cc-entry-card';
+      div.innerHTML = 
+        '<div class="cc-entry-header">' +
+          '<span class="cc-entry-title">Section Entry #' + sectionCount + '</span>' +
+          '<button type="button" class="cc-remove-btn" onclick="removeEntry(this)" title="Remove Section">&times;</button>' +
+        '</div>' +
+        '<div class="cc-form-grid">' +
+          '<div class="cc-form-group">' +
+            '<label class="cc-label">Section Number / Label *</label>' +
+            '<input type="text" class="cc-input sec-number" placeholder="e.g. Section ' + sectionCount + '" value="Section ' + sectionCount + '">' +
+          '</div>' +
+          '<div class="cc-form-group">' +
+            '<label class="cc-label">Section Title / Heading</label>' +
+            '<input type="text" class="cc-input sec-title" placeholder="e.g. Provisions &amp; Rules">' +
+          '</div>' +
+          '<div class="cc-form-group cc-form-group--full">' +
+            '<label class="cc-label">Section Text / Message *</label>' +
+            '<textarea class="cc-textarea sec-body" placeholder="Enter constitutional text / message for this section..."></textarea>' +
+          '</div>' +
+        '</div>';
+      list.appendChild(div);
+    }
+
+    function addCanonEntry() {
+      canonCount++;
+      var list = document.getElementById('canonsList');
+      var div = document.createElement('div');
+      div.className = 'cc-entry-card';
+      div.innerHTML = 
+        '<div class="cc-entry-header">' +
+          '<span class="cc-entry-title">Canon Entry #' + canonCount + '</span>' +
+          '<button type="button" class="cc-remove-btn" onclick="removeEntry(this)" title="Remove Canon">&times;</button>' +
+        '</div>' +
+        '<div class="cc-form-grid">' +
+          '<div class="cc-form-group">' +
+            '<label class="cc-label">Canon Number / Label *</label>' +
+            '<input type="text" class="cc-input can-number" placeholder="e.g. Canon ' + canonCount + '" value="Canon ' + canonCount + '">' +
+          '</div>' +
+          '<div class="cc-form-group">' +
+            '<label class="cc-label">Canon Title / Heading</label>' +
+            '<input type="text" class="cc-input can-title" placeholder="e.g. Of Special Duties">' +
+          '</div>' +
+          '<div class="cc-form-group cc-form-group--full">' +
+            '<label class="cc-label">Canon Text / Message *</label>' +
+            '<textarea class="cc-textarea can-body" placeholder="Enter canonical text / message for this canon..."></textarea>' +
+          '</div>' +
+        '</div>';
+      list.appendChild(div);
+    }
+
+    function removeEntry(btn) {
+      var card = btn.closest('.cc-entry-card');
+      var container = card.parentElement;
+      if (container.children.length > 1) {
+        card.remove();
+      } else {
+        alert('You must keep at least one entry.');
+      }
+    }
+
+    function resetFormState() {
+      sectionCount = 1;
+      canonCount = 1;
+      document.getElementById('canonForm').reset();
+      onGovernanceTypeChange();
+      onArticleSelectChange();
+      onTitleSelectChange();
+    }
+
+    function handleSaveGovernance() {
+      var type = document.getElementById('canonType').value;
+      var tbody = document.getElementById('governanceTableBody');
+      var tr = document.createElement('tr');
+
+      if (type === 'Constitution') {
+        var artSel = document.getElementById('articleSelect').value;
+        var artRef = artSel === 'custom' ? (document.getElementById('articleCustomInput').value.trim() || 'Article Custom') : artSel;
+        var heading = document.getElementById('articleHeading').value.trim() || 'Untitled Article';
+        var secCards = document.querySelectorAll('#sectionsList .cc-entry-card');
+        var secTotal = secCards.length;
+
+        tr.innerHTML = '<td data-label="Type"><span class="cc-badge cc-badge--constitution">Constitution</span></td>' +
+          '<td data-label="Reference"><strong>' + escapeHtml(artRef) + '</strong></td>' +
+          '<td data-label="Heading Title">' + escapeHtml(heading) + '</td>' +
+          '<td data-label="Provisions &amp; Entries">' + secTotal + ' Section(s) added</td>' +
+          '<td data-label="Actions">' +
+            '<div class="cc-action-btns">' +
+              '<button class="cc-icon-btn btn-edit" title="Edit ' + escapeHtml(artRef) + '" onclick="alert(\'Edit ' + escapeHtml(artRef) + '\');"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>' +
+              '<button class="cc-icon-btn cc-icon-btn--danger btn-delete" title="Delete ' + escapeHtml(artRef) + '" onclick="if(confirm(\'Are you sure you want to delete ' + escapeHtml(artRef) + '?\')) this.closest(\'tr\').remove();"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>' +
+            '</div>' +
+          '</td>';
+        tbody.insertBefore(tr, tbody.firstChild);
+
+        alert('Constitution Article Saved Successfully!\n\nReference: ' + artRef + '\nHeading: ' + heading + '\nSections: ' + secTotal + ' section entry(ies) saved with text messages.');
+      } else {
+        var titleSel = document.getElementById('titleSelect').value;
+        var titleRef = titleSel === 'custom' ? (document.getElementById('titleCustomInput').value.trim() || 'Title Custom') : titleSel;
+        var heading = document.getElementById('titleHeading').value.trim() || 'Untitled Title';
+        var canCards = document.querySelectorAll('#canonsList .cc-entry-card');
+        var canTotal = canCards.length;
+
+        tr.innerHTML = '<td data-label="Type"><span class="cc-badge cc-badge--canon">Canons</span></td>' +
+          '<td data-label="Reference"><strong>' + escapeHtml(titleRef) + '</strong></td>' +
+          '<td data-label="Heading Title">' + escapeHtml(heading) + '</td>' +
+          '<td data-label="Provisions &amp; Entries">' + canTotal + ' Canon(s) added</td>' +
+          '<td data-label="Actions">' +
+            '<div class="cc-action-btns">' +
+              '<button class="cc-icon-btn btn-edit" title="Edit ' + escapeHtml(titleRef) + '" onclick="alert(\'Edit ' + escapeHtml(titleRef) + '\');"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>' +
+              '<button class="cc-icon-btn cc-icon-btn--danger btn-delete" title="Delete ' + escapeHtml(titleRef) + '" onclick="if(confirm(\'Are you sure you want to delete ' + escapeHtml(titleRef) + '?\')) this.closest(\'tr\').remove();"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>' +
+            '</div>' +
+          '</td>';
+        tbody.insertBefore(tr, tbody.firstChild);
+
+        alert('Canons Title Saved Successfully!\n\nReference: ' + titleRef + '\nHeading: ' + heading + '\nCanons: ' + canTotal + ' canon entry(ies) saved with text messages.');
+      }
+      resetFormState();
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, function(m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+      });
+    }
+  </script>
+</body>
+
+</html>

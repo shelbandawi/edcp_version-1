@@ -1,0 +1,578 @@
+/* =============================================================
+   Episcopal Diocese of Central Philippines — Admin Sidebar CSS
+   sidebar.css | Modern Floating Inset Card Group Sidebar
+   ============================================================= */
+
+:root {
+  /* EDCP Admin Brand Palette */
+  --sb-bg: #16060A;
+  --sb-card-bg: #230B11;
+  --sb-card-border: rgba(200, 151, 42, 0.15);
+  --sb-nav-hover: rgba(255, 255, 255, 0.08);
+  --sb-nav-active: #A6192E;
+  --sb-gold: #C8972A;
+  --sb-gold-light: #E5BA57;
+  
+  --sb-text-main: #FFFFFF;
+  --sb-text-muted: #A39699;
+  --sb-key-bg: rgba(255, 255, 255, 0.12);
+  --sb-key-text: #E5E0E2;
+
+  --sb-width: 320px;
+  --sb-width-collapsed: 88px;
+  --sb-radius-card: 18px;
+  --sb-radius-item: 10px;
+  --sb-transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0D0306;
+  color: var(--sb-text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* Sidebar Outer Container */
+.sb-sidebar {
+  width: var(--sb-width);
+  background: var(--sb-bg);
+  color: var(--sb-text-main);
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+  transition: width var(--sb-transition), padding var(--sb-transition);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  user-select: none;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.40);
+}
+
+/* Collapsed State Overrides */
+.sb-sidebar--collapsed {
+  width: var(--sb-width-collapsed);
+  padding: 20px 10px;
+}
+
+.sb-sidebar--collapsed .sb-brand-text,
+.sb-sidebar--collapsed .sb-group-title,
+.sb-sidebar--collapsed .sb-nav-label,
+.sb-sidebar--collapsed .sb-key-badge,
+.sb-sidebar--collapsed .sb-unread-badge,
+.sb-sidebar--collapsed .sb-user-info,
+.sb-sidebar--collapsed .sb-logout-label,
+.sb-sidebar--collapsed .sb-toggle-text {
+  display: none !important;
+}
+
+.sb-sidebar--collapsed .sb-brand-card {
+  padding: 12px 8px;
+  justify-content: center;
+}
+
+.sb-sidebar--collapsed .sb-group-card {
+  padding: 8px 4px;
+}
+
+.sb-sidebar--collapsed .sb-nav-item {
+  justify-content: center;
+  padding: 10px;
+}
+
+.sb-sidebar--collapsed .sb-user-card {
+  padding: 10px 4px;
+  justify-content: center;
+}
+
+.sb-sidebar--collapsed .sb-logout-btn {
+  padding: 10px;
+  justify-content: center;
+}
+
+.sb-sidebar--collapsed .sb-logout-left {
+  justify-content: center;
+}
+
+.sb-sidebar--collapsed .sb-toggle-btn {
+  padding: 10px;
+  justify-content: center;
+}
+
+/* Scrollable Navigation Container */
+.sb-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+  padding-right: 2px;
+}
+
+.sb-scroll-area::-webkit-scrollbar {
+  width: 4px;
+}
+.sb-scroll-area::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+/* Top Brand Card */
+.sb-brand-card {
+  background: var(--sb-card-bg);
+  border: 1px solid var(--sb-card-border);
+  border-radius: var(--sb-radius-card);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  transition: all var(--sb-transition);
+}
+
+.sb-brand-card:hover {
+  border-color: var(--sb-gold);
+  box-shadow: 0 4px 16px rgba(200, 151, 42, 0.18);
+}
+
+.sb-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sb-brand-seal {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.sb-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.sb-brand-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--sb-gold);
+  line-height: 1.1;
+}
+
+.sb-brand-domain {
+  font-size: 0.74rem;
+  color: var(--sb-text-muted);
+}
+
+/* Group Inset Cards */
+.sb-group-card {
+  background: var(--sb-card-bg);
+  border: 1px solid var(--sb-card-border);
+  border-radius: var(--sb-radius-card);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sb-group-title {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sb-text-muted);
+  padding: 4px 12px 8px;
+}
+
+/* Nav Link Item */
+.sb-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  border-radius: var(--sb-radius-item);
+  transition: all 0.18s ease;
+  position: relative;
+}
+
+.sb-nav-item:hover {
+  background: var(--sb-nav-hover);
+  color: var(--sb-text-main);
+  transform: translateX(2px);
+}
+
+.sb-nav-item--active {
+  background: var(--sb-nav-active) !important;
+  color: var(--sb-text-main) !important;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(166, 25, 46, 0.45);
+  transform: none !important;
+}
+
+.sb-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sb-nav-icon {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.sb-nav-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Right Badge Pills (Reference Feature) */
+.sb-key-badge {
+  font-size: 0.70rem;
+  font-weight: 700;
+  color: var(--sb-key-text);
+  background: var(--sb-key-bg);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: monospace;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.sb-nav-item--active .sb-key-badge {
+  background: rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+}
+
+.sb-unread-badge {
+  background: var(--sb-gold);
+  color: #16060A;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* Bottom Footer Section (Clean Stacked Vertical Layout) */
+.sb-footer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* 1. User Profile Card */
+.sb-user-card {
+  background: var(--sb-card-bg);
+  border: 1px solid var(--sb-card-border);
+  border-radius: var(--sb-radius-card);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.20s ease;
+}
+
+.sb-user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sb-nav-active);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.84rem;
+  border: 1.5px solid var(--sb-gold);
+  flex-shrink: 0;
+}
+
+.sb-user-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sb-user-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--sb-text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sb-user-role {
+  font-size: 0.70rem;
+  color: var(--sb-text-muted);
+}
+
+/* 1.5. Add New User Button */
+.sb-add-user-btn {
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--sb-gold);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: var(--sb-radius-card);
+  padding: 10px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.18s ease;
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.sb-add-user-btn:hover {
+  background: var(--sb-gold);
+  color: #16060A;
+  border-color: var(--sb-gold);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+}
+
+.sb-add-user-btn .sb-key-badge {
+  background: rgba(212, 175, 55, 0.25);
+  color: var(--sb-gold);
+}
+
+.sb-add-user-btn:hover .sb-key-badge {
+  background: rgba(0, 0, 0, 0.25);
+  color: #FFFFFF;
+}
+
+/* 2. Separate Dedicated Logout Button */
+.sb-logout-btn {
+  background: rgba(166, 25, 46, 0.16);
+  color: #FF7B88;
+  border: 1px solid rgba(166, 25, 46, 0.35);
+  border-radius: var(--sb-radius-card);
+  padding: 10px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.18s ease;
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.sb-logout-btn:hover {
+  background: var(--sb-nav-active);
+  color: #FFFFFF;
+  border-color: var(--sb-nav-active);
+  box-shadow: 0 4px 14px rgba(166, 25, 46, 0.40);
+}
+
+.sb-logout-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sb-logout-icon {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* 3. Collapse / Expand Toggle Button */
+.sb-toggle-btn {
+  background: transparent;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  color: var(--sb-text-muted);
+  border-radius: var(--sb-radius-card);
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  width: 100%;
+}
+
+.sb-toggle-btn:hover {
+  background: var(--sb-nav-hover);
+  color: #FFFFFF;
+  border-style: solid;
+}
+
+.sb-toggle-icon {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Mobile Top Header (Displayed on <= 1024px) */
+.sb-mobile-header {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: var(--sb-bg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 999;
+  padding: 0 16px;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.sb-mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.sb-mobile-seal {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.sb-mobile-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--sb-gold);
+}
+
+.sb-mobile-toggle {
+  background: var(--sb-card-bg);
+  border: 1px solid var(--sb-card-border);
+  color: var(--sb-gold);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.sb-mobile-toggle:hover,
+.sb-mobile-toggle:active {
+  background: var(--sb-nav-active);
+  color: #FFFFFF;
+}
+
+.sb-mobile-toggle svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+}
+
+/* Off-Canvas Backdrop Overlay */
+.sb-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(13, 3, 6, 0.70);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--sb-transition);
+}
+
+.sb-backdrop--active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =========================================================
+   Responsive Media Queries (Mobile & iPad Pro <= 1024px)
+========================================================= */
+@media (max-width: 1024px) {
+  .sb-mobile-header {
+    display: flex;
+  }
+
+  .sb-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: -340px; /* Off-canvas */
+    width: 300px !important;
+    z-index: 1001;
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.60);
+    transition: left var(--sb-transition);
+  }
+
+  .sb-sidebar.sb-sidebar--open {
+    left: 0;
+  }
+
+  .sb-toggle-btn {
+    display: none !important; /* Hide desktop collapse toggle on mobile drawer */
+  }
+}
+
+/* Ensure desktop sidebar always visible above 1024px */
+@media (min-width: 1025px) {
+  .sb-mobile-header {
+    display: none !important;
+  }
+
+  .sb-sidebar {
+    left: 0 !important;
+    width: var(--sb-width) !important;
+    transform: none !important;
+  }
+
+  .sb-sidebar--collapsed {
+    width: var(--sb-width-collapsed) !important;
+  }
+
+  .sb-backdrop {
+    display: none !important;
+  }
+}

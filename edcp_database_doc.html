@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EDCP Database Mapping & Architecture Documentation</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 15mm 15mm 15mm 15mm;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #2B0D14;
+      background: #FFFFFF;
+      margin: 0;
+      padding: 0;
+      font-size: 11pt;
+      line-height: 1.5;
+    }
+
+    /* Cover / Header Banner */
+    .header-banner {
+      background: linear-gradient(135deg, #2B0D14 0%, #4A121A 100%);
+      color: #FFFFFF;
+      padding: 24px 30px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      border-left: 8px solid #C8972A;
+      box-shadow: 0 4px 12px rgba(43, 13, 20, 0.1);
+    }
+    .header-banner h1 {
+      font-family: Georgia, serif;
+      font-size: 22pt;
+      margin: 0 0 6px 0;
+      color: #F7E9C8;
+      font-weight: 700;
+    }
+    .header-banner p {
+      margin: 0;
+      font-size: 10.5pt;
+      color: #E2D0B6;
+    }
+    .meta-badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 12px;
+    }
+    .badge {
+      background: rgba(200, 151, 42, 0.25);
+      color: #F7E9C8;
+      border: 1px solid rgba(200, 151, 42, 0.5);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Summary Box */
+    .summary-card {
+      background: #FAF7F2;
+      border: 1px solid #E6DBCB;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 25px;
+    }
+    .summary-card h2 {
+      font-size: 13pt;
+      margin: 0 0 8px 0;
+      color: #A6192E;
+      font-family: Georgia, serif;
+    }
+    .summary-card p {
+      margin: 0 0 8px 0;
+      font-size: 9.5pt;
+      color: #4A3A3D;
+    }
+
+    /* Section Headers */
+    .section-title {
+      font-family: Georgia, serif;
+      font-size: 15pt;
+      color: #A6192E;
+      border-bottom: 2px solid #A6192E;
+      padding-bottom: 4px;
+      margin-top: 28px;
+      margin-bottom: 12px;
+      page-break-after: avoid;
+    }
+    .table-sub {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: #665659;
+      margin-top: -6px;
+      margin-bottom: 10px;
+      page-break-after: avoid;
+    }
+
+    /* Data Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 9.5pt;
+      page-break-inside: auto;
+    }
+    tr {
+      page-break-inside: avoid;
+      page-break-after: auto;
+    }
+    th {
+      background: #2B0D14;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 9pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    td {
+      padding: 7px 12px;
+      border-bottom: 1px solid #EAE3D9;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background: #FDFBF7;
+    }
+    .code-span {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8.5pt;
+      background: #F1ECE4;
+      color: #8B1225;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .col-name {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-weight: 700;
+      color: #2B0D14;
+    }
+    .type-badge {
+      color: #6B4E1B;
+      font-size: 8.5pt;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 8.5pt;
+      color: #88777A;
+      border-top: 1px solid #E6DBCB;
+      padding-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Banner -->
+  <div class="header-banner">
+    <h1>Episcopal Diocese of Central Philippines</h1>
+    <p>Official Database Architecture & Admin Panel Field Mapping Documentation</p>
+    <div class="meta-badges">
+      <span class="badge">Database: edcp_database</span>
+      <span class="badge">Total Tables: 25</span>
+      <span class="badge">Status: Production Ready</span>
+      <span class="badge">Date: July 2026</span>
+    </div>
+  </div>
+
+  <!-- Summary Card -->
+  <div class="summary-card">
+    <h2>📌 Executive Database Summary</h2>
+    <p>This document details the architectural dictionary of <strong><code>edcp_database.sql</code></strong>, mapping every front-end input control from the 14 Admin Panel modules to its corresponding MySQL column.</p>
+    <p><strong>Clean Database Policy:</strong> Per configuration requirements, all sample data has been scrubbed from the SQL schema, leaving only the initial administrative accounts seeded in <code>admin_users</code>.</p>
+  </div>
+
+  <!-- Module 1 -->
+  <h3 class="section-title">1. User Accounts & Administrator Access</h3>
+  <div class="table-sub">Admin Pages: admin_users.html & admin_profile.html | Table: admin_users</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Admin Form Field</th>
+        <th style="width: 25%;">HTML Control ID</th>
+        <th style="width: 25%;">SQL Column Name</th>
+        <th style="width: 15%;">Data Type</th>
+        <th style="width: 10%;">Key</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Full Name</td>
+        <td><span class="code-span">fullName</span></td>
+        <td class="col-name">full_name</td>
+        <td><span class="type-badge">VARCHAR(100)</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>Username</td>
+        <td><span class="code-span">username</span></td>
+        <td class="col-name">username</td>
+        <td><span class="type-badge">VARCHAR(50)</span></td>
+        <td>UNIQUE</td>
+      </tr>
+      <tr>
+        <td>Email Address</td>
+        <td><span class="code-span">email</span></td>
+        <td class="col-name">email</td>
+        <td><span class="type-badge">VARCHAR(100)</span></td>
+        <td>UNIQUE</td>
+      </tr>
+      <tr>
+        <td>Access Role</td>
+        <td><span class="code-span">accessRole</span></td>
+        <td class="col-name">role</td>
+        <td><span class="type-badge">VARCHAR(50)</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>Password (Hashed)</td>
+        <td><span class="code-span">newPassword</span></td>
+        <td class="col-name">password_hash</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>Initial Password Note</td>
+        <td><span class="code-span">defaultPassword</span></td>
+        <td class="col-name">plain_password_reference</td>
+        <td><span class="type-badge">VARCHAR(100)</span></td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Module 2 -->
+  <h3 class="section-title">2. General Information & Branding</h3>
+  <div class="table-sub">Admin Page: admin_general_info.html | Table: diocese_info</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 30%;">Admin Form Field</th>
+        <th style="width: 30%;">HTML Control ID</th>
+        <th style="width: 25%;">SQL Column Name</th>
+        <th style="width: 15%;">Data Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Official Diocese Logo</td>
+        <td><span class="code-span">logoFileInput</span></td>
+        <td class="col-name">logo_url</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+      </tr>
+      <tr>
+        <td>Diocese Name</td>
+        <td><span class="code-span">dioceseName</span></td>
+        <td class="col-name">diocese_name</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+      </tr>
+      <tr>
+        <td>Office Address</td>
+        <td><span class="code-span">dioceseAddress</span></td>
+        <td class="col-name">address</td>
+        <td><span class="type-badge">TEXT</span></td>
+      </tr>
+      <tr>
+        <td>Telephone Number</td>
+        <td><span class="code-span">contactNumber</span></td>
+        <td class="col-name">contact_number</td>
+        <td><span class="type-badge">VARCHAR(100)</span></td>
+      </tr>
+      <tr>
+        <td>Official Email</td>
+        <td><span class="code-span">emailAddress</span></td>
+        <td class="col-name">email_address</td>
+        <td><span class="type-badge">VARCHAR(100)</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Module 3 -->
+  <h3 class="section-title">3. Bishop's Profile, Pastoral Letter & Milestones</h3>
+  <div class="table-sub">Admin Page: admin_bishop.html | Tables: bishop_profile, bishop_message, bishop_service_milestones</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 20%;">Section</th>
+        <th style="width: 25%;">Admin Form Field</th>
+        <th style="width: 25%;">HTML Control ID</th>
+        <th style="width: 20%;">SQL Column Name</th>
+        <th style="width: 10%;">Data Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Profile</td>
+        <td>Portrait Photo</td>
+        <td><span class="code-span">bpPhotoInput</span></td>
+        <td class="col-name">bishop_profile.picture_url</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Profile</td>
+        <td>Name of Bishop</td>
+        <td><span class="code-span">bpName</span></td>
+        <td class="col-name">bishop_profile.bishop_name</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Profile</td>
+        <td>Year of Ordination</td>
+        <td><span class="code-span">bpOrdinationYear</span></td>
+        <td class="col-name">bishop_profile.ordination_year</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Profile</td>
+        <td>Date of Installation</td>
+        <td><span class="code-span">bpInstallationDate</span></td>
+        <td class="col-name">bishop_profile.installation_date</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Profile</td>
+        <td>Office Number</td>
+        <td><span class="code-span">bpOfficeNumber</span></td>
+        <td class="col-name">bishop_profile.office_number</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Profile</td>
+        <td>Biography Narrative</td>
+        <td><span class="code-span">bpBio</span></td>
+        <td class="col-name">bishop_profile.biography_content</td>
+        <td><span class="type-badge">LONGTEXT</span></td>
+      </tr>
+      <tr>
+        <td>Pastoral Message</td>
+        <td>Salutation</td>
+        <td><span class="code-span">msgSalutation</span></td>
+        <td class="col-name">bishop_message.salutation</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Pastoral Message</td>
+        <td>Scripture Epigraph</td>
+        <td><span class="code-span">msgScripture</span></td>
+        <td class="col-name">bishop_message.scripture_quote</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Pastoral Message</td>
+        <td>Message Body</td>
+        <td><span class="code-span">msgBody</span></td>
+        <td class="col-name">bishop_message.message_body</td>
+        <td><span class="type-badge">LONGTEXT</span></td>
+      </tr>
+      <tr>
+        <td>Milestones</td>
+        <td>Year / Duration</td>
+        <td><span class="code-span">sfYear</span></td>
+        <td class="col-name">bishop_service_milestones.service_year</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Milestones</td>
+        <td>Title / Role</td>
+        <td><span class="code-span">sfTitle</span></td>
+        <td class="col-name">bishop_service_milestones.title</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Milestones</td>
+        <td>Description</td>
+        <td><span class="code-span">sfDesc</span></td>
+        <td class="col-name">bishop_service_milestones.description</td>
+        <td><span class="type-badge">TEXT</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Module 4 -->
+  <h3 class="section-title">4. Succession Line of Bishops</h3>
+  <div class="table-sub">Admin Page: admin_succession.html | Table: bishop_succession</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Admin Form Field</th>
+        <th style="width: 25%;">HTML Control ID</th>
+        <th style="width: 25%;">SQL Column Name</th>
+        <th style="width: 25%;">Data Type & Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bishop Official Photo</td>
+        <td><span class="code-span">bsPhotoInput</span></td>
+        <td class="col-name">picture_url</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+      </tr>
+      <tr>
+        <td>Name of Bishop</td>
+        <td><span class="code-span">bsName</span></td>
+        <td class="col-name">bishop_name</td>
+        <td><span class="type-badge">VARCHAR(150)</span></td>
+      </tr>
+      <tr>
+        <td>Installation Date</td>
+        <td><span class="code-span">bsInstallationDate</span></td>
+        <td class="col-name">installation_date</td>
+        <td><span class="type-badge">VARCHAR(100)</span></td>
+      </tr>
+      <tr>
+        <td>Year Start</td>
+        <td><span class="code-span">bsYearStart</span></td>
+        <td class="col-name">year_start</td>
+        <td><span class="type-badge">INT UNSIGNED</span></td>
+      </tr>
+      <tr>
+        <td>Year End</td>
+        <td><span class="code-span">bsYearEnd</span></td>
+        <td class="col-name">year_end</td>
+        <td><span class="type-badge">VARCHAR(50)</span> (Year or 'Current')</td>
+      </tr>
+      <tr>
+        <td>Years in Service</td>
+        <td><span class="code-span">bsDuration</span></td>
+        <td class="col-name">years_in_service</td>
+        <td><span class="type-badge">VARCHAR(50)</span> (Auto computed)</td>
+      </tr>
+      <tr>
+        <td>Historical Description</td>
+        <td><span class="code-span">bsDesc</span></td>
+        <td class="col-name">biography</td>
+        <td><span class="type-badge">TEXT</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Module 5 -->
+  <h3 class="section-title">5. Diocesan History & Timeline</h3>
+  <div class="table-sub">Admin Page: admin_history.html | Tables: diocesan_history & history_milestones</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 20%;">Section</th>
+        <th style="width: 25%;">Admin Form Field</th>
+        <th style="width: 25%;">HTML Control ID</th>
+        <th style="width: 20%;">SQL Column Name</th>
+        <th style="width: 10%;">Data Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Main History</td>
+        <td>Headline Title</td>
+        <td><span class="code-span">historyHeadline</span></td>
+        <td class="col-name">diocesan_history.title</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Main History</td>
+        <td>Paragraphs 1-3</td>
+        <td><span class="code-span">historyParagraph1-3</span></td>
+        <td class="col-name">diocesan_history.body_content</td>
+        <td><span class="type-badge">LONGTEXT</span></td>
+      </tr>
+      <tr>
+        <td>Milestones</td>
+        <td>Milestone Year</td>
+        <td><span class="code-span">msYear</span></td>
+        <td class="col-name">history_milestones.milestone_year</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Milestones</td>
+        <td>Milestone Heading</td>
+        <td><span class="code-span">msTitle</span></td>
+        <td class="col-name">history_milestones.title</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Milestones</td>
+        <td>Narrative Description</td>
+        <td><span class="code-span">msDesc</span></td>
+        <td class="col-name">history_milestones.description</td>
+        <td><span class="type-badge">TEXT</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Module 6 -->
+  <h3 class="section-title">6. Vision & Mission</h3>
+  <div class="table-sub">Admin Page: admin_vision_mission.html | Table: vision_mission</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Admin Form Field</th>
+        <th style="width: 25%;">HTML Control ID</th>
+        <th style="width: 25%;">SQL Column Name</th>
+        <th style="width: 25%;">Data Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Vision Headline</td>
+        <td><span class="code-span">visionHeadline</span></td>
+        <td class="col-name">vision_headline</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+      </tr>
+      <tr>
+        <td>Vision Elaboration</td>
+        <td><span class="code-span">visionElaboration</span></td>
+        <td class="col-name">vision_elaboration</td>
+        <td><span class="type-badge">TEXT</span></td>
+      </tr>
+      <tr>
+        <td>Mission Headline</td>
+        <td><span class="code-span">missionHeadingText</span></td>
+        <td class="col-name">mission_headline</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+      </tr>
+      <tr>
+        <td>Mission Body Text</td>
+        <td><span class="code-span">missionBodyText</span></td>
+        <td class="col-name">mission_body</td>
+        <td><span class="type-badge">TEXT</span></td>
+      </tr>
+      <tr>
+        <td>Scripture Quote</td>
+        <td><span class="code-span">scriptureText</span></td>
+        <td class="col-name">scripture_quote</td>
+        <td><span class="type-badge">VARCHAR(500)</span></td>
+      </tr>
+      <tr>
+        <td>Bible Reference</td>
+        <td><span class="code-span">scriptureReference</span></td>
+        <td class="col-name">scripture_reference</td>
+        <td><span class="type-badge">VARCHAR(100)</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Module 7 -->
+  <h3 class="section-title">7. Churches & Worship Schedules</h3>
+  <div class="table-sub">Admin Page: admin_churches.html | Tables: churches & church_worship_schedules</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 20%;">Section</th>
+        <th style="width: 25%;">Admin Form Field</th>
+        <th style="width: 25%;">HTML Control ID</th>
+        <th style="width: 20%;">SQL Column Name</th>
+        <th style="width: 10%;">Data Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Church Info</td>
+        <td>Building Photo</td>
+        <td><span class="code-span">chPhotoInput</span></td>
+        <td class="col-name">churches.picture_url</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Church Info</td>
+        <td>Church Name</td>
+        <td><span class="code-span">chName</span></td>
+        <td class="col-name">churches.church_name</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Church Info</td>
+        <td>Category Dropdown</td>
+        <td><span class="code-span">chCategory</span></td>
+        <td class="col-name">churches.category</td>
+        <td><span class="type-badge">ENUM</span></td>
+      </tr>
+      <tr>
+        <td>Church Info</td>
+        <td>Street & Building No.</td>
+        <td><span class="code-span">chStreet</span></td>
+        <td class="col-name">churches.street</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Church Info</td>
+        <td>City / Municipality</td>
+        <td><span class="code-span">chCity</span></td>
+        <td class="col-name">churches.city</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Church Info</td>
+        <td>Province</td>
+        <td><span class="code-span">chProvince</span></td>
+        <td class="col-name">churches.province</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Church Info</td>
+        <td>Postal Code</td>
+        <td><span class="code-span">chPostal</span></td>
+        <td class="col-name">churches.postal_code</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Church Info</td>
+        <td>Contact Number</td>
+        <td><span class="code-span">chContact</span></td>
+        <td class="col-name">churches.contact_number</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Church Info</td>
+        <td>Email Address</td>
+        <td><span class="code-span">chEmail</span></td>
+        <td class="col-name">churches.email</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Church Info</td>
+        <td>Parish Priest</td>
+        <td><span class="code-span">chPriest</span></td>
+        <td class="col-name">churches.parish_priest</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Church Info</td>
+        <td>Brief Description</td>
+        <td><span class="code-span">chDescription</span></td>
+        <td class="col-name">churches.description</td>
+        <td><span class="type-badge">TEXT</span></td>
+      </tr>
+      <tr>
+        <td>Weekly Worship</td>
+        <td>Day of Week</td>
+        <td><span class="code-span">.ws-day</span></td>
+        <td class="col-name">church_worship_schedules.day_of_week</td>
+        <td><span class="type-badge">ENUM</span></td>
+      </tr>
+      <tr>
+        <td>Weekly Worship</td>
+        <td>Start Time</td>
+        <td><span class="code-span">.ws-start</span></td>
+        <td class="col-name">church_worship_schedules.start_time</td>
+        <td><span class="type-badge">TIME</span></td>
+      </tr>
+      <tr>
+        <td>Weekly Worship</td>
+        <td>Finish Time</td>
+        <td><span class="code-span">.ws-finish</span></td>
+        <td class="col-name">church_worship_schedules.finish_time</td>
+        <td><span class="type-badge">TIME</span></td>
+      </tr>
+      <tr>
+        <td>Weekly Worship</td>
+        <td>Service Title & Details</td>
+        <td><span class="code-span">.ws-service-title</span></td>
+        <td class="col-name">church_worship_schedules.service_title</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Module 8 -->
+  <h3 class="section-title">8. Ministries & Programs</h3>
+  <div class="table-sub">Admin Page: admin_ministries.html | Table: ministries</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Admin Form Field</th>
+        <th style="width: 25%;">HTML Control ID</th>
+        <th style="width: 25%;">SQL Column Name</th>
+        <th style="width: 25%;">Data Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Module Category</td>
+        <td><span class="code-span">entryCategory</span></td>
+        <td class="col-name">category</td>
+        <td><span class="type-badge">ENUM('organizations','schools','hospitals')</span></td>
+      </tr>
+      <tr>
+        <td>Sub-category / Tag</td>
+        <td><span class="code-span">entryTag</span></td>
+        <td class="col-name">tag</td>
+        <td><span class="type-badge">VARCHAR(100)</span></td>
+      </tr>
+      <tr>
+        <td>Name / Title</td>
+        <td><span class="code-span">entryName</span></td>
+        <td class="col-name">name</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+      </tr>
+      <tr>
+        <td>Description</td>
+        <td><span class="code-span">entryDesc</span></td>
+        <td class="col-name">description</td>
+        <td><span class="type-badge">TEXT</span></td>
+      </tr>
+      <tr>
+        <td>Address / Location</td>
+        <td><span class="code-span">entryAddress</span></td>
+        <td class="col-name">address</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+      </tr>
+      <tr>
+        <td>Contact Phone</td>
+        <td><span class="code-span">entryPhone</span></td>
+        <td class="col-name">phone</td>
+        <td><span class="type-badge">VARCHAR(100)</span></td>
+      </tr>
+      <tr>
+        <td>Contact Email</td>
+        <td><span class="code-span">entryEmail</span></td>
+        <td class="col-name">email</td>
+        <td><span class="type-badge">VARCHAR(100)</span></td>
+      </tr>
+      <tr>
+        <td>Website Link URL</td>
+        <td><span class="code-span">entryWebsite</span></td>
+        <td class="col-name">website_url</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Module 9 -->
+  <h3 class="section-title">9. News & Pastoral Statements</h3>
+  <div class="table-sub">Admin Page: admin_news.html | Table: news_articles</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Admin Form Field</th>
+        <th style="width: 25%;">HTML Control ID</th>
+        <th style="width: 25%;">SQL Column Name</th>
+        <th style="width: 25%;">Data Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Cover Feature Image</td>
+        <td><span class="code-span">nwPhotoInput</span></td>
+        <td class="col-name">picture_url</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+      </tr>
+      <tr>
+        <td>Article Title</td>
+        <td><span class="code-span">nwTitle</span></td>
+        <td class="col-name">title</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+      </tr>
+      <tr>
+        <td>Category Tag</td>
+        <td><span class="code-span">nwCategory</span></td>
+        <td class="col-name">category</td>
+        <td><span class="type-badge">VARCHAR(100)</span></td>
+      </tr>
+      <tr>
+        <td>Publication Date</td>
+        <td><span class="code-span">nwDate</span></td>
+        <td class="col-name">publication_date</td>
+        <td><span class="type-badge">DATE</span></td>
+      </tr>
+      <tr>
+        <td>News Body Content</td>
+        <td><span class="code-span">nwContent</span></td>
+        <td class="col-name">news_content</td>
+        <td><span class="type-badge">LONGTEXT</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Module 10 -->
+  <h3 class="section-title">10. Diocesan Events Calendar</h3>
+  <div class="table-sub">Admin Page: admin_events.html | Table: events</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Admin Form Field</th>
+        <th style="width: 25%;">HTML Control ID</th>
+        <th style="width: 25%;">SQL Column Name</th>
+        <th style="width: 25%;">Data Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Cover Banner Photo</td>
+        <td><span class="code-span">evPhotoInput</span></td>
+        <td class="col-name">picture_url</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+      </tr>
+      <tr>
+        <td>Event Name</td>
+        <td><span class="code-span">evName</span></td>
+        <td class="col-name">event_name</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+      </tr>
+      <tr>
+        <td>Category</td>
+        <td><span class="code-span">evCategory</span></td>
+        <td class="col-name">category</td>
+        <td><span class="type-badge">VARCHAR(100)</span></td>
+      </tr>
+      <tr>
+        <td>Event Date</td>
+        <td><span class="code-span">evDate</span></td>
+        <td class="col-name">event_date</td>
+        <td><span class="type-badge">DATE</span></td>
+      </tr>
+      <tr>
+        <td>Start Time (Hr/Min/AMPM)</td>
+        <td><span class="code-span">evStartHour, evStartMin</span></td>
+        <td class="col-name">start_time_hour, minute, ampm</td>
+        <td><span class="type-badge">INT, INT, ENUM</span></td>
+      </tr>
+      <tr>
+        <td>End Time (Hr/Min/AMPM)</td>
+        <td><span class="code-span">evEndHour, evEndMin</span></td>
+        <td class="col-name">end_time_hour, minute, ampm</td>
+        <td><span class="type-badge">INT, INT, ENUM</span></td>
+      </tr>
+      <tr>
+        <td>Venue / Location</td>
+        <td><span class="code-span">evWhere</span></td>
+        <td class="col-name">venue_location</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+      </tr>
+      <tr>
+        <td>Organizer</td>
+        <td><span class="code-span">evOrganizer</span></td>
+        <td class="col-name">organizer</td>
+        <td><span class="type-badge">VARCHAR(150)</span></td>
+      </tr>
+      <tr>
+        <td>Description & Details</td>
+        <td><span class="code-span">evDesc</span></td>
+        <td class="col-name">description</td>
+        <td><span class="type-badge">TEXT</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Module 11 -->
+  <h3 class="section-title">11. Photo Gallery & Event Albums</h3>
+  <div class="table-sub">Admin Page: admin_gallery.html | Tables: photo_albums & album_photos</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 20%;">Section</th>
+        <th style="width: 25%;">Admin Form Field</th>
+        <th style="width: 25%;">HTML Control ID</th>
+        <th style="width: 20%;">SQL Column Name</th>
+        <th style="width: 10%;">Data Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Album Cover</td>
+        <td>Cover Thumbnail</td>
+        <td><span class="code-span">agPhotoInput (1st file)</span></td>
+        <td class="col-name">photo_albums.cover_image_url</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Album Details</td>
+        <td>Album Title</td>
+        <td><span class="code-span">agTitle</span></td>
+        <td class="col-name">photo_albums.album_title</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Album Details</td>
+        <td>Category</td>
+        <td><span class="code-span">agCategory</span></td>
+        <td class="col-name">photo_albums.category</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Album Details</td>
+        <td>Event Date</td>
+        <td><span class="code-span">agDate</span></td>
+        <td class="col-name">photo_albums.event_date</td>
+        <td><span class="type-badge">DATE</span></td>
+      </tr>
+      <tr>
+        <td>Album Details</td>
+        <td>Location</td>
+        <td><span class="code-span">agLocation</span></td>
+        <td class="col-name">photo_albums.location</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Batch Photos</td>
+        <td>Uploaded Photos Array</td>
+        <td><span class="code-span">agPhotoInput (multiple)</span></td>
+        <td class="col-name">album_photos.photo_url</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Module 12 -->
+  <h3 class="section-title">12. ECP Constitution & Canons</h3>
+  <div class="table-sub">Admin Page: admin_constitution_canons.html | Tables: constitution_meta & constitution_canons</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 20%;">Section</th>
+        <th style="width: 25%;">Admin Form Field</th>
+        <th style="width: 25%;">HTML Control ID</th>
+        <th style="width: 20%;">SQL Column Name</th>
+        <th style="width: 10%;">Data Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Downloads Meta</td>
+        <td>Latest Revision Info</td>
+        <td><span class="code-span">synodRevision</span></td>
+        <td class="col-name">constitution_meta.latest_revision_info</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Downloads Meta</td>
+        <td>Original Enactment Year</td>
+        <td><span class="code-span">originalEnactment</span></td>
+        <td class="col-name">constitution_meta.original_enactment_year</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Downloads Meta</td>
+        <td>Official PDF Upload</td>
+        <td>PDF file input</td>
+        <td class="col-name">constitution_meta.pdf_file_url</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Downloads Meta</td>
+        <td>Plain Text Document</td>
+        <td>TXT file input</td>
+        <td class="col-name">constitution_meta.txt_file_url</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Canonical Text</td>
+        <td>Article / Title Number</td>
+        <td>Text input</td>
+        <td class="col-name">constitution_canons.article_or_title_number</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Canonical Text</td>
+        <td>Heading Title</td>
+        <td>Text input</td>
+        <td class="col-name">constitution_canons.title</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Canonical Text</td>
+        <td>Section Number</td>
+        <td>Text input</td>
+        <td class="col-name">constitution_canons.section_number</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Canonical Text</td>
+        <td>Article / Canon Body</td>
+        <td>Textarea</td>
+        <td class="col-name">constitution_canons.content</td>
+        <td><span class="type-badge">LONGTEXT</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Module 13 -->
+  <h3 class="section-title">13. Catechism & Outline of Faith</h3>
+  <div class="table-sub">Admin Page: admin_catechism.html | Tables: catechism_meta, catechism_topics, catechism_qa & catechism_scriptures</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 20%;">Section</th>
+        <th style="width: 25%;">Admin Form Field</th>
+        <th style="width: 25%;">HTML Control ID</th>
+        <th style="width: 20%;">SQL Column Name</th>
+        <th style="width: 10%;">Data Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Teaching Meta</td>
+        <td>Source Doc Reference</td>
+        <td><span class="code-span">sourceDoc</span></td>
+        <td class="col-name">catechism_meta.source_doc_reference</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Teaching Meta</td>
+        <td>Structure Overview</td>
+        <td><span class="code-span">topicStructure</span></td>
+        <td class="col-name">catechism_meta.structure_overview</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Teaching Meta</td>
+        <td>PDF Download File</td>
+        <td>PDF file input</td>
+        <td class="col-name">catechism_meta.pdf_file_url</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Teaching Meta</td>
+        <td>TXT Download File</td>
+        <td>TXT file input</td>
+        <td class="col-name">catechism_meta.txt_file_url</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Topic Info</td>
+        <td>Topic Number / Code</td>
+        <td><span class="code-span">topicSelect</span></td>
+        <td class="col-name">catechism_topics.topic_code</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Topic Info</td>
+        <td>Topic Title</td>
+        <td><span class="code-span">topicTitle</span></td>
+        <td class="col-name">catechism_topics.topic_title</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Q&A Entry</td>
+        <td>Sequence Code (e.g. Q1)</td>
+        <td><span class="code-span">.qa-seq</span></td>
+        <td class="col-name">catechism_qa.sequence_code</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Q&A Entry</td>
+        <td>Question (Q.)</td>
+        <td><span class="code-span">.qa-question</span></td>
+        <td class="col-name">catechism_qa.question</td>
+        <td><span class="type-badge">TEXT</span></td>
+      </tr>
+      <tr>
+        <td>Q&A Entry</td>
+        <td>Answer (A.)</td>
+        <td><span class="code-span">.qa-answer</span></td>
+        <td class="col-name">catechism_qa.answer</td>
+        <td><span class="type-badge">LONGTEXT</span></td>
+      </tr>
+      <tr>
+        <td>Scripture Passage</td>
+        <td>Citation Reference</td>
+        <td><span class="code-span">.sc-citation</span></td>
+        <td class="col-name">catechism_scriptures.citation</td>
+        <td><span class="type-badge">VARCHAR</span></td>
+      </tr>
+      <tr>
+        <td>Scripture Passage</td>
+        <td>Explanation / Context</td>
+        <td><span class="code-span">.sc-explanation</span></td>
+        <td class="col-name">catechism_scriptures.explanation</td>
+        <td><span class="type-badge">TEXT</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Module 14 -->
+  <h3 class="section-title">14. Contact Us Inbox Messages</h3>
+  <div class="table-sub">Public Page: contact.html & Admin Inbox: admin_messages.html | Table: messages_inquiries</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Public Form Field</th>
+        <th style="width: 25%;">Admin Reader Control</th>
+        <th style="width: 25%;">SQL Column Name</th>
+        <th style="width: 25%;">Data Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sender Full Name</td>
+        <td><span class="code-span">senderName</span></td>
+        <td class="col-name">sender_name</td>
+        <td><span class="type-badge">VARCHAR(150)</span></td>
+      </tr>
+      <tr>
+        <td>Sender Email</td>
+        <td><span class="code-span">senderEmail</span></td>
+        <td class="col-name">sender_email</td>
+        <td><span class="type-badge">VARCHAR(100)</span></td>
+      </tr>
+      <tr>
+        <td>Sender Phone</td>
+        <td><span class="code-span">senderPhone</span></td>
+        <td class="col-name">sender_phone</td>
+        <td><span class="type-badge">VARCHAR(50)</span></td>
+      </tr>
+      <tr>
+        <td>Inquiry Category</td>
+        <td><span class="code-span">senderCategory</span></td>
+        <td class="col-name">category</td>
+        <td><span class="type-badge">VARCHAR(100)</span></td>
+      </tr>
+      <tr>
+        <td>Subject Header</td>
+        <td><span class="code-span">readerSubject</span></td>
+        <td class="col-name">subject</td>
+        <td><span class="type-badge">VARCHAR(255)</span></td>
+      </tr>
+      <tr>
+        <td>Message Body</td>
+        <td><span class="code-span">messageBodyText</span></td>
+        <td class="col-name">message_body</td>
+        <td><span class="type-badge">LONGTEXT</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="doc-footer">
+    © 2026 Episcopal Diocese of Central Philippines. All Rights Reserved. Generated by Antigravity AI Assistant.
+  </div>
+
+</body>
+</html>

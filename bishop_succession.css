@@ -1,0 +1,1122 @@
+/* =============================================================
+   Episcopal Diocese of Central Philippines — Succession of Bishops
+   bishop_succession.css  |  Crimson · Gold · Cream design system
+   ============================================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --bs-red:         #A6192E;
+  --bs-red-dark:    #7A1220;
+  --bs-red-tint:    #FBEEEF;
+  --bs-gold:        #C8972A;
+  --bs-gold-light:  #F5E8C8;
+  --bs-gold-dim:    rgba(200,151,42,0.18);
+  --bs-ink:         #1A0F0F;
+  --bs-ink-muted:   #5C4040;
+  --bs-cream:       #FAF8F5;
+  --bs-white:       #FFFFFF;
+  --bs-dark-bg:     #2B0D14;
+  --bs-dark-mid:    #3E0A11;
+
+  --bs-font-serif:  'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --bs-font-sans:   'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --bs-nav-h:       78px;
+  --bs-radius-sm:   6px;
+  --bs-radius-md:   12px;
+  --bs-radius-lg:   20px;
+  --bs-max-w:       1280px;
+  --bs-section-pad: 88px;
+
+  --bs-ease:        cubic-bezier(0.4, 0, 0.2, 1);
+  --bs-shadow-card: 0 4px 20px rgba(26, 15, 15, 0.09);
+  --bs-shadow-lift: 0 14px 40px rgba(26, 15, 15, 0.17);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--bs-font-sans);
+  background: var(--bs-cream);
+  color: var(--bs-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Shared label */
+.bs-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bs-red);
+  margin: 0 0 10px;
+}
+.bs-label--light { color: rgba(255,255,255,0.60); }
+.bs-label--gold  { color: var(--bs-gold); }
+
+.bs-heading {
+  font-family: var(--bs-font-serif);
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--bs-ink);
+  margin: 0;
+}
+
+/* Navbar active link */
+.ecp-dropdown__link--active {
+  color: var(--bs-red) !important;
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------
+   PAGE HERO
+------------------------------------------------------- */
+
+.bs-hero {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.bs-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 30%;
+  transform-origin: center;
+  transition: transform 12s ease-out;
+}
+
+.bs-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    165deg,
+    rgba(26, 5, 10, 0.82) 0%,
+    rgba(43, 13, 20, 0.68) 50%,
+    rgba(43, 13, 20, 0.50) 100%
+  );
+}
+
+.bs-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--bs-max-w);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px 52px;
+}
+
+/* Breadcrumb */
+.bs-breadcrumb ol {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bs-breadcrumb li {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.50);
+}
+
+.bs-breadcrumb a {
+  color: rgba(255,255,255,0.62);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.bs-breadcrumb a:hover { color: var(--bs-white); }
+
+.bs-breadcrumb [aria-current="page"] {
+  color: var(--bs-gold);
+  font-weight: 500;
+}
+
+.bs-hero__eyebrow {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bs-gold);
+  margin-bottom: 12px;
+}
+
+.bs-hero__title {
+  font-family: var(--bs-font-serif);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 600;
+  color: var(--bs-white);
+  margin: 0 0 16px;
+  line-height: 1.1;
+}
+
+.bs-hero__subtitle {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.70);
+  margin: 0 0 36px;
+  max-width: 58ch;
+  line-height: 1.65;
+}
+
+/* Stats bar */
+.bs-hero__stats {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--bs-radius-md);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 20px 32px;
+  width: fit-content;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.bs-hero__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.bs-hero__stat:first-child { padding-left: 0; }
+.bs-hero__stat:last-child  { padding-right: 0; }
+
+.bs-hero__stat-num {
+  font-family: var(--bs-font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--bs-gold);
+  line-height: 1;
+}
+
+.bs-hero__stat-lbl {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.60);
+  white-space: nowrap;
+}
+
+.bs-hero__stat-divider {
+  width: 1px;
+  height: 40px;
+  background: rgba(255,255,255,0.18);
+  flex-shrink: 0;
+}
+
+/* -------------------------------------------------------
+   INTRO BLURB
+------------------------------------------------------- */
+
+.bs-intro {
+  background: var(--bs-white);
+  border-bottom: 1px solid rgba(166,25,46,0.10);
+}
+
+.bs-intro__inner {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.bs-intro__cross {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 18px;
+}
+
+.bs-intro__cross-v,
+.bs-intro__cross-h {
+  position: absolute;
+  background: var(--bs-red);
+  border-radius: 2px;
+}
+
+.bs-intro__cross-v {
+  width: 3px;
+  height: 100%;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.bs-intro__cross-h {
+  width: 100%;
+  height: 3px;
+  top: 35%;
+  left: 0;
+}
+
+.bs-intro__text {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--bs-ink-muted);
+  margin: 0;
+  text-align: justify;
+}
+
+/* -------------------------------------------------------
+   CURRENT BISHOP (FEATURED)
+------------------------------------------------------- */
+
+.bs-current {
+  background: linear-gradient(150deg, var(--bs-dark-bg) 0%, var(--bs-dark-mid) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle decorative ring */
+.bs-current::before {
+  content: '';
+  position: absolute;
+  right: -200px;
+  top: -200px;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,151,42,0.08);
+  pointer-events: none;
+}
+
+.bs-current::after {
+  content: '';
+  position: absolute;
+  right: -80px;
+  top: -80px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,151,42,0.06);
+  pointer-events: none;
+}
+
+.bs-current__inner {
+  max-width: var(--bs-max-w);
+  margin: 0 auto;
+  padding: var(--bs-section-pad) 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* "LIVE" badge row */
+.bs-current__badge-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.bs-current__live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4CAF50;
+  box-shadow: 0 0 0 3px rgba(76,175,80,0.20);
+  animation: live-pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes live-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(76,175,80,0.20); }
+  50%       { box-shadow: 0 0 0 7px rgba(76,175,80,0.08); }
+}
+
+.bs-current__badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bs-gold);
+  background: var(--bs-gold-dim);
+  border: 1px solid rgba(200,151,42,0.30);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+/* Layout */
+.bs-current__layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+/* Photo */
+.bs-current__photo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.bs-current__photo-frame {
+  position: relative;
+  width: 300px;
+  height: 380px;
+  border-radius: var(--bs-radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.45);
+}
+
+.bs-current__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.5s var(--bs-ease);
+}
+
+.bs-current__photo-frame:hover .bs-current__photo {
+  transform: scale(1.04);
+}
+
+.bs-current__photo-border {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--bs-radius-lg);
+  border: 2px solid rgba(200,151,42,0.45);
+  pointer-events: none;
+}
+
+/* Roman numeral ordinal badge over photo */
+.bs-current__ordinal {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  font-family: var(--bs-font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--bs-white);
+  background: var(--bs-red);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(166,25,46,0.50);
+  border: 2px solid rgba(255,255,255,0.20);
+  line-height: 1;
+}
+
+/* Details */
+.bs-current__name {
+  font-family: var(--bs-font-serif);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 600;
+  color: var(--bs-white);
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+
+.bs-current__title {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.65);
+  margin: 0 0 28px;
+  font-style: italic;
+}
+
+.bs-current__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+  padding: 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--bs-radius-md);
+  width: fit-content;
+  min-width: 320px;
+}
+
+.bs-current__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.75);
+}
+
+.bs-current__meta-item svg {
+  width: 15px;
+  height: 15px;
+  stroke: var(--bs-gold);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.bs-current__meta-item strong {
+  color: rgba(255,255,255,0.90);
+  margin-right: 2px;
+}
+
+.bs-current__desc {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: rgba(255,255,255,0.65);
+  margin: 0 0 32px;
+  max-width: 60ch;
+  text-align: justify;
+}
+
+.bs-current__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background: var(--bs-red);
+  color: var(--bs-white);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 999px;
+  transition: background 0.18s var(--bs-ease), transform 0.18s, box-shadow 0.18s;
+  box-shadow: 0 4px 18px rgba(166,25,46,0.35);
+}
+
+.bs-current__link svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bs-current__link:hover, .bs-current__link:focus-visible {
+  background: var(--bs-red-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(166,25,46,0.45);
+}
+
+/* -------------------------------------------------------
+   PREDECESSORS GRID
+------------------------------------------------------- */
+
+.bs-predecessors {
+  background: var(--bs-cream);
+}
+
+.bs-predecessors__inner {
+  max-width: var(--bs-max-w);
+  margin: 0 auto;
+  padding: var(--bs-section-pad) 24px;
+}
+
+.bs-predecessors__header {
+  margin-bottom: 36px;
+}
+
+.bs-predecessors__sub {
+  font-size: 0.92rem;
+  color: var(--bs-ink-muted);
+  margin: 10px 0 0;
+}
+
+/* Decorative horizontal rule with cross */
+.bs-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.bs-rule__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(166,25,46,0.20), transparent);
+}
+
+.bs-rule__cross {
+  width: 20px;
+  height: 20px;
+  stroke: var(--bs-red);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  flex-shrink: 0;
+  opacity: 0.60;
+}
+
+/* Cards grid — 3 per row */
+.bs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* -------------------------------------------------------
+   BISHOP CARD
+------------------------------------------------------- */
+
+.bs-card {
+  background: var(--bs-white);
+  border: 1px solid rgba(166,25,46,0.10);
+  border-radius: var(--bs-radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--bs-shadow-card);
+  transition: transform 0.25s var(--bs-ease), box-shadow 0.25s var(--bs-ease), border-color 0.25s;
+  position: relative;
+}
+
+.bs-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--bs-shadow-lift);
+  border-color: rgba(166,25,46,0.22);
+}
+
+/* Ordinal (Roman numeral) display */
+.bs-card__ordinal-wrap {
+  background: linear-gradient(135deg, var(--bs-dark-bg) 0%, var(--bs-dark-mid) 100%);
+  padding: 28px 24px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Large watermark cross in background */
+.bs-card__ordinal-wrap::before {
+  content: '✝';
+  position: absolute;
+  right: -10px;
+  bottom: -20px;
+  font-size: 6rem;
+  color: rgba(255,255,255,0.04);
+  pointer-events: none;
+  line-height: 1;
+  font-family: serif;
+}
+
+.bs-card__roman {
+  font-family: var(--bs-font-serif);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--bs-gold);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 12px rgba(200,151,42,0.30);
+}
+
+/* Card body */
+.bs-card__body {
+  padding: 22px 22px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bs-card__ordinal-label {
+  font-size: 0.70rem;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--bs-red);
+}
+
+.bs-card__name {
+  font-family: var(--bs-font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--bs-ink);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.bs-card__years {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--bs-ink-muted);
+}
+
+.bs-card__years svg {
+  width: 13px;
+  height: 13px;
+  stroke: var(--bs-red);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.bs-card__desc {
+  font-size: 0.88rem;
+  line-height: 1.72;
+  color: var(--bs-ink-muted);
+  margin: 4px 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: justify;
+}
+
+/* Card footer */
+.bs-card__footer {
+  padding: 12px 22px 16px;
+  border-top: 1px solid rgba(166,25,46,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bs-card__tenure {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--bs-ink-muted);
+  text-transform: uppercase;
+}
+
+.bs-card__read-more {
+  font-size: 0.80rem;
+  font-weight: 600;
+  color: var(--bs-red);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.18s, transform 0.18s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bs-card__read-more:hover {
+  color: var(--bs-red-dark);
+  text-decoration: underline;
+  transform: translateX(2px);
+}
+
+/* Founder card special styling */
+.bs-card--founder {
+  border-color: rgba(200,151,42,0.35);
+}
+
+.bs-card--founder .bs-card__ordinal-wrap {
+  background: linear-gradient(135deg, #1A0A05 0%, #3A1A05 100%);
+}
+
+.bs-card--founder:hover {
+  border-color: rgba(200,151,42,0.55);
+  box-shadow: 0 14px 40px rgba(200,151,42,0.15), var(--bs-shadow-lift);
+}
+
+.bs-card__founding-banner {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  background: var(--bs-gold);
+  color: var(--bs-dark-bg);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px 4px 10px;
+  border-radius: 3px 0 0 3px;
+  z-index: 2;
+}
+
+/* -------------------------------------------------------
+   SCROLL-IN ANIMATION
+------------------------------------------------------- */
+
+.bs-card-animate {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s var(--bs-ease), transform 0.55s var(--bs-ease);
+}
+
+.bs-card-animate.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays */
+.bs-card-animate:nth-child(3n+2) { transition-delay: 0.10s; }
+.bs-card-animate:nth-child(3n+3) { transition-delay: 0.20s; }
+
+/* -------------------------------------------------------
+   CLOSING TRIBUTE
+------------------------------------------------------- */
+
+.bs-tribute {
+  background: linear-gradient(160deg, var(--bs-dark-bg) 0%, var(--bs-dark-mid) 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.bs-tribute::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  border: 1px solid rgba(200,151,42,0.07);
+  pointer-events: none;
+}
+
+.bs-tribute__inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--bs-section-pad) 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.bs-tribute__seal {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 24px;
+  opacity: 0.75;
+  filter: brightness(0) invert(1) opacity(0.4);
+}
+
+.bs-tribute__heading {
+  font-family: var(--bs-font-serif);
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  font-weight: 600;
+  color: var(--bs-white);
+  margin: 0 0 20px;
+  line-height: 1.2;
+}
+
+.bs-tribute__text {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: rgba(255,255,255,0.62);
+  margin: 0 0 36px;
+  text-align: justify;
+}
+
+.bs-tribute__quote {
+  margin: 0;
+  padding: 20px 28px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-left: 4px solid var(--bs-gold);
+  border-radius: 0 var(--bs-radius-md) var(--bs-radius-md) 0;
+  text-align: left;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.bs-tribute__quote p {
+  font-family: var(--bs-font-serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--bs-white);
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+.bs-tribute__quote cite {
+  font-size: 0.85rem;
+  color: var(--bs-gold);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* -------------------------------------------------------
+   RESPONSIVE
+------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+  .bs-current__layout {
+    grid-template-columns: 280px 1fr;
+    gap: 48px;
+  }
+
+  .bs-current__photo-frame {
+    width: 260px;
+    height: 330px;
+  }
+}
+
+@media (max-width: 860px) {
+  :root { --bs-section-pad: 64px; }
+
+  .bs-current__layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .bs-current__meta {
+    margin: 0 auto 28px;
+  }
+
+  .bs-current__desc { max-width: 100%; }
+
+  .bs-current__link { margin: 0 auto; }
+
+  .bs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bs-hero__stats { flex-direction: column; gap: 12px; }
+  .bs-hero__stat-divider { width: 40px; height: 1px; }
+  .bs-hero__stat { padding: 0; }
+}
+
+@media (max-width: 640px) {
+  :root { --bs-section-pad: 56px; }
+
+  .bs-hero { min-height: 360px; }
+
+  .bs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Reset stagger on mobile */
+  .bs-card-animate:nth-child(3n+2),
+  .bs-card-animate:nth-child(3n+3) {
+    transition-delay: 0s;
+  }
+
+  .bs-current__photo-frame {
+    width: 240px;
+    height: 300px;
+  }
+
+  .bs-current__meta { min-width: unset; width: 100%; }
+}
+
+/* -------------------------------------------------------
+   BISHOP MODAL
+------------------------------------------------------- */
+
+.bs-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 5, 10, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s var(--bs-ease), visibility 0.28s;
+}
+
+.bs-modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.bs-modal {
+  background: var(--bs-white);
+  border-radius: var(--bs-radius-lg);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 32px 80px rgba(26, 5, 10, 0.45);
+  transform: translateY(24px) scale(0.97);
+  transition: transform 0.30s var(--bs-ease);
+  position: relative;
+}
+
+.bs-modal-overlay.is-open .bs-modal {
+  transform: translateY(0) scale(1);
+}
+
+/* Modal header band */
+.bs-modal__header {
+  background: linear-gradient(135deg, var(--bs-dark-bg) 0%, var(--bs-dark-mid) 100%);
+  padding: 36px 28px 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.bs-modal__photo-wrap {
+  flex-shrink: 0;
+  width: 220px;
+  height: 280px;
+  border-radius: var(--bs-radius-md);
+  overflow: hidden;
+  border: 3px solid rgba(200, 151, 42, 0.55);
+  background: rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+  margin: 0 auto;
+}
+
+.bs-modal__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.bs-modal__photo-placeholder {
+  font-family: var(--bs-font-serif);
+  font-size: 4rem;
+  color: rgba(255,255,255,0.20);
+  line-height: 1;
+}
+
+.bs-modal__title-group {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.bs-modal__ordinal-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bs-red);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.bs-modal__name {
+  font-family: var(--bs-font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--bs-dark-mid);
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+/* Close button */
+.bs-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.70);
+  font-size: 1.1rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.bs-modal__close:hover {
+  background: rgba(255,255,255,0.20);
+  color: #fff;
+}
+
+/* Modal body */
+.bs-modal__body {
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Meta rows */
+.bs-modal__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  background: var(--bs-cream);
+  border: 1px solid rgba(166,25,46,0.10);
+  border-radius: var(--bs-radius-md);
+}
+
+.bs-modal__meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.90rem;
+  color: var(--bs-ink);
+}
+
+.bs-modal__meta-row svg {
+  width: 15px;
+  height: 15px;
+  stroke: var(--bs-red);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.bs-modal__meta-row strong {
+  color: var(--bs-ink-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  width: 90px;
+  flex-shrink: 0;
+}
+
+/* Description */
+.bs-modal__desc-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--bs-red);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.bs-modal__desc {
+  font-size: 0.93rem;
+  line-height: 1.75;
+  color: var(--bs-ink-muted);
+  margin: 0;
+  text-align: justify;
+}
+
+@media (max-width: 480px) {
+  .bs-modal__header { flex-direction: column; align-items: flex-start; }
+  .bs-modal__photo-wrap { width: 70px; height: 86px; }
+  .bs-modal { border-radius: var(--bs-radius-md); }
+}

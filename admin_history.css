@@ -1,0 +1,682 @@
+/* =============================================================
+   Episcopal Diocese of Central Philippines — Admin History CSS
+   admin_history.css | Overview Narrative Form & Milestone Engine
+   ============================================================= */
+
+:root {
+  /* EDCP Brand Colors */
+  --ah-crimson: #A6192E;
+  --ah-crimson-dark: #821021;
+  --ah-crimson-light: rgba(166, 25, 46, 0.08);
+  --ah-gold: #C8972A;
+  --ah-gold-light: #E5BA57;
+  --ah-dark-maroon: #2B0D14;
+
+  /* Surface Colors */
+  --ah-bg: #ECE8E1;
+  --ah-card-bg: #FAF7F2;
+  --ah-card-sub: #F2EDE4;
+  --ah-border: rgba(166, 25, 46, 0.12);
+  --ah-text: #2B0D14;
+  --ah-text-muted: #665659;
+
+  --ah-radius: 20px;
+  --ah-radius-sm: 10px;
+  --ah-radius-pill: 999px;
+  --ah-transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--ah-bg);
+  color: var(--ah-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+.adm-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.adm-main {
+  flex: 1;
+  padding: 24px 32px 32px 336px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  box-sizing: border-box;
+  transition: padding var(--ah-transition);
+}
+
+.adm-main--collapsed {
+  padding-left: 104px;
+}
+
+/* =========================================================
+   1. PAGE HEADER BAR
+========================================================= */
+
+.ah-header {
+  background: var(--ah-card-bg);
+  border: 1px solid var(--ah-border);
+  border-radius: var(--ah-radius);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+}
+
+.ah-header__title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.ah-header__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--ah-dark-maroon);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.ah-header__sub {
+  font-size: 0.82rem;
+  color: var(--ah-text-muted);
+  margin-top: 4px;
+}
+
+/* =========================================================
+   2. FORM INPUT CARDS
+========================================================= */
+
+.ah-form-card {
+  background: var(--ah-card-bg);
+  border: 1px solid var(--ah-border);
+  border-radius: var(--ah-radius);
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ah-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ah-border);
+  padding-bottom: 14px;
+}
+
+.ah-card-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ah-dark-maroon);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ah-card-title svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--ah-crimson);
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Form Grid */
+.ah-form-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+}
+
+.ah-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ah-col-3 { grid-column: span 3; }
+.ah-col-4 { grid-column: span 4; }
+.ah-col-8 { grid-column: span 8; }
+.ah-col-9 { grid-column: span 9; }
+.ah-col-12 { grid-column: span 12; }
+
+@media (max-width: 900px) {
+  .ah-col-3, .ah-col-4, .ah-col-8, .ah-col-9 { grid-column: span 12; }
+}
+
+.ah-label {
+  font-size: 0.80rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ah-dark-maroon);
+}
+
+.ah-input, .ah-select, .ah-textarea {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: var(--ah-radius-sm);
+  border: 1px solid var(--ah-border);
+  background: var(--ah-card-sub);
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--ah-text);
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.ah-input:focus, .ah-select:focus, .ah-textarea:focus {
+  background: #FFFFFF;
+  border-color: var(--ah-crimson);
+  box-shadow: 0 0 0 3px rgba(166, 25, 46, 0.12);
+}
+
+.ah-textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+/* Action Buttons */
+.ah-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--ah-border);
+}
+
+.ah-btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ah-crimson);
+  color: #FFFFFF;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--ah-radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: 0 4px 14px rgba(166, 25, 46, 0.30);
+}
+
+.ah-btn-submit:hover {
+  background: var(--ah-crimson-dark);
+  transform: translateY(-1px);
+}
+
+.ah-btn-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--ah-text-muted);
+  border: 1px solid var(--ah-border);
+  padding: 11px 20px;
+  border-radius: var(--ah-radius-pill);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ah-btn-reset:hover {
+  background: rgba(43, 13, 20, 0.06);
+  color: var(--ah-dark-maroon);
+}
+
+/* =========================================================
+   3. TABLE CARD (Matching History.html Timeline Items)
+========================================================= */
+
+.ah-table-card {
+  background: var(--ah-card-bg);
+  border: 1px solid var(--ah-border);
+  border-radius: var(--ah-radius);
+  box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+  overflow: hidden;
+}
+
+.ah-table-header {
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--ah-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ah-table-search {
+  position: relative;
+  width: 300px;
+}
+
+.ah-table-search input {
+  width: 100%;
+  padding: 9px 14px 9px 38px;
+  border-radius: var(--ah-radius-pill);
+  border: 1px solid var(--ah-border);
+  background: var(--ah-card-sub);
+  font-family: inherit;
+  font-size: 0.86rem;
+  outline: none;
+  transition: all 0.18s ease;
+}
+
+.ah-table-search input:focus {
+  background: #FFFFFF;
+  border-color: var(--ah-crimson);
+}
+
+.ah-table-search svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  stroke: var(--ah-text-muted);
+  fill: none;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.ah-table-wrapper {
+  overflow-x: auto;
+}
+
+.ah-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.88rem;
+}
+
+.ah-table th {
+  background: var(--ah-card-sub);
+  padding: 14px 20px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ah-text-muted);
+  border-bottom: 1px solid var(--ah-border);
+}
+
+.ah-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(166, 25, 46, 0.06);
+  vertical-align: middle;
+  color: var(--ah-text);
+}
+
+.ah-table tr:hover td {
+  background: rgba(242, 237, 228, 0.6);
+}
+
+.ah-year-badge {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ah-crimson);
+}
+
+.ah-table__title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ah-dark-maroon);
+}
+
+.ah-table__desc {
+  font-size: 0.84rem;
+  color: var(--ah-text-muted);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+.ah-action-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ah-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--ah-border);
+  background: #FFFFFF;
+  color: var(--ah-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ah-icon-btn:hover {
+  background: var(--ah-crimson);
+  color: #FFFFFF;
+  border-color: var(--ah-crimson);
+}
+
+.ah-icon-btn--danger:hover {
+  background: #C026D3;
+  border-color: #C026D3;
+}
+
+.ah-icon-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Pagination Right-aligned */
+.ah-pagination-wrap {
+  padding: 16px 28px;
+  border-top: 1px solid var(--ah-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ah-card-bg);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ah-pagination-info {
+  font-size: 0.82rem;
+  color: var(--ah-text-muted);
+  font-weight: 500;
+}
+
+.ah-pagination-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.ah-pagination-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ah-page-btn {
+  background: var(--ah-card-sub);
+  border: 1px solid var(--ah-border);
+  color: var(--ah-dark-maroon);
+  padding: 6px 14px;
+  border-radius: var(--ah-radius-pill);
+  font-family: inherit;
+  font-size: 0.80rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ah-page-btn:hover:not(:disabled) {
+  background: var(--ah-crimson);
+  color: #FFFFFF;
+  border-color: var(--ah-crimson);
+}
+
+.ah-page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ah-page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ah-num-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--ah-border);
+  background: var(--ah-card-sub);
+  color: var(--ah-dark-maroon);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+}
+
+.ah-num-btn:hover {
+  background: var(--ah-crimson-light);
+  color: var(--ah-crimson);
+}
+
+.ah-num-btn--active {
+  background: var(--ah-crimson) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ah-crimson) !important;
+  box-shadow: 0 2px 8px rgba(166, 25, 46, 0.35);
+}
+/* =========================================================
+   4. RESPONSIVE — MOBILE & IPAD PRO
+========================================================= */
+
+/* iPad Pro & Tablets (<= 1024px) */
+@media (max-width: 1024px) {
+  .adm-main,
+  .adm-main--collapsed {
+    padding: 84px 20px 32px 20px !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  .ah-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .ah-table-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .ah-table-search {
+    width: 100%;
+  }
+}
+
+/* Mobile (<= 768px) */
+@media (max-width: 768px) {
+  .adm-main {
+    padding: 80px 14px 28px 14px !important;
+    gap: 18px;
+  }
+
+  .ah-header {
+    padding: 16px 18px;
+    gap: 10px;
+  }
+
+  .ah-header__title {
+    font-size: 1.45rem;
+  }
+
+  .ah-form-card {
+    padding: 20px 16px;
+  }
+
+  .ah-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ah-btn-submit,
+  .ah-btn-reset {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ── TABLE → CARD STACK CONVERSION ── */
+
+  /* Hide standard table headers on mobile */
+  .ah-table thead {
+    display: none;
+  }
+
+  /* Make the table itself block-level */
+  .ah-table,
+  .ah-table tbody,
+  .ah-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  /* Each row becomes a card */
+  .ah-table tr {
+    background: var(--ah-card-bg);
+    border: 1px solid var(--ah-border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(43, 13, 20, 0.04);
+    position: relative;
+  }
+
+  .ah-table tr:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Remove default td styles and make them block */
+  .ah-table td {
+    display: block;
+    padding: 6px 0;
+    border-bottom: none;
+    font-size: 0.86rem;
+    word-break: break-word;
+    text-align: center;
+  }
+
+  /* Add data label before each td via pseudo-element */
+  .ah-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.70rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ah-text-muted);
+    margin-bottom: 3px;
+    text-align: center;
+  }
+
+  /* First td (Year) — display prominently at top */
+  .ah-table td:first-child {
+    margin-bottom: 6px;
+  }
+
+  .ah-year-badge {
+    font-size: 1.6rem;
+  }
+
+  /* Milestone Title centered with safe side padding to avoid top-right buttons */
+  .ah-table td[data-label="Milestone Title"] {
+    padding-left: 70px;
+    padding-right: 70px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ah-dark-maroon);
+  }
+
+  /* Actions td — float to top right corner */
+  .ah-table td:last-child {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    padding: 0;
+    z-index: 2;
+  }
+
+  .ah-table td:last-child::before {
+    display: none;
+  }
+
+  /* Description text — justified narrative reading text */
+  .ah-table td[data-label="Description"],
+  .ah-table__desc {
+    white-space: normal;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+    text-align: justify;
+    text-justify: inter-word;
+    margin-top: 4px;
+  }
+
+
+  /* Pagination — stack on mobile */
+  .ah-pagination-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+
+  .ah-pagination-right {
+    margin-left: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Small mobile (<= 480px) */
+@media (max-width: 480px) {
+  .adm-main {
+    padding: 76px 10px 24px 10px !important;
+  }
+
+  .ah-header__title {
+    font-size: 1.3rem;
+  }
+
+  .ah-card-title {
+    font-size: 1.2rem;
+  }
+
+  .ah-table tr {
+    padding: 12px 14px;
+  }
+
+  .ah-table td:last-child {
+    top: 10px;
+    right: 10px;
+  }
+}

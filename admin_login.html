@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — Episcopal Diocese of Central Philippines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin_login.css">
+</head>
+
+<body>
+
+  <!-- Background Ambient Container -->
+  <div class="al-bg-wrapper">
+    <div class="al-bg-image" style="background-image: url('edcp_3d_login_bg.png');"></div>
+    <div class="al-bg-overlay"></div>
+  </div>
+
+  <!-- Main Centered Layout -->
+  <main class="al-centered-layout">
+
+    <!-- Login Card Container -->
+    <div class="al-card" id="loginCard">
+      
+      <!-- Top Brand Header -->
+      <div class="al-card-header">
+        <div class="al-brand">
+          <img src="seal.png" alt="EDCP Seal" class="al-brand-seal">
+          <div class="al-brand-text">
+            <span class="al-brand-name">edcp.admin</span>
+            <span class="al-brand-sub">Central Philippines</span>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="al-title">Sign in</h1>
+      <p class="al-sub">Enter your administrative credentials to access the portal</p>
+
+      <!-- Alert Message Box -->
+      <div class="al-alert" id="alAlert" role="alert">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="alAlertMessage">Invalid account credentials.</span>
+      </div>
+
+      <!-- Authentication Form -->
+      <form id="loginForm" onsubmit="event.preventDefault(); handleFormSubmit();">
+        
+        <!-- Field 1: Username / Email -->
+        <div class="al-field">
+          <label class="al-label" for="alUsername">Email address or username *</label>
+          <input type="text" id="alUsername" class="al-input" placeholder="e.g. admin@edcp.ph" autocomplete="username" autofocus required>
+        </div>
+
+        <!-- Field 2: Password -->
+        <div class="al-field">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label class="al-label" for="alPassword">Password *</label>
+            <a href="#" id="forgotLink" class="al-link" style="font-size:0.80rem;" onclick="alert('Password reset link has been sent to your registered admin email.'); return false;">Forgot password?</a>
+          </div>
+          <div class="al-pwd-wrap">
+            <input type="password" id="alPassword" class="al-input" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" class="al-pwd-toggle" id="togglePwdBtn" title="Show/Hide password">👁</button>
+          </div>
+        </div>
+
+        <!-- Remember Me Checkbox Row -->
+        <div class="al-row-meta">
+          <label class="al-checkbox-label">
+            <input type="checkbox" id="alRemember" class="al-checkbox" checked>
+            <span>Remember this device for 30 days</span>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="al-actions">
+          <button type="submit" class="al-btn-primary" id="btnSubmit">
+            <span id="btnText">Sign in</span>
+            <div class="al-spinner" id="btnSpinner" style="display:none;"></div>
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </main>
+
+  <!-- Page Bottom Footer -->
+  <footer class="al-page-footer">
+    <div class="al-footer-links">
+      <a href="../index.html" class="al-footer-link">&larr; Public Reader Website</a>
+      <span class="al-footer-dot">&bull;</span>
+      <a href="#" class="al-footer-link" onclick="alert('EDCP Support: Call (02) 8721-2345 or email support@edcp.ph'); return false;">Help &amp; Support</a>
+      <span class="al-footer-dot">&bull;</span>
+      <a href="#" class="al-footer-link" onclick="alert('Terms of Use: Authorized EDCP Secretariat personnel only.'); return false;">Terms of use</a>
+      <span class="al-footer-dot">&bull;</span>
+      <a href="#" class="al-footer-link" onclick="alert('Privacy Policy: All administrative actions are logged for security.'); return false;">Privacy &amp; cookies</a>
+    </div>
+    <div class="al-footer-copy">
+      Episcopal Diocese of Central Philippines &bull; Confidential Portal System
+    </div>
+  </footer>
+
+  <script src="admin_login.js"></script>
+</body>
+
+</html>

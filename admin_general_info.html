@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>General Information Settings — Episcopal Diocese of Central Philippines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="admin_history.css">
+  <style>
+    .gen-card {
+      background: #FAF7F2;
+      border: 1px solid rgba(166, 25, 46, 0.12);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(43, 13, 20, 0.04);
+      margin-bottom: 28px;
+    }
+
+    .gen-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(166, 25, 46, 0.10);
+    }
+
+    .gen-logo-preview {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      border: 2px dashed #C8972A;
+      border-radius: 16px;
+      padding: 8px;
+      background: #FFFFFF;
+    }
+
+    .gen-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .gen-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gen-form-group--full {
+      grid-column: span 2;
+    }
+
+    .gen-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #2B0D14;
+    }
+
+    .gen-input, .gen-textarea {
+      background: #F2EDE4;
+      border: 1px solid rgba(166, 25, 46, 0.18);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.90rem;
+      font-family: inherit;
+      color: #2B0D14;
+      outline: none;
+      transition: border-color 0.20s ease;
+    }
+
+    .gen-input:focus, .gen-textarea:focus {
+      border-color: #A6192E;
+      background: #FFFFFF;
+    }
+
+    .gen-textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .gen-btn-primary {
+      background: #A6192E;
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(166, 25, 46, 0.30);
+      transition: all 0.18s ease;
+    }
+
+    .gen-btn-primary:hover {
+      background: #821021;
+    }
+
+    .gen-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    /* ── Responsive: iPad Pro & Tablets (≤ 1024px) ── */
+    @media (max-width: 1024px) {
+      .gen-card {
+        padding: 22px 18px;
+      }
+    }
+
+    /* ── Responsive: Mobile (≤ 768px) ── */
+    @media (max-width: 768px) {
+      .gen-card {
+        padding: 18px 14px;
+        margin-bottom: 20px;
+        border-radius: 16px;
+      }
+
+      .gen-logo-wrap {
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        text-align: center;
+      }
+
+      .gen-logo-preview {
+        width: 72px;
+        height: 72px;
+      }
+
+      .gen-form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .gen-form-group--full {
+        grid-column: span 1;
+      }
+
+      .gen-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .gen-btn-primary {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+    }
+
+    /* ── Responsive: Small Mobile (≤ 480px) ── */
+    @media (max-width: 480px) {
+      .gen-card {
+        padding: 14px 12px;
+        border-radius: 14px;
+      }
+
+      .gen-logo-preview {
+        width: 60px;
+        height: 60px;
+      }
+    }
+
+    /* Live preview rows */
+    .gen-preview-section {
+      margin-top: 30px;
+      padding: 20px;
+      background: #FFFFFF;
+      border: 1px solid rgba(166, 25, 46, 0.15);
+      border-radius: 16px;
+    }
+
+    .gen-preview-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #A6192E;
+      margin-bottom: 14px;
+    }
+
+    .gen-preview-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gen-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .gen-preview-icon {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      background: #FBF3F4;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .gen-preview-icon svg {
+      width: 16px;
+      height: 16px;
+      fill: #A6192E;
+    }
+
+    .gen-preview-key {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #2B0D14;
+      text-transform: uppercase;
+    }
+
+    .gen-preview-val {
+      font-size: 0.86rem;
+      color: #554649;
+      word-break: break-word;
+    }
+
+    @media (max-width: 480px) {
+      .gen-preview-row {
+        align-items: flex-start;
+      }
+
+      .gen-preview-val {
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Mobile / iPad Pro Sticky Top Bar (visible <= 1024px) -->
+  <header class="sb-mobile-header">
+    <a href="admin_dashboard.html" class="sb-mobile-brand">
+      <img src="seal.png" alt="EDCP Seal" class="sb-mobile-seal">
+      <span class="sb-mobile-title">edcp.admin</span>
+    </a>
+    <button class="sb-mobile-toggle" id="sbMobileToggle" title="Open Navigation Menu" aria-label="Open Navigation Menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </header>
+
+  <div class="adm-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sb-sidebar" id="sbSidebar">
+
+      <!-- Top Brand Card -->
+      <a href="admin_dashboard.html" class="sb-brand-card">
+        <div class="sb-brand-left">
+          <img src="seal.png" alt="EDCP Seal" class="sb-brand-seal">
+          <div class="sb-brand-text">
+            <span class="sb-brand-title">edcp.admin</span>
+            <span class="sb-brand-domain">Central Philippines</span>
+          </div>
+        </div>
+        <span class="sb-key-badge">A</span>
+      </a>
+
+      <!-- Navigation Groups Scroll Container -->
+      <div class="sb-scroll-area">
+
+        <!-- Group 1: GENERAL -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">GENERAL</span>
+          <a href="admin_dashboard.html" class="sb-nav-item" data-page="dashboard">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span class="sb-nav-label">Dashboard</span>
+            </div>
+            <span class="sb-key-badge">D</span>
+          </a>
+          <a href="admin_general_info.html" class="sb-nav-item sb-nav-item--active" data-page="general">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span class="sb-nav-label">General Information</span>
+            </div>
+            <span class="sb-key-badge">I</span>
+          </a>
+          <a href="admin_users.html" class="sb-nav-item" data-page="users">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">User Management</span>
+            </div>
+            <span class="sb-key-badge">U</span>
+          </a>
+        </div>
+
+        <!-- Group 2: ABOUT THE DIOCESE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ABOUT THE DIOCESE</span>
+          <a href="admin_history.html" class="sb-nav-item" data-page="history">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="sb-nav-label">History of the Diocese</span>
+            </div>
+            <span class="sb-key-badge">H</span>
+          </a>
+          <a href="admin_vision_mission.html" class="sb-nav-item" data-page="vision_mission">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span class="sb-nav-label">Mission and Vision</span>
+            </div>
+            <span class="sb-key-badge">V</span>
+          </a>
+          <a href="admin_bishop.html" class="sb-nav-item" data-page="bishop">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span class="sb-nav-label">Bishop's Profile</span>
+            </div>
+            <span class="sb-key-badge">B</span>
+          </a>
+          <a href="admin_succession.html" class="sb-nav-item" data-page="succession">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Succession of Bishops</span>
+            </div>
+            <span class="sb-key-badge">S</span>
+          </a>
+          <a href="admin_churches.html" class="sb-nav-item" data-page="churches">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span class="sb-nav-label">Churches</span>
+            </div>
+            <span class="sb-key-badge">C</span>
+          </a>
+          <a href="admin_ministries.html" class="sb-nav-item" data-page="ministries">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Ministries and Programs</span>
+            </div>
+            <span class="sb-key-badge">M</span>
+          </a>
+        </div>
+
+        <!-- Group 3: ANNOUNCEMENTS & MEDIA -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ANNOUNCEMENTS &amp; MEDIA</span>
+          <a href="admin_news.html" class="sb-nav-item" data-page="news">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              <span class="sb-nav-label">News</span>
+            </div>
+            <span class="sb-key-badge">N</span>
+          </a>
+          <a href="admin_events.html" class="sb-nav-item" data-page="events">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span class="sb-nav-label">Events</span>
+            </div>
+            <span class="sb-key-badge">E</span>
+          </a>
+          <a href="admin_gallery.html" class="sb-nav-item" data-page="gallery">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span class="sb-nav-label">Gallery</span>
+            </div>
+            <span class="sb-key-badge">G</span>
+          </a>
+        </div>
+
+        <!-- Group 4: FAITH & GOVERNANCE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">FAITH &amp; GOVERNANCE</span>
+          <a href="admin_constitution_canons.html" class="sb-nav-item" data-page="constitution">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span class="sb-nav-label">ECP Constitution &amp; Canons</span>
+            </div>
+            <span class="sb-key-badge">K</span>
+          </a>
+          <a href="admin_catechism.html" class="sb-nav-item" data-page="catechism">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 1 3-3h7z"/></svg>
+              <span class="sb-nav-label">Catechism</span>
+            </div>
+            <span class="sb-key-badge">T</span>
+          </a>
+        </div>
+
+        <!-- Group 5: COMMUNICATIONS -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">COMMUNICATIONS</span>
+          <a href="admin_messages.html" class="sb-nav-item" data-page="messages">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span class="sb-nav-label">Contact Us (Messages)</span>
+            </div>
+            <span class="sb-unread-badge">3</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer Actions (Stacked Cleanly) -->
+      <div class="sb-footer-section">
+
+        <!-- User Profile Card -->
+        <a href="admin_profile.html" class="sb-user-card" style="text-decoration:none;" title="Click to View Profile">
+          <div class="sb-user-avatar">DS</div>
+          <div class="sb-user-info">
+            <span class="sb-user-name" style="color:var(--sb-gold); font-weight:700;">Diocesan Admin</span>
+            <span class="sb-user-role">Secretariat &bull; View Profile</span>
+          </div>
+        </a>
+
+        <!-- Separate Dedicated Logout Button -->
+        <button class="sb-logout-btn" id="sbLogoutBtn" title="Logout of Admin">
+          <div class="sb-logout-left">
+            <svg class="sb-logout-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span class="sb-logout-label">Logout</span>
+          </div>
+          <span class="sb-key-badge">L</span>
+        </button>
+
+        <!-- Collapse / Expand Toggle Button -->
+        <button class="sb-toggle-btn" id="sbToggleBtn" title="Toggle Sidebar">
+          <svg class="sb-toggle-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          <span class="sb-toggle-text">Collapse Sidebar</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- ================= MAIN CANVAS ================= -->
+    <main class="adm-main">
+
+      <!-- Header Bar -->
+      <header class="db-header">
+        <div class="db-header__title-group">
+          <h1 class="db-header__title">General Information Settings</h1>
+          <span class="db-header__sub">Edit and update core Diocese identity details and contact information</span>
+        </div>
+        <div class="db-header__actions">
+          <a href="admin_dashboard.html" class="db-action-btn db-action-btn--dark">&larr; Back to Dashboard</a>
+        </div>
+      </header>
+
+      <!-- General Info Form Card -->
+      <div class="gen-card">
+        
+        <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.4rem; font-weight:700; color:#2B0D14; margin:0 0 6px 0;">Diocese Information &amp; Branding Settings</h3>
+        <p style="font-size:0.80rem; color:#665659; margin:0 0 20px 0;">Updates saved here directly control the official header seal, address, phone, and email across public website footers and contact pages.</p>
+
+        <!-- Logo Upload Section -->
+        <div class="gen-logo-wrap">
+          <img src="seal.png" alt="Diocese Logo" id="dioceseLogoImg" class="gen-logo-preview">
+          <div>
+            <label class="gen-label" style="display:block; margin-bottom:4px;">Official Diocese Logo / Seal Upload</label>
+            <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="previewLogo(this)">
+            <button type="button" class="gen-btn-primary" style="padding:8px 18px; font-size:0.80rem;" onclick="document.getElementById('logoFileInput').click()">Choose &amp; Upload Logo</button>
+            <span style="display:block; font-size:0.72rem; color:#665659; margin-top:6px;">Supported Formats: High-Resolution PNG, JPG, or SVG (max 2MB)</span>
+          </div>
+        </div>
+
+        <form id="generalInfoForm" onsubmit="event.preventDefault(); handleSaveGeneralInfo();">
+          
+          <div class="gen-form-grid">
+            
+            <!-- Diocese Name -->
+            <div class="gen-form-group gen-form-group--full">
+              <label class="gen-label" for="dioceseName">Diocese Name</label>
+              <input type="text" id="dioceseName" class="gen-input" value="Episcopal Diocese of Central Philippines" placeholder="Enter Diocese Name" required oninput="updateLivePreview()">
+            </div>
+
+            <!-- Address -->
+            <div class="gen-form-group gen-form-group--full">
+              <label class="gen-label" for="dioceseAddress">Address</label>
+              <input type="text" id="dioceseAddress" class="gen-input" value="Diocesan Office, Iloilo City, Philippines" placeholder="e.g. Diocesan Office, Iloilo City, Philippines" required oninput="updateLivePreview()">
+            </div>
+
+            <!-- Telephone -->
+            <div class="gen-form-group">
+              <label class="gen-label" for="contactNumber">Telephone</label>
+              <input type="text" id="contactNumber" class="gen-input" value="(033) 000-0000" placeholder="e.g. (033) 000-0000" required oninput="updateLivePreview()">
+            </div>
+
+            <!-- Email -->
+            <div class="gen-form-group">
+              <label class="gen-label" for="emailAddress">Email</label>
+              <input type="email" id="emailAddress" class="gen-input" value="info@edcp.example.com" placeholder="e.g. info@edcp.example.com" required oninput="updateLivePreview()">
+            </div>
+
+          </div>
+
+          <!-- Live Card Preview matching User Prompt layout -->
+          <div class="gen-preview-section">
+            <span class="gen-preview-label">Live Contact Card Preview</span>
+
+            <div class="gen-preview-rows">
+              <!-- Address -->
+              <div class="gen-preview-row">
+                <div class="gen-preview-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                </div>
+                <div>
+                  <span class="gen-preview-key">Address</span>
+                  <span id="prevAddress" class="gen-preview-val">Diocesan Office, Iloilo City, Philippines</span>
+                </div>
+              </div>
+
+              <!-- Telephone -->
+              <div class="gen-preview-row">
+                <div class="gen-preview-icon">
+                  <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                </div>
+                <div>
+                  <span class="gen-preview-key">Telephone</span>
+                  <span id="prevPhone" class="gen-preview-val">(033) 000-0000</span>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="gen-preview-row">
+                <div class="gen-preview-icon">
+                  <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </div>
+                <div>
+                  <span class="gen-preview-key">Email</span>
+                  <span id="prevEmail" class="gen-preview-val">info@edcp.example.com</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="gen-actions">
+            <button type="submit" class="gen-btn-primary">Save General Info</button>
+          </div>
+
+        </form>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="sidebar.js"></script>
+  <script>
+    function previewLogo(input) {
+      if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          document.getElementById('dioceseLogoImg').src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function updateLivePreview() {
+      var addr = document.getElementById('dioceseAddress').value;
+      var phone = document.getElementById('contactNumber').value;
+      var email = document.getElementById('emailAddress').value;
+
+      document.getElementById('prevAddress').textContent = addr || 'Diocesan Office, Iloilo City, Philippines';
+      document.getElementById('prevPhone').textContent = phone || '(033) 000-0000';
+      document.getElementById('prevEmail').textContent = email || 'info@edcp.example.com';
+    }
+
+    function handleSaveGeneralInfo() {
+      alert('Diocese General Information updated successfully!');
+    }
+  </script>
+</body>
+
+</html>

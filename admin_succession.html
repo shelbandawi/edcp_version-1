@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Succession of Bishops Manager — Episcopal Diocese of Central Philippines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="admin_succession.css">
+</head>
+
+<body>
+
+  <!-- Mobile / iPad Pro Sticky Top Bar (visible <= 1024px) -->
+  <header class="sb-mobile-header">
+    <a href="admin_dashboard.html" class="sb-mobile-brand">
+      <img src="seal.png" alt="EDCP Seal" class="sb-mobile-seal">
+      <span class="sb-mobile-title">edcp.admin</span>
+    </a>
+    <button class="sb-mobile-toggle" id="sbMobileToggle" title="Open Navigation Menu" aria-label="Open Navigation Menu">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </header>
+
+  <div class="adm-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sb-sidebar" id="sbSidebar">
+
+      <!-- Top Brand Card -->
+      <a href="admin_dashboard.html" class="sb-brand-card">
+        <div class="sb-brand-left">
+          <img src="seal.png" alt="EDCP Seal" class="sb-brand-seal">
+          <div class="sb-brand-text">
+            <span class="sb-brand-title">edcp.admin</span>
+            <span class="sb-brand-domain">Central Philippines</span>
+          </div>
+        </div>
+        <span class="sb-key-badge">A</span>
+      </a>
+
+      <!-- Navigation Groups Scroll Container -->
+      <div class="sb-scroll-area">
+
+        <!-- Group 1: GENERAL -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">GENERAL</span>
+          <a href="admin_dashboard.html" class="sb-nav-item" data-page="dashboard">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span class="sb-nav-label">Dashboard</span>
+            </div>
+            <span class="sb-key-badge">D</span>
+          </a>
+          <a href="admin_general_info.html" class="sb-nav-item" data-page="general">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              <span class="sb-nav-label">General Information</span>
+            </div>
+            <span class="sb-key-badge">I</span>
+          </a>
+          <a href="admin_users.html" class="sb-nav-item" data-page="users">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">User Management</span>
+            </div>
+            <span class="sb-key-badge">U</span>
+          </a>
+        </div>
+
+        <!-- Group 2: ABOUT THE DIOCESE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ABOUT THE DIOCESE</span>
+          <a href="admin_history.html" class="sb-nav-item" data-page="history">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span class="sb-nav-label">History of the Diocese</span>
+            </div>
+            <span class="sb-key-badge">H</span>
+          </a>
+          <a href="admin_vision_mission.html" class="sb-nav-item" data-page="vision_mission">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span class="sb-nav-label">Mission and Vision</span>
+            </div>
+            <span class="sb-key-badge">V</span>
+          </a>
+          <a href="admin_bishop.html" class="sb-nav-item" data-page="bishop">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span class="sb-nav-label">Bishop's Profile</span>
+            </div>
+            <span class="sb-key-badge">B</span>
+          </a>
+          <a href="admin_succession.html" class="sb-nav-item sb-nav-item--active" data-page="succession">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Succession of Bishops</span>
+            </div>
+            <span class="sb-key-badge">S</span>
+          </a>
+          <a href="admin_churches.html" class="sb-nav-item" data-page="churches">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              <span class="sb-nav-label">Churches</span>
+            </div>
+            <span class="sb-key-badge">C</span>
+          </a>
+          <a href="admin_ministries.html" class="sb-nav-item" data-page="ministries">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="sb-nav-label">Ministries and Programs</span>
+            </div>
+            <span class="sb-key-badge">M</span>
+          </a>
+        </div>
+
+        <!-- Group 3: ANNOUNCEMENTS & MEDIA -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">ANNOUNCEMENTS &amp; MEDIA</span>
+          <a href="admin_news.html" class="sb-nav-item" data-page="news">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              <span class="sb-nav-label">News</span>
+            </div>
+            <span class="sb-key-badge">N</span>
+          </a>
+          <a href="admin_events.html" class="sb-nav-item" data-page="events">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span class="sb-nav-label">Events</span>
+            </div>
+            <span class="sb-key-badge">E</span>
+          </a>
+          <a href="admin_gallery.html" class="sb-nav-item" data-page="gallery">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span class="sb-nav-label">Gallery</span>
+            </div>
+            <span class="sb-key-badge">G</span>
+          </a>
+        </div>
+
+        <!-- Group 4: FAITH & GOVERNANCE -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">FAITH &amp; GOVERNANCE</span>
+          <a href="admin_constitution_canons.html" class="sb-nav-item" data-page="constitution">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span class="sb-nav-label">ECP Constitution &amp; Canons</span>
+            </div>
+            <span class="sb-key-badge">K</span>
+          </a>
+          <a href="admin_catechism.html" class="sb-nav-item" data-page="catechism">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span class="sb-nav-label">Catechism</span>
+            </div>
+            <span class="sb-key-badge">T</span>
+          </a>
+        </div>
+
+        <!-- Group 5: COMMUNICATIONS -->
+        <div class="sb-group-card">
+          <span class="sb-group-title">COMMUNICATIONS</span>
+          <a href="admin_messages.html" class="sb-nav-item" data-page="messages">
+            <div class="sb-nav-left">
+              <svg class="sb-nav-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span class="sb-nav-label">Contact Us (Messages)</span>
+            </div>
+            <span class="sb-unread-badge">3</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer Actions (Stacked Cleanly) -->
+      <div class="sb-footer-section">
+
+        <!-- User Profile Card (Clickable to View Profile) -->
+        <a href="admin_profile.html" class="sb-user-card" style="text-decoration:none;" title="Click to View Profile">
+          <div class="sb-user-avatar">DS</div>
+          <div class="sb-user-info">
+            <span class="sb-user-name" style="color:var(--sb-gold); font-weight:700;">Diocesan Admin</span>
+            <span class="sb-user-role">Secretariat &bull; View Profile</span>
+          </div>
+        </a>
+
+        <!-- Separate Dedicated Logout Button -->
+        <button class="sb-logout-btn" id="sbLogoutBtn" title="Logout of Admin">
+          <div class="sb-logout-left">
+            <svg class="sb-logout-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span class="sb-logout-label">Logout</span>
+          </div>
+          <span class="sb-key-badge">L</span>
+        </button>
+
+        <!-- Collapse / Expand Toggle Button -->
+        <button class="sb-toggle-btn" id="sbToggleBtn" title="Toggle Sidebar">
+          <svg class="sb-toggle-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          <span class="sb-toggle-text">Collapse Sidebar</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT CANVAS ================= -->
+    <main class="adm-main">
+
+      <!-- 1. Page Header Bar -->
+      <header class="as-header">
+        <div class="as-header__title-group">
+          <h1 class="as-header__title">Succession of Bishops Manager</h1>
+          <span class="as-header__sub">Input and manage the line of Diocesan Bishops shepherding the Episcopal Diocese of Central Philippines</span>
+        </div>
+        <div class="db-header__actions">
+          <a href="../bishop_succession.html" target="_blank" class="db-action-btn db-action-btn--dark">View Public Succession Page &nearr;</a>
+        </div>
+      </header>
+
+      <!-- 2. Form Input Card -->
+      <section class="as-form-card">
+        <div class="as-card-header">
+          <h2 class="as-card-title">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Add / Edit Bishop in Succession
+          </h2>
+          <span style="font-size: 0.80rem; color: var(--as-text-muted);">Fill out text boxes below to add to the line of bishops</span>
+        </div>
+
+        <form id="bishopSuccessionForm">
+          <div class="as-form-grid">
+            
+            <!-- Picture Upload Dropzone & Preview -->
+            <div class="as-form-group as-col-12" style="margin-bottom: 8px;">
+              <label class="as-label">Bishop Official Photo Upload *</label>
+              <div class="as-photo-upload-wrap">
+                <div class="as-photo-preview-box">
+                  <img src="bishop.png" alt="Bishop Photo Preview" id="bsPhotoPreview" class="as-photo-img">
+                </div>
+                <div class="as-photo-dropzone">
+                  <input type="file" id="bsPhotoInput" accept="image/*" class="as-file-input">
+                  <div class="as-dropzone-content">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <span style="font-size: 0.88rem; font-weight: 600; color: var(--as-dark-maroon);">Click to upload official portrait photo</span>
+                    <span style="font-size: 0.76rem; color: var(--as-text-muted);">Supports PNG, JPG, WEBP (Recommended square format)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Name of Bishop Text Box -->
+            <div class="as-form-group as-col-6">
+              <label class="as-label" for="bsName">Name of Bishop *</label>
+              <input type="text" id="bsName" class="as-input" placeholder="e.g. The Rt. Rev. Benito C. Cabanban" required>
+            </div>
+
+            <!-- Installation Date Text Box -->
+            <div class="as-form-group as-col-6">
+              <label class="as-label" for="bsInstallationDate">Installation Date *</label>
+              <input type="text" id="bsInstallationDate" class="as-input" placeholder="e.g. October 15, 1971" required>
+            </div>
+
+            <!-- Year Start Text Box -->
+            <div class="as-form-group as-col-3">
+              <label class="as-label" for="bsYearStart">Year Start *</label>
+              <input type="text" id="bsYearStart" class="as-input" placeholder="e.g. 1971" required>
+            </div>
+
+            <!-- Year End Text Box (Can be year or 'Current') -->
+            <div class="as-form-group as-col-3">
+              <label class="as-label" for="bsYearEnd">Year End *</label>
+              <input type="text" id="bsYearEnd" class="as-input" placeholder="e.g. 1980 or Current" required>
+            </div>
+
+            <!-- Years in Service (Auto-Computed Duration) -->
+            <div class="as-form-group as-col-6">
+              <label class="as-label" for="bsDuration">Years in Service (Auto Computed)</label>
+              <input type="text" id="bsDuration" class="as-input" placeholder="Auto-calculated (e.g. 9 Years)" readonly>
+            </div>
+
+            <!-- Historical Description Narrative -->
+            <div class="as-form-group as-col-12">
+              <label class="as-label" for="bsDesc">Historical Achievements &amp; Description *</label>
+              <textarea id="bsDesc" class="as-textarea" placeholder="Enter historical overview, major parish expansions, or pastoral achievements during episcopate tenure..." required></textarea>
+            </div>
+
+          </div>
+
+          <div class="as-form-actions">
+            <button type="button" class="as-btn-reset" id="resetSuccessionBtn">Clear Inputs</button>
+            <button type="submit" class="as-btn-submit">+ Save Bishop to Succession</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3. Succession Line Table (1st Bishop at top, sorted chronologically) -->
+      <section class="as-table-card">
+        <div class="as-table-header">
+          <div style="display: flex; flex-direction: column;">
+            <h2 class="as-card-title" style="font-size: 1.3rem;">
+              Diocesan Bishops Succession Line
+              <span style="font-size: 0.78rem; font-weight: 700; background: var(--as-crimson-light); color: var(--as-crimson); padding: 2px 10px; border-radius: 999px;" id="totalBishopsCount">9</span>
+            </h2>
+            <span style="font-size: 0.76rem; color: var(--as-text-muted); margin-top: 2px;">Chronological succession line — 1st Diocesan Bishop at the top</span>
+          </div>
+
+          <div class="as-table-search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="successionSearchInput" placeholder="Search bishops by name or year...">
+          </div>
+        </div>
+
+        <div class="as-table-wrapper">
+          <table class="as-table">
+            <thead>
+              <tr>
+                <th style="width: 130px;">Ordinal</th>
+                <th style="width: 70px;">Photo</th>
+                <th style="width: 250px;">Bishop Name &amp; Installation</th>
+                <th style="width: 180px;">Service Duration</th>
+                <th>Historical Description</th>
+                <th style="width: 110px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="successionTableBody">
+              <!-- 1st Bishop (Founding) -->
+              <tr>
+                <td data-label="Ordinal"><span class="as-ordinal-badge as-ordinal-badge--first">1st Bishop (Founding)</span></td>
+                <td data-label="Photo"><img src="bishop.png" class="as-thumb-img" alt="1st Bishop"></td>
+                <td data-label="Bishop Name">
+                  <div class="as-table__title">The Rt. Rev. Charles Henry Brent</div>
+                  <div class="as-table__sub">Installed: November 20, 1902</div>
+                </td>
+                <td data-label="Service Duration">
+                  <div style="font-weight: 600;">1902 – 1916</div>
+                  <span class="as-duration-tag">14 Years Served</span>
+                </td>
+                <td data-label="Historical Description"><div class="as-table__desc">The pioneer founding Bishop of the Diocese, who laid the cornerstone of Anglican witness and ministry in Central Philippines. An indefatigable church-planter and missionary strategist who established St. Luke's Dispensary and Cathedral Heights.</div></td>
+                <td data-label="Actions">
+                  <div class="as-action-btns">
+                    <button class="as-icon-btn btn-edit" title="Edit Bishop"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="as-icon-btn as-icon-btn--danger btn-delete" title="Delete Bishop"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 2nd Bishop -->
+              <tr>
+                <td data-label="Ordinal"><span class="as-ordinal-badge">2nd Bishop</span></td>
+                <td data-label="Photo"><img src="bishop.png" class="as-thumb-img" alt="2nd Bishop"></td>
+                <td data-label="Bishop Name">
+                  <div class="as-table__title">The Rt. Rev. [Bishop Name II]</div>
+                  <div class="as-table__sub">Installed: June 12, 1916</div>
+                </td>
+                <td data-label="Service Duration">
+                  <div style="font-weight: 600;">1916 – 1930</div>
+                  <span class="as-duration-tag">14 Years Served</span>
+                </td>
+                <td data-label="Historical Description"><div class="as-table__desc">Expanded upon the early missionary foundations by establishing vibrant parishes, mission stations, and educational institutions throughout the Visayas and Luzon regions.</div></td>
+                <td data-label="Actions">
+                  <div class="as-action-btns">
+                    <button class="as-icon-btn btn-edit" title="Edit Bishop"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="as-icon-btn as-icon-btn--danger btn-delete" title="Delete Bishop"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 3rd Bishop -->
+              <tr>
+                <td data-label="Ordinal"><span class="as-ordinal-badge">3rd Bishop</span></td>
+                <td data-label="Photo"><img src="bishop.png" class="as-thumb-img" alt="3rd Bishop"></td>
+                <td data-label="Bishop Name">
+                  <div class="as-table__title">The Rt. Rev. [Bishop Name III]</div>
+                  <div class="as-table__sub">Installed: March 4, 1930</div>
+                </td>
+                <td data-label="Service Duration">
+                  <div style="font-weight: 600;">1930 – 1950</div>
+                  <span class="as-duration-tag">20 Years Served</span>
+                </td>
+                <td data-label="Historical Description"><div class="as-table__desc">Led the Diocese with remarkable fortitude through the Commonwealth era and the perilous years of World War II, maintaining faithful worship despite wartime occupation.</div></td>
+                <td data-label="Actions">
+                  <div class="as-action-btns">
+                    <button class="as-icon-btn btn-edit" title="Edit Bishop"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="as-icon-btn as-icon-btn--danger btn-delete" title="Delete Bishop"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 4th Bishop -->
+              <tr>
+                <td data-label="Ordinal"><span class="as-ordinal-badge">4th Bishop</span></td>
+                <td data-label="Photo"><img src="bishop.png" class="as-thumb-img" alt="4th Bishop"></td>
+                <td data-label="Bishop Name">
+                  <div class="as-table__title">The Rt. Rev. Norman Binsted</div>
+                  <div class="as-table__sub">Installed: January 10, 1950</div>
+                </td>
+                <td data-label="Service Duration">
+                  <div style="font-weight: 600;">1950 – 1964</div>
+                  <span class="as-duration-tag">14 Years Served</span>
+                </td>
+                <td data-label="Historical Description"><div class="as-table__desc">Shepherded the Diocese through the crucial post-World War II reconstruction period, focusing on healing, reconciliation, and physical restoration of cathedral complexes.</div></td>
+                <td data-label="Actions">
+                  <div class="as-action-btns">
+                    <button class="as-icon-btn btn-edit" title="Edit Bishop"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="as-icon-btn as-icon-btn--danger btn-delete" title="Delete Bishop"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 5th Bishop -->
+              <tr>
+                <td data-label="Ordinal"><span class="as-ordinal-badge">5th Bishop</span></td>
+                <td data-label="Photo"><img src="bishop.png" class="as-thumb-img" alt="5th Bishop"></td>
+                <td data-label="Bishop Name">
+                  <div class="as-table__title">The Rt. Rev. [Bishop Name V]</div>
+                  <div class="as-table__sub">Installed: May 15, 1964</div>
+                </td>
+                <td data-label="Service Duration">
+                  <div style="font-weight: 600;">1964 – 1978</div>
+                  <span class="as-duration-tag">14 Years Served</span>
+                </td>
+                <td data-label="Historical Description"><div class="as-table__desc">Presided over the Diocese during a historic transition toward full indigenous leadership and church autonomy within the Anglican Communion.</div></td>
+                <td data-label="Actions">
+                  <div class="as-action-btns">
+                    <button class="as-icon-btn btn-edit" title="Edit Bishop"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="as-icon-btn as-icon-btn--danger btn-delete" title="Delete Bishop"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 6th Bishop -->
+              <tr>
+                <td data-label="Ordinal"><span class="as-ordinal-badge">6th Bishop</span></td>
+                <td data-label="Photo"><img src="bishop.png" class="as-thumb-img" alt="6th Bishop"></td>
+                <td data-label="Bishop Name">
+                  <div class="as-table__title">The Rt. Rev. Benito C. Cabanban</div>
+                  <div class="as-table__sub">Installed: October 15, 1971</div>
+                </td>
+                <td data-label="Service Duration">
+                  <div style="font-weight: 600;">1971 – 1978</div>
+                  <span class="as-duration-tag">7 Years Served</span>
+                </td>
+                <td data-label="Historical Description"><div class="as-table__desc">Installed as the 1st Diocesan Bishop of the newly erected Episcopal Diocese of Central Philippines in 1971, expanding parish structures across Visayas and Central Luzon.</div></td>
+                <td data-label="Actions">
+                  <div class="as-action-btns">
+                    <button class="as-icon-btn btn-edit" title="Edit Bishop"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="as-icon-btn as-icon-btn--danger btn-delete" title="Delete Bishop"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 7th Bishop -->
+              <tr>
+                <td data-label="Ordinal"><span class="as-ordinal-badge">7th Bishop</span></td>
+                <td data-label="Photo"><img src="bishop.png" class="as-thumb-img" alt="7th Bishop"></td>
+                <td data-label="Bishop Name">
+                  <div class="as-table__title">The Rt. Rev. [Bishop Name VII]</div>
+                  <div class="as-table__sub">Installed: November 8, 1992</div>
+                </td>
+                <td data-label="Service Duration">
+                  <div style="font-weight: 600;">1992 – 2005</div>
+                  <span class="as-duration-tag">13 Years Served</span>
+                </td>
+                <td data-label="Historical Description"><div class="as-table__desc">A dedicated pastor, scholar, and theologian who shepherded the Diocese through a dynamic era of socio-economic change in the Philippines.</div></td>
+                <td data-label="Actions">
+                  <div class="as-action-btns">
+                    <button class="as-icon-btn btn-edit" title="Edit Bishop"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="as-icon-btn as-icon-btn--danger btn-delete" title="Delete Bishop"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 8th Bishop -->
+              <tr>
+                <td data-label="Ordinal"><span class="as-ordinal-badge">8th Bishop</span></td>
+                <td data-label="Photo"><img src="bishop.png" class="as-thumb-img" alt="8th Bishop"></td>
+                <td data-label="Bishop Name">
+                  <div class="as-table__title">The Rt. Rev. [Bishop Name VIII]</div>
+                  <div class="as-table__sub">Installed: April 12, 2005</div>
+                </td>
+                <td data-label="Service Duration">
+                  <div style="font-weight: 600;">2005 – 2018</div>
+                  <span class="as-duration-tag">13 Years Served</span>
+                </td>
+                <td data-label="Historical Description"><div class="as-table__desc">Served during a period of landmark institutional growth, spiritual renewal, and expanded community outreach across all diocesan districts.</div></td>
+                <td data-label="Actions">
+                  <div class="as-action-btns">
+                    <button class="as-icon-btn btn-edit" title="Edit Bishop"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="as-icon-btn as-icon-btn--danger btn-delete" title="Delete Bishop"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 9th Bishop (Current) -->
+              <tr>
+                <td data-label="Ordinal"><span class="as-ordinal-badge" style="background: var(--as-crimson); color: #FFFFFF;">9th Bishop (Current)</span></td>
+                <td data-label="Photo"><img src="bishop.png" class="as-thumb-img" alt="9th Bishop"></td>
+                <td data-label="Bishop Name">
+                  <div class="as-table__title">The Rt. Rev. [Bishop Name IX]</div>
+                  <div class="as-table__sub">Installed: October 15, 2018</div>
+                </td>
+                <td data-label="Service Duration">
+                  <div style="font-weight: 600;">2018 – Present</div>
+                  <span class="as-duration-tag" style="background: var(--as-crimson-light); color: var(--as-crimson);">8 Years (Current)</span>
+                </td>
+                <td data-label="Historical Description"><div class="as-table__desc">Ninth and current Diocesan Bishop leading the Diocese with pastoral wisdom, overseeing growth in congregations and deepening mission commitments.</div></td>
+                <td data-label="Actions">
+                  <div class="as-action-btns">
+                    <button class="as-icon-btn btn-edit" title="Edit Bishop"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                    <button class="as-icon-btn as-icon-btn--danger btn-delete" title="Delete Bishop"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Right-Aligned Pagination Below Table -->
+        <div class="as-pagination-wrap" id="asPaginationWrap">
+          <span class="as-pagination-info" id="asPaginationInfo">Showing 1-9 of 9 bishops</span>
+          <div class="as-pagination-right">
+            <div class="as-pagination-btns">
+              <button class="as-page-btn" id="asPrevPageBtn" disabled>&larr; Prev</button>
+              <div class="as-page-numbers" id="asPageNumbers">
+                <button class="as-num-btn as-num-btn--active">1</button>
+              </div>
+              <button class="as-page-btn" id="asNextPageBtn" disabled>Next &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="sidebar.js"></script>
+  <script src="admin_succession.js"></script>
+</body>
+</html>

@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EDCP Public Viewer — Low-Fidelity UI Wireframe Specification (Pure Grayscale)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      filter: grayscale(100%) !important;
+    }
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #1E1E1E;
+      background: #F4F4F4;
+      margin: 0;
+      padding: 12px;
+      filter: grayscale(100%) !important;
+    }
+
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    /* Page Header */
+    .page-title {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 15pt;
+      font-weight: 700;
+      color: #000000;
+      margin: 0 0 2px 0;
+    }
+    .page-sub {
+      font-size: 9pt;
+      color: #666666;
+      margin: 0 0 12px 0;
+    }
+
+    /* Canvas Wrapper (Low-Fi Greyscale Frame) */
+    .figma-frame {
+      background: #FFFFFF;
+      border: 1px solid #CCCCCC;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    /* Wireframe Blocks (Low-Fi Gray Boxes) */
+    .wf-block {
+      background: #E0E0E0;
+      border-radius: 4px;
+      padding: 10px 12px;
+      color: #1E1E1E;
+      position: relative;
+    }
+    .wf-title {
+      font-size: 10pt;
+      font-weight: 600;
+      color: #1E1E1E;
+      margin: 0 0 3px 0;
+    }
+    .wf-sub {
+      font-size: 7.5pt;
+      color: #666666;
+    }
+
+    /* Grid Layout Rows */
+    .wf-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Global Table Wireframe Styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #1E1E1E !important;
+    }
+    th, td {
+      color: #1E1E1E !important;
+      font-size: 7.5pt;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      font-weight: 700;
+      background: #F0F0F0;
+      border-bottom: 1px solid #CCC;
+    }
+    td {
+      border-bottom: 1px solid #EEEEEE;
+    }
+
+    /* Page Footer Info */
+    .wireframe-legend {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px dashed #CCCCCC;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: #666666;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PAGE 1: PUBLIC HOMEPAGE WIREFRAME ================= -->
+  <div class="page-title">EDCP Public Portal &bull; Low-Fidelity UI Wireframe (Pure Grayscale)</div>
+  <div class="page-sub">Page 1: Public Homepage Layout Specification (index.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame" style="padding: 12px;">
+
+    <div class="wf-grid" style="gap: 6px;">
+
+      <!-- Section 1: Public Header Navigation Bar -->
+      <div style="background:#FFFFFF; border:1px solid #CCCCCC; padding:6px 10px; border-radius:4px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:28px; height:28px; background:#333; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#FFF; font-size:6.5pt; font-weight:bold;">
+            SEAL
+          </div>
+          <div>
+            <div style="font-size:8.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.1;">Episcopal Diocese of Central Philippines</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; font-size:7pt; color:#333; font-weight:600; align-items:center;">
+          <span style="font-weight:bold; text-decoration:underline;">Home</span>
+          <span>About Us ▾</span>
+          <span>Churches</span>
+          <span>Announcements ▾</span>
+          <span>Ministries</span>
+          <span>Resources ▾</span>
+          <span>Gallery</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:3px; font-size:6.5pt;">Contact Us</span>
+        </div>
+      </div>
+
+      <!-- Section 2: Hero Slider Banner Block -->
+      <div class="wf-block" style="height: 125px; background:#D0D0D0; border:1px solid #BBBBBB; padding:12px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; position:relative;">
+        <div style="font-size:6.5pt; text-transform:uppercase; letter-spacing:0.08em; font-weight:bold; color:#555; margin-bottom:2px;">Welcome to the</div>
+        <div style="font-size:13pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.1;">Episcopal Diocese of Central Philippines</div>
+        <div style="font-size:7.5pt; color:#444; margin-top:3px;">Rooted in Faith. Committed to Service. United in Christ.</div>
+        <div style="background:#1E1E1E; color:#FFF; padding:4px 12px; border-radius:3px; font-size:7pt; font-weight:bold; margin-top:8px;">
+          📍 Find a Church
+        </div>
+        <!-- Controls & Dots Preview -->
+        <div style="position:absolute; bottom:6px; display:flex; gap:4px;">
+          <div style="width:6px; height:6px; background:#1E1E1E; border-radius:50%;"></div>
+          <div style="width:6px; height:6px; background:#888888; border-radius:50%;"></div>
+          <div style="width:6px; height:6px; background:#888888; border-radius:50%;"></div>
+          <div style="width:6px; height:6px; background:#888888; border-radius:50%;"></div>
+        </div>
+      </div>
+
+      <!-- Section 3: Bishop's Pastoral Welcome Section (2 Columns) -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; padding:8px 10px;">
+        <div style="display:grid; grid-template-columns: 1fr 2.5fr; gap:10px; align-items:center;">
+          <!-- Photo Column -->
+          <div style="text-align:center;">
+            <div style="width:75px; height:90px; background:#CCCCCC; border:2px solid #333; margin:0 auto 4px auto; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:6.5pt; color:#555;">
+              [ Bishop Photo ]
+            </div>
+            <div style="font-size:7pt; font-weight:bold; color:#1E1E1E;">The Rt. Rev. [Bishop Name]</div>
+            <div style="font-size:6pt; color:#666;">Diocesan Bishop</div>
+          </div>
+          <!-- Message Column -->
+          <div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#666; text-transform:uppercase;">A Message from the Bishop</div>
+            <div style="font-size:9.5pt; font-weight:bold; color:#1E1E1E; margin:1px 0 3px 0;">Welcome to the Episcopal Diocese of Central Philippines</div>
+            <div style="font-size:6.5pt; color:#444; line-height:1.3;">
+              Dear friends in Christ — whether you are a lifelong Episcopalian, a curious visitor, or someone searching for a spiritual home, I warmly welcome you to this website and to our Diocese...
+            </div>
+            <div style="background:#F4F4F4; border-left:3px solid #1E1E1E; padding:3px 6px; margin-top:4px; font-size:6pt; font-style:italic;">
+              "For where two or three gather in my name, there am I with them." — Matthew 18:20
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Brief Introduction & Stats Section (2 Columns) -->
+      <div class="wf-block" style="padding:8px 10px;">
+        <div style="display:grid; grid-template-columns: 1fr 2fr; gap:10px; align-items:center;">
+          <!-- Stats Left -->
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:4px; text-align:center;">
+            <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px; border-radius:3px;">
+              <div style="font-size:9pt; font-weight:bold; color:#1E1E1E;">120+</div>
+              <div style="font-size:5.5pt; color:#666;">Years Ministry</div>
+            </div>
+            <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px; border-radius:3px;">
+              <div style="font-size:9pt; font-weight:bold; color:#1E1E1E;">50+</div>
+              <div style="font-size:5.5pt; color:#666;">Parishes</div>
+            </div>
+            <div style="background:#FFFFFF; border:1px solid #CCC; padding:4px; border-radius:3px;">
+              <div style="font-size:9pt; font-weight:bold; color:#1E1E1E;">10</div>
+              <div style="font-size:5.5pt; color:#666;">Jurisdictions</div>
+            </div>
+          </div>
+          <!-- Intro Text Right -->
+          <div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#666; text-transform:uppercase;">About the Diocese</div>
+            <div style="font-size:9pt; font-weight:bold; color:#1E1E1E; margin:1px 0 2px 0;">A Diocese with Deep Roots and a Living Mission</div>
+            <div style="font-size:6.5pt; color:#444; line-height:1.3;">
+              The Episcopal Diocese of Central Philippines is one of five dioceses of the ECP in the worldwide Anglican Communion, with over a century of faithful service...
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Latest News & Announcements (3 Columns) -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; padding:8px 10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#666; text-transform:uppercase;">Latest from the Diocese</div>
+            <div style="font-size:9.5pt; font-weight:bold; color:#1E1E1E;">News &amp; Announcements</div>
+          </div>
+          <span style="background:#F0F0F0; border:1px solid #CCC; padding:2px 6px; border-radius:2px; font-size:6pt; font-weight:600;">View All News</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:6px;">
+          <!-- News Card 1 -->
+          <div style="background:#F9F9F9; border:1px solid #E0E0E0; border-radius:4px; padding:6px;">
+            <div style="height:45px; background:#BBB; border-radius:2px; margin-bottom:4px; position:relative; display:flex; align-items:flex-end; padding:2px;">
+              <span style="background:#1E1E1E; color:#FFF; padding:1px 3px; border-radius:2px; font-size:5pt;">Diocese</span>
+            </div>
+            <div style="font-size:5.5pt; color:#666;">Jul 10, 2025</div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; line-height:1.2; margin-top:1px;">56th Diocesan Convention Concludes...</div>
+            <div style="font-size:5.5pt; color:#555; margin-top:2px;">Delegates gathered to discuss and ratify key resolutions...</div>
+          </div>
+          <!-- News Card 2 -->
+          <div style="background:#F9F9F9; border:1px solid #E0E0E0; border-radius:4px; padding:6px;">
+            <div style="height:45px; background:#BBB; border-radius:2px; margin-bottom:4px; position:relative; display:flex; align-items:flex-end; padding:2px;">
+              <span style="background:#555555; color:#FFF; padding:1px 3px; border-radius:2px; font-size:5pt;">Ministry</span>
+            </div>
+            <div style="font-size:5.5pt; color:#666;">Jul 3, 2025</div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; line-height:1.2; margin-top:1px;">ECP Youth Ministry Launches...</div>
+            <div style="font-size:5.5pt; color:#555; margin-top:2px;">Revitalized youth ministry program engaging young members...</div>
+          </div>
+          <!-- News Card 3 -->
+          <div style="background:#F9F9F9; border:1px solid #E0E0E0; border-radius:4px; padding:6px;">
+            <div style="height:45px; background:#BBB; border-radius:2px; margin-bottom:4px; position:relative; display:flex; align-items:flex-end; padding:2px;">
+              <span style="background:#777777; color:#FFF; padding:1px 3px; border-radius:2px; font-size:5pt;">Milestone</span>
+            </div>
+            <div style="font-size:5.5pt; color:#666;">Jun 22, 2025</div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; line-height:1.2; margin-top:1px;">New Church Consecrated in Capiz...</div>
+            <div style="font-size:5.5pt; color:#555; margin-top:2px;">New building consecrated in Roxas City marking milestone...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6: Upcoming Events Calendar (3 Columns) -->
+      <div class="wf-block" style="padding:8px 10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#666; text-transform:uppercase;">What's Coming Up</div>
+            <div style="font-size:9.5pt; font-weight:bold; color:#1E1E1E;">Upcoming Events</div>
+          </div>
+          <span style="background:#CCCCCC; border:1px solid #BBB; padding:2px 6px; border-radius:2px; font-size:6pt; font-weight:600;">View All Events</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:6px;">
+          <!-- Event Card 1 -->
+          <div style="background:#FFFFFF; border:1px solid #CCC; border-radius:4px; padding:6px;">
+            <div style="display:flex; gap:6px; align-items:center; margin-bottom:3px;">
+              <div style="background:#1E1E1E; color:#FFF; padding:2px 4px; border-radius:3px; text-align:center; font-size:6pt; font-weight:bold; width:28px;">
+                28<br><span style="font-size:4.5pt; text-transform:uppercase;">Jul</span>
+              </div>
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; line-height:1.1;">Annual Clergy Retreat 2025</div>
+            </div>
+            <div style="font-size:5.5pt; color:#666;">📍 Camp Evangelista, Iloilo</div>
+          </div>
+          <!-- Event Card 2 -->
+          <div style="background:#FFFFFF; border:1px solid #CCC; border-radius:4px; padding:6px;">
+            <div style="display:flex; gap:6px; align-items:center; margin-bottom:3px;">
+              <div style="background:#1E1E1E; color:#FFF; padding:2px 4px; border-radius:3px; text-align:center; font-size:6pt; font-weight:bold; width:28px;">
+                08<br><span style="font-size:4.5pt; text-transform:uppercase;">Aug</span>
+              </div>
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; line-height:1.1;">Diocesan Youth Camp 2025</div>
+            </div>
+            <div style="font-size:5.5pt; color:#666;">📍 Bacolod City, Negros Occ.</div>
+          </div>
+          <!-- Event Card 3 -->
+          <div style="background:#FFFFFF; border:1px solid #CCC; border-radius:4px; padding:6px;">
+            <div style="display:flex; gap:6px; align-items:center; margin-bottom:3px;">
+              <div style="background:#1E1E1E; color:#FFF; padding:2px 4px; border-radius:3px; text-align:center; font-size:6pt; font-weight:bold; width:28px;">
+                15<br><span style="font-size:4.5pt; text-transform:uppercase;">Aug</span>
+              </div>
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; line-height:1.1;">Harvest Thanksgiving Festival</div>
+            </div>
+            <div style="font-size:5.5pt; color:#666;">📍 Cathedral of Resurrection</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 7: Quick Links Bar (6 Columns) -->
+      <div style="display:grid; grid-template-columns: repeat(6, 1fr); gap:4px;">
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:5px; border-radius:3px; text-align:center;">
+          <div style="font-size:7pt; font-weight:bold; color:#1E1E1E;">Find a Church</div>
+          <div style="font-size:5pt; color:#666;">Locate parishes</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:5px; border-radius:3px; text-align:center;">
+          <div style="font-size:7pt; font-weight:bold; color:#1E1E1E;">About Diocese</div>
+          <div style="font-size:5pt; color:#666;">History &amp; vision</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:5px; border-radius:3px; text-align:center;">
+          <div style="font-size:7pt; font-weight:bold; color:#1E1E1E;">Ministries</div>
+          <div style="font-size:5pt; color:#666;">Outreach programs</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:5px; border-radius:3px; text-align:center;">
+          <div style="font-size:7pt; font-weight:bold; color:#1E1E1E;">Resources</div>
+          <div style="font-size:5pt; color:#666;">Canons &amp; forms</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:5px; border-radius:3px; text-align:center;">
+          <div style="font-size:7pt; font-weight:bold; color:#1E1E1E;">Photo Gallery</div>
+          <div style="font-size:5pt; color:#666;">Event albums</div>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #CCC; padding:5px; border-radius:3px; text-align:center;">
+          <div style="font-size:7pt; font-weight:bold; color:#1E1E1E;">Contact Us</div>
+          <div style="font-size:5pt; color:#666;">Inquiries &amp; map</div>
+        </div>
+      </div>
+
+      <!-- Section 8: Public Footer -->
+      <div style="background:#1E1E1E; color:#FFFFFF; padding:8px 12px; border-radius:4px; font-size:6.5pt; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Episcopal Diocese of Central Philippines</strong> &bull; Diocesan Office, Iloilo City, Philippines
+        </div>
+        <div style="color:#CCCCCC;">
+          © 2026 EDCP. All Rights Reserved.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 1 of 3: Public Homepage Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 2: PUBLIC HISTORY WIREFRAME ================= -->
+  <div class="page-title">EDCP Public Portal &bull; Low-Fidelity UI Wireframe (Pure Grayscale)</div>
+  <div class="page-sub">Page 2: Diocesan History &amp; Timeline Layout Specification (history.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame" style="padding: 12px;">
+
+    <div class="wf-grid" style="gap: 6px;">
+
+      <!-- Section 1: Public Header Navigation Bar -->
+      <div style="background:#FFFFFF; border:1px solid #CCCCCC; padding:6px 10px; border-radius:4px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:28px; height:28px; background:#333; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#FFF; font-size:6.5pt; font-weight:bold;">
+            SEAL
+          </div>
+          <div>
+            <div style="font-size:8.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.1;">Episcopal Diocese of Central Philippines</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; font-size:7pt; color:#333; font-weight:600; align-items:center;">
+          <span>Home</span>
+          <span style="font-weight:bold; text-decoration:underline;">About Us ▾ (Active: History)</span>
+          <span>Churches</span>
+          <span>Announcements ▾</span>
+          <span>Ministries</span>
+          <span>Resources ▾</span>
+          <span>Gallery</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:3px; font-size:6.5pt;">Contact Us</span>
+        </div>
+      </div>
+
+      <!-- Section 2: Page Hero Header Banner Block -->
+      <div class="wf-block" style="height: 75px; background:#D0D0D0; border:1px solid #BBBBBB; padding:8px 12px; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-size:6pt; color:#555;">Home › About Us › <strong style="color:#1E1E1E;">History of the Diocese</strong></div>
+        <div style="font-size:6.5pt; text-transform:uppercase; letter-spacing:0.06em; font-weight:bold; color:#555; margin-top:2px;">Our Heritage &amp; Spiritual Journey</div>
+        <div style="font-size:12pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-top:1px;">History of the Diocese</div>
+        <div style="font-size:6.5pt; color:#444;">Tracing over a century of Anglican witness, faithful ministry, and institutional growth across Central Philippines.</div>
+      </div>
+
+      <!-- Section 3: Historical Overview Narrative Card -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px 10px;">
+        <div style="font-size:10pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-bottom:3px;">A Legacy of Faith and Service</div>
+        <div style="font-size:6pt; color:#333; line-height:1.35;">
+          The history of the Episcopal Diocese of Central Philippines is intertwined with the introduction and growth of the Anglican communion in the Philippine archipelago. Beginning in 1898 with early military chaplains, the Missionary District of the Philippine Islands was formally established in 1901 with Bishop Charles Henry Brent...
+        </div>
+        <div style="font-size:6pt; color:#333; line-height:1.35; margin-top:3px;">
+          In 1971, the <strong>Episcopal Diocese of Central Philippines (EDCP)</strong> was formally created, with Bishop Benito C. Cabanban installed as 1st Diocesan Bishop. In 1990, EDCP joined sister dioceses in forming the autonomous ECP Province.
+        </div>
+      </div>
+
+      <!-- Section 4: Chronological Milestones Section Header with Underline Accent Bar -->
+      <div style="margin-top:4px; margin-bottom:4px;">
+        <h2 style="font-size:11pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin:0 0 2px 0;">Chronological Milestones</h2>
+        <div style="width:36px; height:3px; background:#1E1E1E; border-radius:2px;"></div>
+      </div>
+
+      <!-- Section 5: Chronological Milestones Stacked Cards Container (Single Column Full Width Stream) -->
+      <div style="display:flex; flex-direction:column; gap:6px;">
+
+        <!-- Milestone Card 1 -->
+        <div style="background:#FFFFFF; border:1px solid #E0E0E0; border-radius:8px; padding:8px 12px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+          <div style="font-size:9.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-bottom:3px;">
+            First Anglican Worship Services
+          </div>
+          <div style="display:inline-block; background:#F4F4F4; border:1px solid #CCCCCC; padding:1px 8px; border-radius:12px; font-size:6.5pt; font-weight:bold; color:#333333; margin-bottom:4px;">
+            1898
+          </div>
+          <div style="font-size:6pt; color:#444444; line-height:1.35;">
+            Following the end of Spanish rule, early Anglican military chaplains and missionaries celebrated the first regular English-language services in Manila, laying the foundations for Episcopal ministry in the country.
+          </div>
+        </div>
+
+        <!-- Milestone Card 2 -->
+        <div style="background:#FFFFFF; border:1px solid #E0E0E0; border-radius:8px; padding:8px 12px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+          <div style="font-size:9.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-bottom:3px;">
+            Establishment of the Missionary District
+          </div>
+          <div style="display:inline-block; background:#F4F4F4; border:1px solid #CCCCCC; padding:1px 8px; border-radius:12px; font-size:6.5pt; font-weight:bold; color:#333333; margin-bottom:4px;">
+            1901
+          </div>
+          <div style="font-size:6pt; color:#444444; line-height:1.35;">
+            The General Convention of the Episcopal Church (USA) officially established the Missionary District of the Philippine Islands. The Rt. Rev. Charles Henry Brent was elected and consecrated as the first Missionary Bishop.
+          </div>
+        </div>
+
+        <!-- Milestone Card 3 -->
+        <div style="background:#FFFFFF; border:1px solid #E0E0E0; border-radius:8px; padding:8px 12px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+          <div style="font-size:9.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-bottom:3px;">
+            Foundation of St. Luke's Hospital &amp; Cathedral Heights
+          </div>
+          <div style="display:inline-block; background:#F4F4F4; border:1px solid #CCCCCC; padding:1px 8px; border-radius:12px; font-size:6.5pt; font-weight:bold; color:#333333; margin-bottom:4px;">
+            1907
+          </div>
+          <div style="font-size:6pt; color:#444444; line-height:1.35;">
+            Bishop Brent oversaw the opening of St. Luke’s Dispensary in Manila, expanding healthcare mission work. Land in Quezon City was acquired, establishing Cathedral Heights as the eventual administrative and spiritual hub of the Diocese.
+          </div>
+        </div>
+
+        <!-- Milestone Card 4 -->
+        <div style="background:#FFFFFF; border:1px solid #E0E0E0; border-radius:8px; padding:8px 12px; box-shadow:0 1px 3px rgba(0,0,0,0.03);">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:8.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif;">Creation of the Diocese of Central Philippines</div>
+              <div style="display:inline-block; background:#F4F4F4; border:1px solid #CCCCCC; padding:1px 6px; border-radius:10px; font-size:5.5pt; font-weight:bold; color:#333; margin-top:2px;">1971</div>
+            </div>
+            <div style="font-size:5.5pt; color:#555; width:65%;">EDCP formally erected; Rt. Rev. Benito C. Cabanban installed as 1st Diocesan Bishop...</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Section 6: Public Footer -->
+      <div style="background:#1E1E1E; color:#FFFFFF; padding:8px 12px; border-radius:4px; font-size:6.5pt; display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+        <div>
+          <strong>Episcopal Diocese of Central Philippines</strong> &bull; Diocesan Office, Iloilo City, Philippines
+        </div>
+        <div style="color:#CCCCCC;">
+          © 2026 EDCP. All Rights Reserved.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 2 of 3: Public History &amp; Timeline Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ================= PAGE 3: PUBLIC VISION & MISSION WIREFRAME ================= -->
+  <div class="page-title">EDCP Public Portal &bull; Low-Fidelity UI Wireframe (Pure Grayscale)</div>
+  <div class="page-sub">Page 3: Vision &amp; Mission Layout Specification (vision_mission.html)</div>
+
+  <!-- Clean Canvas Frame -->
+  <div class="figma-frame" style="padding: 12px;">
+
+    <div class="wf-grid" style="gap: 6px;">
+
+      <!-- Section 1: Public Header Navigation Bar -->
+      <div style="background:#FFFFFF; border:1px solid #CCCCCC; padding:6px 10px; border-radius:4px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:28px; height:28px; background:#333; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#FFF; font-size:6.5pt; font-weight:bold;">
+            SEAL
+          </div>
+          <div>
+            <div style="font-size:8.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.1;">Episcopal Diocese of Central Philippines</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; font-size:7pt; color:#333; font-weight:600; align-items:center;">
+          <span>Home</span>
+          <span style="font-weight:bold; text-decoration:underline;">About Us ▾ (Active: Vision &amp; Mission)</span>
+          <span>Churches</span>
+          <span>Announcements ▾</span>
+          <span>Ministries</span>
+          <span>Resources ▾</span>
+          <span>Gallery</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:3px; font-size:6.5pt;">Contact Us</span>
+        </div>
+      </div>
+
+      <!-- Section 2: Page Hero Header Banner Block with Anchor Pills -->
+      <div class="wf-block" style="height: 80px; background:#D0D0D0; border:1px solid #BBBBBB; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; text-align:center; position:relative;">
+        <div style="font-size:6pt; color:#555;">Home › About Us › <strong style="color:#1E1E1E;">Vision &amp; Mission</strong></div>
+        <div style="font-size:6.5pt; text-transform:uppercase; letter-spacing:0.06em; font-weight:bold; color:#555; margin-top:2px;">Who We Are &amp; Where We Are Going</div>
+        <div style="font-size:12pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-top:1px;">Vision &amp; Mission</div>
+        <div style="font-size:6.5pt; color:#444;">The guiding convictions that shape our life together as the people of God in Central Philippines.</div>
+        <div style="display:flex; justify-content:center; gap:6px; margin-top:4px;">
+          <span style="background:#1E1E1E; color:#FFF; padding:1px 8px; border-radius:10px; font-size:5.5pt; font-weight:bold;">Vision</span>
+          <span style="background:#FFFFFF; border:1px solid #1E1E1E; color:#1E1E1E; padding:1px 8px; border-radius:10px; font-size:5.5pt; font-weight:bold;">Mission</span>
+        </div>
+      </div>
+
+      <!-- Section 3: Our Vision Layout (2 Columns) -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:10px 12px;">
+        <div style="display:flex; align-items:center; gap:4px; margin-bottom:4px;">
+          <span style="font-size:10pt;">✝</span>
+          <span style="font-size:7pt; font-weight:bold; text-transform:uppercase; color:#666;">Our Vision</span>
+        </div>
+        <div style="display:grid; grid-template-columns: 2.2fr 1fr; gap:10px; align-items:flex-start;">
+          <!-- Left Text Col -->
+          <div>
+            <div style="font-size:11pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.25; margin-bottom:4px;">
+              A Diocese where all people are <em>made whole in Christ</em> and empowered to serve.
+            </div>
+            <div style="width:30px; height:2px; background:#1E1E1E; margin-bottom:4px;"></div>
+            <div style="font-size:6pt; color:#444; line-height:1.35;">
+              We envision a Diocese that is alive with the Spirit — where every parish is a vibrant community of worship, discipleship, and mission; where no one is turned away at the door...
+            </div>
+            <div style="font-size:6pt; color:#444; line-height:1.35; margin-top:3px;">
+              This vision calls us to look beyond the walls of our churches and into the neighbourhoods, schools, and hospitals where Christ is already at work...
+            </div>
+          </div>
+          <!-- Right Highlight Quote Card -->
+          <div style="background:#F9F9F9; border:1px solid #CCCCCC; border-left:3px solid #1E1E1E; border-radius:4px; padding:8px;">
+            <div style="font-size:7.5pt; font-style:italic; font-family:Georgia, serif; color:#1E1E1E; line-height:1.2;">
+              "Where there is no vision, the people perish."
+            </div>
+            <div style="font-size:6pt; font-weight:bold; color:#666; text-align:right; margin-top:2px;">— Proverbs 29:18</div>
+            <div style="border-top:1px solid #E0E0E0; margin-top:4px; padding-top:4px; font-size:5.5pt; color:#555;">
+              Our vision is a call to faithfulness rooted in the promises of God and the needs of the people we serve.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Our Mission Section (Full Width Dark Block) -->
+      <div class="wf-block" style="background:#1E1E1E; color:#FFFFFF; border-radius:6px; padding:10px 14px; text-align:center;">
+        <div style="font-size:6.5pt; font-weight:bold; text-transform:uppercase; letter-spacing:0.06em; color:#CCCCCC;">Our Mission</div>
+        <div style="font-size:12pt; font-weight:bold; font-family:Georgia, serif; color:#FFFFFF; margin:2px 0;">
+          Proclaiming the Gospel, Serving the People, Building the Church.
+        </div>
+        <div style="width:40px; height:2px; background:#FFFFFF; margin:4px auto 6px auto;"></div>
+        <div style="font-size:6.5pt; color:#E0E0E0; line-height:1.4; max-width:90%; margin:0 auto;">
+          The mission of the Episcopal Diocese of Central Philippines is to proclaim the Good News of Jesus Christ through Word and Sacrament, to grow disciples who love God and neighbour, and to serve the poor, the marginalised, and the vulnerable with the compassion of Christ — all to the glory of God and the flourishing of the people of Central Philippines.
+        </div>
+      </div>
+
+      <!-- Section 5: Call to Action Box -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px 12px; text-align:center;">
+        <div style="font-size:8.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif;">Be Part of What God Is Doing in Central Philippines</div>
+        <div style="font-size:6pt; color:#666; margin:2px 0 6px 0;">Whether you are seeking a spiritual home, looking to serve, or wanting to learn more — we invite you to take the next step.</div>
+        <div style="display:flex; justify-content:center; gap:8px;">
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 10px; border-radius:3px; font-size:6pt; font-weight:bold;">Find a Church Near You</span>
+          <span style="background:#F0F0F0; border:1px solid #CCC; color:#1E1E1E; padding:3px 10px; border-radius:3px; font-size:6pt; font-weight:bold;">Contact the Diocese</span>
+        </div>
+      </div>
+
+      <!-- Section 6: Public Footer -->
+      <div style="background:#1E1E1E; color:#FFFFFF; padding:8px 12px; border-radius:4px; font-size:6.5pt; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Episcopal Diocese of Central Philippines</strong> &bull; Diocesan Office, Iloilo City, Philippines
+        </div>
+        <div style="color:#CCCCCC;">
+          © 2026 EDCP. All Rights Reserved.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 3 of 4: Public Vision &amp; Mission Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- PAGE 4: BISHOP'S PROFILE (bishop.html) WIREFRAME -->
+  <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1E1E1E; padding-bottom:6px; margin-bottom:10px;">
+    <div>
+      <div class="page-title">EDCP Public Viewer — Page Wireframe (Page 4 of 4)</div>
+      <div class="page-sub">Public Website Interface &bull; Bishop's Profile Page (<code style="background:#E0E0E0; padding:1px 4px; border-radius:3px;">bishop.html</code>)</div>
+    </div>
+    <div style="text-align:right;">
+      <span style="background:#1E1E1E; color:#FFF; font-size:7pt; padding:3px 8px; border-radius:3px; font-weight:600;">PUBLIC VIEW &bull; BISHOP'S PROFILE</span>
+    </div>
+  </div>
+
+  <div class="figma-frame">
+    <div class="wf-grid">
+      
+      <!-- Section 1: Header / Top Bar & Navigation -->
+      <div class="wf-block" style="background:#F9F9F9; border:1px solid #CCCCCC; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:24px; height:24px; background:#D0D0D0; border:1px dashed #666; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:6pt; font-weight:bold;">SEAL</div>
+          <div>
+            <div style="font-size:7.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.1;">Episcopal Diocese of Central Philippines</div>
+            <div style="font-size:5.5pt; color:#666;">Official Diocesan Public Portal</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; font-size:7pt; color:#333; font-weight:600; align-items:center;">
+          <span>Home</span>
+          <span style="font-weight:bold; text-decoration:underline;">About Us ▾ (Active: Bishop's Profile)</span>
+          <span>Churches</span>
+          <span>Announcements ▾</span>
+          <span>Ministries</span>
+          <span>Resources ▾</span>
+          <span>Gallery</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:3px; font-size:6.5pt;">Contact Us</span>
+        </div>
+      </div>
+
+      <!-- Section 2: Hero Header Banner Block -->
+      <div class="wf-block" style="height: 75px; background:#D0D0D0; border:1px solid #BBBBBB; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; text-align:center; position:relative;">
+        <div style="font-size:6pt; color:#555;">Home › About Us › <strong style="color:#1E1E1E;">Bishop's Profile</strong></div>
+        <div style="font-size:6.5pt; text-transform:uppercase; letter-spacing:0.06em; font-weight:bold; color:#555; margin-top:2px;">About the Diocese</div>
+        <div style="font-size:12pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-top:1px;">The Diocesan Bishop</div>
+        <div style="font-size:6.5pt; color:#444;">Spiritual leader and chief shepherd of the Episcopal Diocese of Central Philippines</div>
+      </div>
+
+      <!-- Section 3: Profile & Bio Layout (2 Columns: Sidebar Photo/Facts + Bio Content) -->
+      <div style="display:grid; grid-template-columns: 1fr 2.4fr; gap:10px; align-items:flex-start;">
+        
+        <!-- Left Sidebar Column: Photo Card & Quick Facts -->
+        <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px; display:flex; flex-direction:column; gap:6px;">
+          <!-- Photo Placeholder -->
+          <div style="width:100%; height:110px; background:#E5E5E5; border:1px dashed #999; border-radius:4px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:4px;">
+            <span style="font-size:16pt; color:#666;">👤</span>
+            <span style="font-size:6.5pt; font-weight:bold; color:#333; margin-top:2px;">[ Bishop Photo Image ]</span>
+            <span style="font-size:5.5pt; color:#666;">The Rt. Rev. [Bishop Name]</span>
+          </div>
+
+          <!-- Quick ID Card -->
+          <div style="background:#F0F0F0; border:1px solid #DDD; border-radius:4px; padding:6px; text-align:center;">
+            <div style="font-size:7pt; font-weight:bold; color:#1E1E1E;">The Rt. Rev. [Bishop Name]</div>
+            <div style="font-size:6pt; font-weight:600; color:#555;">Diocesan Bishop</div>
+            <div style="font-size:5.5pt; color:#777;">Episcopal Diocese of Central Philippines</div>
+          </div>
+
+          <!-- Key Facts Table -->
+          <div style="font-size:6pt;">
+            <div style="display:flex; justify-content:space-between; border-bottom:1px solid #EEE; padding:2px 0;">
+              <span style="color:#666;">📅 Installed:</span>
+              <span style="font-weight:bold; color:#1E1E1E;">[Installation Date]</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; border-bottom:1px solid #EEE; padding:2px 0;">
+              <span style="color:#666;">✝ Ordained Priest:</span>
+              <span style="font-weight:bold; color:#1E1E1E;">[Ordination Year]</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; border-bottom:1px solid #EEE; padding:2px 0;">
+              <span style="color:#666;">📍 Jurisdiction:</span>
+              <span style="font-weight:bold; color:#1E1E1E;">Central Philippines</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding:2px 0;">
+              <span style="color:#666;">🏛 See City:</span>
+              <span style="font-weight:bold; color:#1E1E1E;">Iloilo City, PH</span>
+            </div>
+          </div>
+
+          <div style="background:#1E1E1E; color:#FFF; text-align:center; padding:4px; border-radius:3px; font-size:6pt; font-weight:bold; cursor:pointer;">
+            ✉ Read Bishop's Message
+          </div>
+        </div>
+
+        <!-- Right Main Column: Biography & Installation Highlight -->
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <!-- Bio Narrative Box -->
+          <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:10px 12px;">
+            <div style="font-size:6pt; text-transform:uppercase; font-weight:bold; color:#666; letter-spacing:0.05em;">Biography</div>
+            <div style="font-size:10pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin:1px 0 3px 0;">The Rt. Rev. [Bishop Name]</div>
+            <div style="width:30px; height:2px; background:#1E1E1E; margin-bottom:6px;"></div>
+
+            <div style="font-size:6pt; color:#333; line-height:1.35; display:flex; flex-direction:column; gap:4px;">
+              <p style="margin:0;">The Right Reverend [Bishop Name] serves as the Diocesan Bishop of the Episcopal Diocese of Central Philippines, having been duly elected by the Diocesan Convention and consecrated to the episcopate. He leads the Diocese with a vision rooted in scripture and Anglican tradition.</p>
+              <p style="margin:0;">Born and raised in [Birthplace], the Bishop felt the call to ordained ministry at a young age, entering the seminary and pursuing theological formation, parish service, and missionary outreach.</p>
+              <p style="margin:0;">Before his election as Diocesan Bishop, he served in parish ministry, diocesan administration, and ecumenical engagement across urban and rural contexts.</p>
+            </div>
+          </div>
+
+          <!-- Consecration & Installation Highlight Banner -->
+          <div class="wf-block" style="background:#F5F5F5; border:1px solid #BBB; border-left:4px solid #1E1E1E; border-radius:4px; padding:8px 10px; display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:14pt;">⭐</span>
+              <div>
+                <div style="font-size:6pt; font-weight:bold; text-transform:uppercase; color:#555;">Installation &amp; Consecration</div>
+                <div style="font-size:8pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif;">[Full Installation Date]</div>
+                <div style="font-size:5.5pt; color:#666;">Cathedral of the Resurrection, Iloilo City</div>
+              </div>
+            </div>
+            <div style="width:70px; height:40px; background:#DDD; border:1px dashed #888; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:5pt; text-align:center; color:#444;">
+              [ Ceremony Photo ]
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Section 4: Journey in Ministry Timeline Section -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px 12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div>
+            <div style="font-size:5.5pt; text-transform:uppercase; font-weight:bold; color:#666;">Journey in Ministry</div>
+            <div style="font-size:8.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif;">Service &amp; Formation Timeline</div>
+          </div>
+          <span style="font-size:5.5pt; background:#E5E5E5; padding:2px 6px; border-radius:3px; font-weight:600;">1990 – Present</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px;">
+          <div style="background:#F9F9F9; border:1px solid #E0E0E0; border-top:2px solid #666; border-radius:3px; padding:5px;">
+            <div style="font-size:6pt; font-weight:bold; color:#1E1E1E;">1990–1993</div>
+            <div style="font-size:5.5pt; font-weight:600; color:#444;">Academic &amp; M.Div</div>
+            <div style="font-size:5pt; color:#666; margin-top:2px;">B.A. &amp; Master of Divinity seminary formation with honors.</div>
+          </div>
+          <div style="background:#F9F9F9; border:1px solid #E0E0E0; border-top:2px solid #666; border-radius:3px; padding:5px;">
+            <div style="font-size:6pt; font-weight:bold; color:#1E1E1E;">1994–1995</div>
+            <div style="font-size:5.5pt; font-weight:600; color:#444;">Deacon &amp; Priest</div>
+            <div style="font-size:5pt; color:#666; margin-top:2px;">Ordained Deacon (1994) &amp; Holy Priesthood (1995).</div>
+          </div>
+          <div style="background:#F9F9F9; border:1px solid #E0E0E0; border-top:2px solid #666; border-radius:3px; padding:5px;">
+            <div style="font-size:6pt; font-weight:bold; color:#1E1E1E;">1995–2018</div>
+            <div style="font-size:5.5pt; font-weight:600; color:#444;">Rector &amp; Canon</div>
+            <div style="font-size:5pt; color:#666; margin-top:2px;">Curate, Parish Rector, D.Min (2008), Canon to Ordinary.</div>
+          </div>
+          <div style="background:#1E1E1E; color:#FFFFFF; border-radius:3px; padding:5px;">
+            <div style="font-size:6pt; font-weight:bold; color:#FFF;">2018–Present</div>
+            <div style="font-size:5.5pt; font-weight:600; color:#EEE;">Diocesan Bishop</div>
+            <div style="font-size:5pt; color:#CCC; margin-top:2px;">Chief pastor &amp; teacher overseeing all diocesan parishes.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Pastoral Letter / Bishop's Message Section -->
+      <div class="wf-block" style="background:#F9F9F9; border:1px solid #CCC; border-radius:6px; padding:8px 12px;">
+        <div style="display:grid; grid-template-columns: 2.2fr 1fr; gap:10px; align-items:flex-start;">
+          <div>
+            <div style="font-size:5.5pt; text-transform:uppercase; font-weight:bold; color:#666;">Pastoral Letter</div>
+            <div style="font-size:9pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-bottom:3px;">A Message from the Bishop</div>
+            <div style="font-size:6pt; font-style:italic; color:#333; line-height:1.3;">"Dear Friends in Christ, Grace and peace to you in the name of our Lord Jesus Christ. It is with great joy and deep humility that I address you as your Bishop... In every parish and mission across this Diocese, there is one body, one Spirit, one Lord."</div>
+            <div style="font-size:5.5pt; font-weight:bold; color:#1E1E1E; margin-top:4px;">— + [Bishop Name], Diocesan Bishop</div>
+          </div>
+          <div style="background:#FFFFFF; border:1px solid #DDD; border-left:3px solid #1E1E1E; border-radius:4px; padding:6px; text-align:center;">
+            <div style="font-size:10pt;">✝</div>
+            <div style="font-size:6pt; font-style:italic; font-family:Georgia, serif; color:#1E1E1E; margin:2px 0;">"I came that they may have life and have it abundantly."</div>
+            <div style="font-size:5.5pt; font-weight:bold; color:#666;">John 10:10</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6: Public Footer -->
+      <div style="background:#1E1E1E; color:#FFFFFF; padding:6px 12px; border-radius:4px; font-size:6pt; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Episcopal Diocese of Central Philippines</strong> &bull; Diocesan Office, Iloilo City, Philippines
+        </div>
+        <div style="color:#CCCCCC;">
+          © 2026 EDCP. All Rights Reserved.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 4 of 5: Public Bishop's Profile (bishop.html) Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- PAGE 5: SUCCESSION OF BISHOPS (bishop_succession.html) WIREFRAME -->
+  <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1E1E1E; padding-bottom:6px; margin-bottom:10px;">
+    <div>
+      <div class="page-title">EDCP Public Viewer — Page Wireframe (Page 5 of 5)</div>
+      <div class="page-sub">Public Website Interface &bull; Succession of Bishops Page (<code style="background:#E0E0E0; padding:1px 4px; border-radius:3px;">bishop_succession.html</code>)</div>
+    </div>
+    <div style="text-align:right;">
+      <span style="background:#1E1E1E; color:#FFF; font-size:7pt; padding:3px 8px; border-radius:3px; font-weight:600;">PUBLIC VIEW &bull; BISHOP SUCCESSION</span>
+    </div>
+  </div>
+
+  <div class="figma-frame">
+    <div class="wf-grid">
+      
+      <!-- Section 1: Header / Top Bar & Navigation -->
+      <div class="wf-block" style="background:#F9F9F9; border:1px solid #CCCCCC; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:24px; height:24px; background:#D0D0D0; border:1px dashed #666; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:6pt; font-weight:bold;">SEAL</div>
+          <div>
+            <div style="font-size:7.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.1;">Episcopal Diocese of Central Philippines</div>
+            <div style="font-size:5.5pt; color:#666;">Official Diocesan Public Portal</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; font-size:7pt; color:#333; font-weight:600; align-items:center;">
+          <span>Home</span>
+          <span style="font-weight:bold; text-decoration:underline;">About Us ▾ (Active: Succession)</span>
+          <span>Churches</span>
+          <span>Announcements ▾</span>
+          <span>Ministries</span>
+          <span>Resources ▾</span>
+          <span>Gallery</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:3px; font-size:6.5pt;">Contact Us</span>
+        </div>
+      </div>
+
+      <!-- Section 2: Hero Header Banner & Stats Bar Block -->
+      <div class="wf-block" style="height: 80px; background:#D0D0D0; border:1px solid #BBBBBB; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; text-align:center; position:relative;">
+        <div style="font-size:6pt; color:#555;">Home › About Us › <strong style="color:#1E1E1E;">Succession of Bishops</strong></div>
+        <div style="font-size:6.5pt; text-transform:uppercase; letter-spacing:0.06em; font-weight:bold; color:#555; margin-top:2px;">Leadership Through the Ages</div>
+        <div style="font-size:12pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-top:1px;">Succession of Bishops</div>
+        <div style="font-size:6pt; color:#444;">A faithful record of the bishops who have shepherded the Diocese from founding to present.</div>
+        
+        <!-- Hero Quick Stats Bar -->
+        <div style="display:flex; justify-content:center; gap:15px; margin-top:4px; font-size:6pt; border-top:1px solid #BBB; padding-top:3px;">
+          <span><strong>9</strong> Bishops in Succession</span>
+          <span>&bull;</span>
+          <span><strong>120+</strong> Years of Episcopal Leadership</span>
+          <span>&bull;</span>
+          <span><strong>1</strong> Unbroken Apostolic Line</span>
+        </div>
+      </div>
+
+      <!-- Section 3: Current Diocesan Bishop (Featured Card Block) -->
+      <div class="wf-block" style="background:#1E1E1E; color:#FFFFFF; border-radius:6px; padding:10px 12px;">
+        <div style="display:flex; align-items:center; gap:6px; margin-bottom:6px;">
+          <span style="width:6px; height:6px; background:#4CAF50; border-radius:50%; display:inline-block;"></span>
+          <span style="font-size:6pt; font-weight:bold; text-transform:uppercase; letter-spacing:0.05em; color:#CCCCCC;">Current Diocesan Bishop &bull; 9th Bishop</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 80px 1fr 140px; gap:10px; align-items:center;">
+          <!-- Bishop Photo -->
+          <div style="width:75px; height:80px; background:#333; border:1px dashed #777; border-radius:4px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+            <span style="font-size:14pt;">👤</span>
+            <span style="font-size:5pt; color:#AAA;">[ Bishop Photo ]</span>
+            <span style="font-size:6pt; font-weight:bold; color:#FFF;">IX</span>
+          </div>
+
+          <!-- Bishop Info -->
+          <div>
+            <div style="font-size:11pt; font-weight:bold; font-family:Georgia, serif; color:#FFFFFF;">The Rt. Rev. [Bishop Name]</div>
+            <div style="font-size:6.5pt; color:#DDD; margin-bottom:4px;">9th Bishop of the Episcopal Diocese of Central Philippines</div>
+            <div style="font-size:5.5pt; color:#BBB; line-height:1.3;">
+              Serving with distinction, focused on parish expansion, clergy formation, youth engagement, and community development across the region.
+            </div>
+            <div style="display:flex; gap:10px; font-size:5.5pt; color:#AAA; margin-top:4px;">
+              <span>📅 Installed: [Installation Date]</span>
+              <span>📍 Office: Iloilo City</span>
+            </div>
+          </div>
+
+          <!-- Quick Action / Link -->
+          <div style="background:#2C2C2C; border:1px solid #444; border-radius:4px; padding:6px; text-align:center; display:flex; flex-direction:column; gap:4px;">
+            <div style="font-size:5.5pt; color:#CCC;">Full Pastoral &amp; Ministry Details</div>
+            <span style="background:#FFFFFF; color:#1E1E1E; padding:3px 8px; border-radius:3px; font-size:6pt; font-weight:bold; cursor:pointer;">
+              View Full Profile →
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Search, Filter & View Toggle Controls Bar -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:4px; padding:6px 10px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <div style="background:#F0F0F0; border:1px solid #CCC; border-radius:3px; padding:3px 8px; font-size:6pt; color:#666; width:140px;">
+            🔍 Search by name or year...
+          </div>
+          <div style="font-size:6pt; font-weight:600; color:#444;">
+            Filter Era:
+            <span style="background:#1E1E1E; color:#FFF; padding:2px 6px; border-radius:2px; margin-left:2px;">All</span>
+            <span style="background:#F0F0F0; color:#333; padding:2px 6px; border-radius:2px; margin-left:2px;">Episcopal Jurisdiction</span>
+            <span style="background:#F0F0F0; color:#333; padding:2px 6px; border-radius:2px; margin-left:2px;">Diocesan Bishops</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:4px; font-size:6pt;">
+          <span style="background:#1E1E1E; color:#FFF; padding:2px 6px; border-radius:2px; font-weight:bold;">🪟 Cards View</span>
+          <span style="background:#F0F0F0; color:#333; padding:2px 6px; border-radius:2px;">☰ Table View</span>
+        </div>
+      </div>
+
+      <!-- Section 5: Succession Line Grid (Historical Bishops Cards) -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px 12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div style="font-size:7.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif;">Historical Line of Bishops (1st – 8th)</div>
+          <div style="font-size:5.5pt; color:#666;">Showing 8 Historical Shepherds</div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px;">
+          
+          <!-- Card 1 -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <span style="font-size:6pt; font-weight:bold; color:#1E1E1E;">1st Bishop</span>
+              <span style="font-size:5pt; background:#E0E0E0; padding:1px 4px; border-radius:2px;">1901–1918</span>
+            </div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">The Rt. Rev. Charles H. Brent</div>
+            <div style="font-size:5pt; color:#666; margin-top:2px;">First Missionary Bishop of the Philippine Islands.</div>
+          </div>
+
+          <!-- Card 2 -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <span style="font-size:6pt; font-weight:bold; color:#1E1E1E;">2nd Bishop</span>
+              <span style="font-size:5pt; background:#E0E0E0; padding:1px 4px; border-radius:2px;">1920–1940</span>
+            </div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">The Rt. Rev. Gover A. Mosher</div>
+            <div style="font-size:5pt; color:#666; margin-top:2px;">Expanded schools and medical missions across central islands.</div>
+          </div>
+
+          <!-- Card 3 -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <span style="font-size:6pt; font-weight:bold; color:#1E1E1E;">3rd Bishop</span>
+              <span style="font-size:5pt; background:#E0E0E0; padding:1px 4px; border-radius:2px;">1940–1957</span>
+            </div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">The Rt. Rev. Norman S. Binsted</div>
+            <div style="font-size:5pt; color:#666; margin-top:2px;">Shepherded the church through wartime and post-war rebuild.</div>
+          </div>
+
+          <!-- Card 4 -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <span style="font-size:6pt; font-weight:bold; color:#1E1E1E;">4th Bishop</span>
+              <span style="font-size:5pt; background:#E0E0E0; padding:1px 4px; border-radius:2px;">1957–1967</span>
+            </div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">The Rt. Rev. Lyman C. Ogilby</div>
+            <div style="font-size:5pt; color:#666; margin-top:2px;">Prepared the jurisdiction for transition to full autonomy.</div>
+          </div>
+
+          <!-- Card 5 -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <span style="font-size:6pt; font-weight:bold; color:#1E1E1E;">5th Bishop</span>
+              <span style="font-size:5pt; background:#E0E0E0; padding:1px 4px; border-radius:2px;">1967–1975</span>
+            </div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">The Rt. Rev. Benito C. Cabanban</div>
+            <div style="font-size:5pt; color:#666; margin-top:2px;">First Filipino Prime Bishop of the ECP.</div>
+          </div>
+
+          <!-- Card 6 -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <span style="font-size:6pt; font-weight:bold; color:#1E1E1E;">6th Bishop</span>
+              <span style="font-size:5pt; background:#E0E0E0; padding:1px 4px; border-radius:2px;">1975–1989</span>
+            </div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">The Rt. Rev. Manuel C. Lumpias</div>
+            <div style="font-size:5pt; color:#666; margin-top:2px;">First official Diocesan Bishop of Central Philippines.</div>
+          </div>
+
+          <!-- Card 7 -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <span style="font-size:6pt; font-weight:bold; color:#1E1E1E;">7th Bishop</span>
+              <span style="font-size:5pt; background:#E0E0E0; padding:1px 4px; border-radius:2px;">1989–2003</span>
+            </div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">The Rt. Rev. Ignacio C. Soliba</div>
+            <div style="font-size:5pt; color:#666; margin-top:2px;">Strengthened diocesan institutions and clergy pensions.</div>
+          </div>
+
+          <!-- Card 8 -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <span style="font-size:6pt; font-weight:bold; color:#1E1E1E;">8th Bishop</span>
+              <span style="font-size:5pt; background:#E0E0E0; padding:1px 4px; border-radius:2px;">2003–2018</span>
+            </div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">The Rt. Rev. Dixie C. Taclobao</div>
+            <div style="font-size:5pt; color:#666; margin-top:2px;">Pioneered social development programs and parish growth.</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 6: Public Footer -->
+      <div style="background:#1E1E1E; color:#FFFFFF; padding:6px 12px; border-radius:4px; font-size:6pt; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Episcopal Diocese of Central Philippines</strong> &bull; Diocesan Office, Iloilo City, Philippines
+        </div>
+        <div style="color:#CCCCCC;">
+          © 2026 EDCP. All Rights Reserved.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 5 of 6: Public Succession of Bishops (bishop_succession.html) Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- PAGE 6: CHURCHES DIRECTORY (churches.html) WIREFRAME -->
+  <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1E1E1E; padding-bottom:6px; margin-bottom:10px;">
+    <div>
+      <div class="page-title">EDCP Public Viewer — Page Wireframe (Page 6 of 6)</div>
+      <div class="page-sub">Public Website Interface &bull; Churches Directory Page (<code style="background:#E0E0E0; padding:1px 4px; border-radius:3px;">churches.html</code>)</div>
+    </div>
+    <div style="text-align:right;">
+      <span style="background:#1E1E1E; color:#FFF; font-size:7pt; padding:3px 8px; border-radius:3px; font-weight:600;">PUBLIC VIEW &bull; CHURCHES DIRECTORY</span>
+    </div>
+  </div>
+
+  <div class="figma-frame">
+    <div class="wf-grid">
+      
+      <!-- Section 1: Header / Top Bar & Navigation -->
+      <div class="wf-block" style="background:#F9F9F9; border:1px solid #CCCCCC; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:24px; height:24px; background:#D0D0D0; border:1px dashed #666; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:6pt; font-weight:bold;">SEAL</div>
+          <div>
+            <div style="font-size:7.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.1;">Episcopal Diocese of Central Philippines</div>
+            <div style="font-size:5.5pt; color:#666;">Official Diocesan Public Portal</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; font-size:7pt; color:#333; font-weight:600; align-items:center;">
+          <span>Home</span>
+          <span>About Us ▾</span>
+          <span style="font-weight:bold; text-decoration:underline;">Churches (Active)</span>
+          <span>Announcements ▾</span>
+          <span>Ministries</span>
+          <span>Resources ▾</span>
+          <span>Gallery</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:3px; font-size:6.5pt;">Contact Us</span>
+        </div>
+      </div>
+
+      <!-- Section 2: Page Hero Header Banner Block -->
+      <div class="wf-block" style="height: 70px; background:#D0D0D0; border:1px solid #BBBBBB; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; text-align:center; position:relative;">
+        <div style="font-size:6pt; color:#555;">Home › <strong style="color:#1E1E1E;">Churches</strong></div>
+        <div style="font-size:6.5pt; text-transform:uppercase; letter-spacing:0.06em; font-weight:bold; color:#555; margin-top:2px;">Parish Directory &amp; Locations</div>
+        <div style="font-size:12pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-top:1px;">Diocesan Churches Directory</div>
+        <div style="font-size:6pt; color:#444;">Explore Episcopal cathedrals, parishes, and mission stations grouped by province across Central Philippines.</div>
+      </div>
+
+      <!-- Section 3: Search Bar & Multi-Select Filter Controls Row -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px 12px; display:flex; flex-direction:column; gap:6px;">
+        <div style="display:flex; gap:10px; align-items:center;">
+          <!-- Search Box Input -->
+          <div style="flex:1.5; background:#F5F5F5; border:1px solid #CCC; border-radius:4px; padding:4px 8px; display:flex; align-items:center; gap:6px;">
+            <span style="font-size:8pt; color:#666;">🔍</span>
+            <span style="font-size:6pt; color:#888;">Search by church name, priest, city, or address...</span>
+          </div>
+
+          <!-- Province Filter Select -->
+          <div style="flex:1; display:flex; align-items:center; gap:4px; font-size:6pt;">
+            <span style="font-weight:bold; color:#444;">Province:</span>
+            <div style="flex:1; background:#F9F9F9; border:1px solid #CCC; padding:3px 6px; border-radius:3px; color:#1E1E1E; display:flex; justify-content:space-between;">
+              <span>All Provinces</span>
+              <span>▾</span>
+            </div>
+          </div>
+
+          <!-- City Filter Select -->
+          <div style="flex:1; display:flex; align-items:center; gap:4px; font-size:6pt;">
+            <span style="font-weight:bold; color:#444;">City / Town:</span>
+            <div style="flex:1; background:#F9F9F9; border:1px solid #CCC; padding:3px 6px; border-radius:3px; color:#1E1E1E; display:flex; justify-content:space-between;">
+              <span>All Cities</span>
+              <span>▾</span>
+            </div>
+          </div>
+
+          <!-- Reset Filter Button -->
+          <span style="background:#E0E0E0; color:#333; border:1px solid #CCC; padding:3px 8px; border-radius:3px; font-size:5.5pt; font-weight:bold;">Reset Filters</span>
+        </div>
+
+        <!-- Status Count Sub-bar -->
+        <div style="background:#F0F0F0; border-radius:3px; padding:3px 8px; font-size:5.5pt; color:#555; display:flex; justify-content:space-between;">
+          <span>Showing all churches grouped by province</span>
+          <span>15 Total Parishes &amp; Missions</span>
+        </div>
+      </div>
+
+      <!-- Section 4: Province-Grouped Directory Cards Grid -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px 12px; display:flex; flex-direction:column; gap:8px;">
+        
+        <!-- Group 1: Metro Manila (NCR) -->
+        <div>
+          <div style="font-size:7pt; font-weight:bold; color:#1E1E1E; border-bottom:1.5px solid #1E1E1E; padding-bottom:2px; margin-bottom:5px; display:flex; align-items:center; gap:4px;">
+            <span>📍</span> Metro Manila (NCR) <span style="font-size:5.5pt; color:#666; font-weight:normal;">(3 Churches)</span>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:6px;">
+            <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+              <span style="background:#1E1E1E; color:#FFF; font-size:4.5pt; padding:1px 4px; border-radius:2px; font-weight:bold;">Diocesan Cathedral</span>
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; margin-top:2px;">Cathedral of the Holy Trinity</div>
+              <div style="font-size:5pt; color:#666;">📍 Quezon City, Metro Manila</div>
+              <div style="font-size:5pt; color:#1E1E1E; font-weight:bold; margin-top:4px;">View Details &amp; Map →</div>
+            </div>
+            <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+              <span style="background:#E0E0E0; color:#333; font-size:4.5pt; padding:1px 4px; border-radius:2px; font-weight:bold;">Parish</span>
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; margin-top:2px;">St. Stephen's Parish</div>
+              <div style="font-size:5pt; color:#666;">📍 Manila, Metro Manila</div>
+              <div style="font-size:5pt; color:#1E1E1E; font-weight:bold; margin-top:4px;">View Details &amp; Map →</div>
+            </div>
+            <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+              <span style="background:#E0E0E0; color:#333; font-size:4.5pt; padding:1px 4px; border-radius:2px; font-weight:bold;">Parish</span>
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; margin-top:2px;">Church of the Holy Apostles</div>
+              <div style="font-size:5pt; color:#666;">📍 Makati City, Metro Manila</div>
+              <div style="font-size:5pt; color:#1E1E1E; font-weight:bold; margin-top:4px;">View Details &amp; Map →</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 2: Iloilo & Visayas Region -->
+        <div>
+          <div style="font-size:7pt; font-weight:bold; color:#1E1E1E; border-bottom:1.5px solid #1E1E1E; padding-bottom:2px; margin-bottom:5px; display:flex; align-items:center; gap:4px;">
+            <span>📍</span> Iloilo &amp; Visayas Region <span style="font-size:5.5pt; color:#666; font-weight:normal;">(Cathedrals &amp; Parishes)</span>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:6px;">
+            <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+              <span style="background:#1E1E1E; color:#FFF; font-size:4.5pt; padding:1px 4px; border-radius:2px; font-weight:bold;">Cathedral</span>
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; margin-top:2px;">Cathedral of the Resurrection</div>
+              <div style="font-size:5pt; color:#666;">📍 Iloilo City, Iloilo</div>
+              <div style="font-size:5pt; color:#1E1E1E; font-weight:bold; margin-top:4px;">View Details &amp; Map →</div>
+            </div>
+            <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+              <span style="background:#E0E0E0; color:#333; font-size:4.5pt; padding:1px 4px; border-radius:2px; font-weight:bold;">Parish</span>
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; margin-top:2px;">Church of the Holy Spirit</div>
+              <div style="font-size:5pt; color:#666;">📍 Roxas City, Capiz</div>
+              <div style="font-size:5pt; color:#1E1E1E; font-weight:bold; margin-top:4px;">View Details &amp; Map →</div>
+            </div>
+            <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+              <span style="background:#E0E0E0; color:#333; font-size:4.5pt; padding:1px 4px; border-radius:2px; font-weight:bold;">Parish</span>
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; margin-top:2px;">St. Michael &amp; All Angels</div>
+              <div style="font-size:5pt; color:#666;">📍 Kalibo, Aklan</div>
+              <div style="font-size:5pt; color:#1E1E1E; font-weight:bold; margin-top:4px;">View Details &amp; Map →</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Section 5: Interactive Church Details Modal Wireframe Overlay Preview -->
+      <div class="wf-block" style="background:#F4F4F4; border:1px dashed #999; border-radius:6px; padding:8px 10px;">
+        <div style="font-size:5.5pt; font-weight:bold; text-transform:uppercase; color:#666; margin-bottom:4px;">Interactive Detail Modal View (Triggered on Card Click)</div>
+        <div style="background:#FFFFFF; border:1px solid #BBB; border-radius:4px; padding:8px; display:grid; grid-template-columns: 1.5fr 1fr; gap:10px; align-items:center;">
+          <div>
+            <div style="font-size:8pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif;">Cathedral of the Holy Trinity</div>
+            <div style="font-size:5.5pt; color:#666; margin-bottom:4px;">📍 279 E. Rodriguez Sr. Ave, Cathedral Heights, Quezon City</div>
+            <div style="font-size:5.5pt; color:#333; line-height:1.3;">
+              <strong>Rector:</strong> Very Rev. [Priest Name] &bull; <strong>Phone:</strong> (+63 2) 8723-0441<br>
+              <strong>Services:</strong> Holy Eucharist (Sun 8:00 AM &amp; 10:00 AM), Choral Evensong (Sun 5:00 PM)
+            </div>
+          </div>
+          <div style="height:50px; background:#E5E5E5; border:1px dashed #888; border-radius:3px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-size:5pt; color:#555;">
+            <span>🗺 Google Maps Embed</span>
+            <span>[ Interactive Map Location ]</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6: Public Footer -->
+      <div style="background:#1E1E1E; color:#FFFFFF; padding:6px 12px; border-radius:4px; font-size:6pt; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Episcopal Diocese of Central Philippines</strong> &bull; Diocesan Office, Iloilo City, Philippines
+        </div>
+        <div style="color:#CCCCCC;">
+          © 2026 EDCP. All Rights Reserved.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 6 of 7: Public Churches Directory (churches.html) Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- PAGE 7: NEWS & STATEMENTS (news.html) WIREFRAME -->
+  <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1E1E1E; padding-bottom:6px; margin-bottom:10px;">
+    <div>
+      <div class="page-title">EDCP Public Viewer — Page Wireframe (Page 7 of 7)</div>
+      <div class="page-sub">Public Website Interface &bull; News &amp; Statements Page (<code style="background:#E0E0E0; padding:1px 4px; border-radius:3px;">news.html</code>)</div>
+    </div>
+    <div style="text-align:right;">
+      <span style="background:#1E1E1E; color:#FFF; font-size:7pt; padding:3px 8px; border-radius:3px; font-weight:600;">PUBLIC VIEW &bull; NEWS &amp; STATEMENTS</span>
+    </div>
+  </div>
+
+  <div class="figma-frame">
+    <div class="wf-grid">
+      
+      <!-- Section 1: Top Bar & Navigation Header -->
+      <div class="wf-block" style="background:#F9F9F9; border:1px solid #CCCCCC; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:24px; height:24px; background:#D0D0D0; border:1px dashed #666; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:6pt; font-weight:bold;">SEAL</div>
+          <div>
+            <div style="font-size:7.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.1;">Episcopal Diocese of Central Philippines</div>
+            <div style="font-size:5.5pt; color:#666;">Official Diocesan Public Portal</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; font-size:7pt; color:#333; font-weight:600; align-items:center;">
+          <span>Home</span>
+          <span>About Us ▾</span>
+          <span>Churches</span>
+          <span style="font-weight:bold; text-decoration:underline;">Announcements ▾ (Active: News)</span>
+          <span>Ministries</span>
+          <span>Resources ▾</span>
+          <span>Gallery</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:3px; font-size:6.5pt;">Contact Us</span>
+        </div>
+      </div>
+
+      <!-- Section 2: Hero Header Banner Block -->
+      <div class="wf-block" style="height: 70px; background:#D0D0D0; border:1px solid #BBBBBB; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; text-align:center; position:relative;">
+        <div style="font-size:6pt; color:#555;">Home › Announcements › <strong style="color:#1E1E1E;">News</strong></div>
+        <div style="font-size:6.5pt; text-transform:uppercase; letter-spacing:0.06em; font-weight:bold; color:#555; margin-top:2px;">Diocesan Communications</div>
+        <div style="font-size:12pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-top:1px;">News &amp; Statements</div>
+        <div style="font-size:6pt; color:#444;">Official announcements, pastoral letters, ministry updates, and stories of faith from across Central Philippines.</div>
+      </div>
+
+      <!-- Section 3: Filter & Search Dropdown Controls Bar Row -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:6px 10px;">
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr) 70px; gap:6px; align-items:center;">
+          <div>
+            <div style="font-size:5.5pt; font-weight:bold; color:#555;">Ministry Category:</div>
+            <div style="background:#F9F9F9; border:1px solid #CCC; padding:3px 6px; border-radius:3px; font-size:5.5pt; color:#1E1E1E; display:flex; justify-content:space-between;">
+              <span>All Categories</span><span>▾</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:5.5pt; font-weight:bold; color:#555;">Filter by Year:</div>
+            <div style="background:#F9F9F9; border:1px solid #CCC; padding:3px 6px; border-radius:3px; font-size:5.5pt; color:#1E1E1E; display:flex; justify-content:space-between;">
+              <span>All Years</span><span>▾</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:5.5pt; font-weight:bold; color:#555;">Filter by Month:</div>
+            <div style="background:#F9F9F9; border:1px solid #CCC; padding:3px 6px; border-radius:3px; font-size:5.5pt; color:#1E1E1E; display:flex; justify-content:space-between;">
+              <span>All Months</span><span>▾</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:5.5pt; font-weight:bold; color:#555;">Search Keywords:</div>
+            <div style="background:#F5F5F5; border:1px solid #CCC; padding:3px 6px; border-radius:3px; font-size:5.5pt; color:#888; display:flex; align-items:center; gap:4px;">
+              <span>🔍</span> <span>Search keyword...</span>
+            </div>
+          </div>
+          <div style="display:flex; align-items:flex-end; height:100%;">
+            <span style="background:#E0E0E0; border:1px solid #CCC; color:#333; padding:4px 6px; border-radius:3px; font-size:5.5pt; font-weight:bold; width:100%; text-align:center;">Reset</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Featured Lead News Story Banner -->
+      <div class="wf-block" style="background:#F9F9F9; border:1px solid #CCC; border-radius:6px; padding:10px 12px;">
+        <div style="display:grid; grid-template-columns: 1.4fr 2.2fr; gap:10px; align-items:center;">
+          <!-- Featured Image Placeholder -->
+          <div style="height:95px; background:#D5D5D5; border:1px dashed #888; border-radius:4px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:4px; position:relative;">
+            <span style="position:absolute; top:4px; left:4px; background:#1E1E1E; color:#FFF; font-size:4.5pt; padding:1px 5px; border-radius:2px; font-weight:bold;">FEATURED HEADLINE</span>
+            <span style="font-size:14pt; margin-top:8px;">📰</span>
+            <span style="font-size:5.5pt; font-weight:bold; color:#333;">[ Featured Story Image ]</span>
+          </div>
+
+          <!-- Featured Article Content -->
+          <div style="display:flex; flex-direction:column; gap:3px;">
+            <div style="display:flex; align-items:center; gap:6px; font-size:5.5pt;">
+              <span style="background:#1E1E1E; color:#FFF; padding:1px 5px; border-radius:2px; font-weight:bold;">Diocesan News</span>
+              <span style="color:#666;">Nov 14, 2025</span>
+              <span style="color:#888;">&bull; 5 min read</span>
+            </div>
+            <div style="font-size:10pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.2;">
+              45th Annual Diocesan Convention Convenes with Focus on Mission and Community Renewal
+            </div>
+            <div style="font-size:5.5pt; color:#444; line-height:1.35;">
+              Clergy and lay delegates from across Central Philippines gathered at the Diocesan Center Auditorium for three days of worship, legislative synod meetings, and strategic mission planning.
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+              <span style="font-size:5pt; color:#666; font-weight:600;">By Office of Diocesan Communications</span>
+              <span style="background:#1E1E1E; color:#FFF; padding:2px 8px; border-radius:3px; font-size:5.5pt; font-weight:bold;">Read Full Article &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Articles Grid Cards (Recent News & Updates) -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px 12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div>
+            <div style="font-size:5.5pt; text-transform:uppercase; font-weight:bold; color:#666;">Latest Articles</div>
+            <div style="font-size:8.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif;">Recent News &amp; Updates</div>
+          </div>
+          <span style="font-size:5.5pt; color:#666;">Showing 6 articles</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
+          
+          <!-- Card 1: Pastoral Letter -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; overflow:hidden; display:flex; flex-direction:column;">
+            <div style="height:45px; background:#DDD; border-bottom:1px solid #CCC; display:flex; align-items:center; justify-content:center; font-size:5pt; color:#555;">[ Bishop Photo ]</div>
+            <div style="padding:6px; display:flex; flex-direction:column; gap:3px;">
+              <div style="font-size:4.5pt; color:#666;">Dec 01, 2025 &bull; 4 min read</div>
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; line-height:1.2;">Bishop's Advent Pastoral Letter: Walking in Hope</div>
+              <div style="font-size:5pt; color:#555; line-height:1.3;">Annual pastoral message urging peace and hospitality.</div>
+              <div style="font-size:5pt; font-weight:bold; color:#1E1E1E; margin-top:2px;">Read Article &rarr;</div>
+            </div>
+          </div>
+
+          <!-- Card 2: Outreach -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; overflow:hidden; display:flex; flex-direction:column;">
+            <div style="height:45px; background:#DDD; border-bottom:1px solid #CCC; display:flex; align-items:center; justify-content:center; font-size:5pt; color:#555;">[ Medical Mission Photo ]</div>
+            <div style="padding:6px; display:flex; flex-direction:column; gap:3px;">
+              <div style="font-size:4.5pt; color:#666;">Oct 18, 2025 &bull; 3 min read</div>
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; line-height:1.2;">Diocesan Medical Mission Reaches 500 Families</div>
+              <div style="font-size:5pt; color:#555; line-height:1.3;">Free consultations and medicine provided in remote areas.</div>
+              <div style="font-size:5pt; font-weight:bold; color:#1E1E1E; margin-top:2px;">Read Article &rarr;</div>
+            </div>
+          </div>
+
+          <!-- Card 3: Youth -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; overflow:hidden; display:flex; flex-direction:column;">
+            <div style="height:45px; background:#DDD; border-bottom:1px solid #CCC; display:flex; align-items:center; justify-content:center; font-size:5pt; color:#555;">[ Youth Assembly Photo ]</div>
+            <div style="padding:6px; display:flex; flex-direction:column; gap:3px;">
+              <div style="font-size:4.5pt; color:#666;">Aug 12, 2025 &bull; 3 min read</div>
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; line-height:1.2;">Youth Assembly Gathers 200 Young Leaders</div>
+              <div style="font-size:5pt; color:#555; line-height:1.3;">Summit focusing on leadership and climate action.</div>
+              <div style="font-size:5pt; font-weight:bold; color:#1E1E1E; margin-top:2px;">Read Article &rarr;</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Pagination Controls Wireframe -->
+        <div style="display:flex; justify-content:center; align-items:center; gap:6px; margin-top:8px; font-size:5.5pt;">
+          <span style="background:#E0E0E0; border:1px solid #CCC; padding:2px 8px; border-radius:3px; color:#888;">← Previous</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:2px 6px; border-radius:2px; font-weight:bold;">1</span>
+          <span style="background:#F0F0F0; border:1px solid #CCC; padding:2px 6px; border-radius:2px; color:#333;">2</span>
+          <span style="background:#F0F0F0; border:1px solid #CCC; padding:2px 8px; border-radius:3px; color:#1E1E1E; font-weight:bold;">Next →</span>
+        </div>
+      </div>
+
+      <!-- Section 6: Public Footer -->
+      <div style="background:#1E1E1E; color:#FFFFFF; padding:6px 12px; border-radius:4px; font-size:6pt; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Episcopal Diocese of Central Philippines</strong> &bull; Diocesan Office, Iloilo City, Philippines
+        </div>
+        <div style="color:#CCCCCC;">
+          © 2026 EDCP. All Rights Reserved.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 7 of 8: Public News &amp; Statements (news.html) Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- PAGE 8: EVENTS & CALENDAR (events.html) WIREFRAME -->
+  <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1E1E1E; padding-bottom:6px; margin-bottom:10px;">
+    <div>
+      <div class="page-title">EDCP Public Viewer — Page Wireframe (Page 8 of 8)</div>
+      <div class="page-sub">Public Website Interface &bull; Events &amp; Calendar Page (<code style="background:#E0E0E0; padding:1px 4px; border-radius:3px;">events.html</code>)</div>
+    </div>
+    <div style="text-align:right;">
+      <span style="background:#1E1E1E; color:#FFF; font-size:7pt; padding:3px 8px; border-radius:3px; font-weight:600;">PUBLIC VIEW &bull; EVENTS &amp; CALENDAR</span>
+    </div>
+  </div>
+
+  <div class="figma-frame">
+    <div class="wf-grid">
+      
+      <!-- Section 1: Header Bar & Top Navigation -->
+      <div class="wf-block" style="background:#F9F9F9; border:1px solid #CCCCCC; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:24px; height:24px; background:#D0D0D0; border:1px dashed #666; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:6pt; font-weight:bold;">SEAL</div>
+          <div>
+            <div style="font-size:7.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.1;">Episcopal Diocese of Central Philippines</div>
+            <div style="font-size:5.5pt; color:#666;">Official Diocesan Public Portal</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; font-size:7pt; color:#333; font-weight:600; align-items:center;">
+          <span>Home</span>
+          <span>About Us ▾</span>
+          <span>Churches</span>
+          <span style="font-weight:bold; text-decoration:underline;">Announcements ▾ (Active: Events)</span>
+          <span>Ministries</span>
+          <span>Resources ▾</span>
+          <span>Gallery</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:3px; font-size:6.5pt;">Contact Us</span>
+        </div>
+      </div>
+
+      <!-- Section 2: Hero Header Banner Block -->
+      <div class="wf-block" style="height: 70px; background:#D0D0D0; border:1px solid #BBBBBB; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; text-align:center; position:relative;">
+        <div style="font-size:6pt; color:#555;">Home › Announcements › <strong style="color:#1E1E1E;">Events</strong></div>
+        <div style="font-size:6.5pt; text-transform:uppercase; letter-spacing:0.06em; font-weight:bold; color:#555; margin-top:2px;">Diocesan Calendar</div>
+        <div style="font-size:12pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-top:1px;">Diocesan Events &amp; Activities</div>
+        <div style="font-size:6pt; color:#444;">Discover upcoming gatherings, services, conferences, and explore archived past events across Central Philippines.</div>
+      </div>
+
+      <!-- Section 3: Event Scope & Filter Bar Row -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:6px 10px;">
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr) 70px; gap:6px; align-items:center;">
+          <div>
+            <div style="font-size:5.5pt; font-weight:bold; color:#555;">View Scope:</div>
+            <div style="background:#F9F9F9; border:1px solid #CCC; padding:3px 6px; border-radius:3px; font-size:5.5pt; color:#1E1E1E; display:flex; justify-content:space-between;">
+              <span>Upcoming Activities</span><span>▾</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:5.5pt; font-weight:bold; color:#555;">Filter by Month:</div>
+            <div style="background:#F9F9F9; border:1px solid #CCC; padding:3px 6px; border-radius:3px; font-size:5.5pt; color:#1E1E1E; display:flex; justify-content:space-between;">
+              <span>All Months</span><span>▾</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:5.5pt; font-weight:bold; color:#555;">Ministry Category:</div>
+            <div style="background:#F9F9F9; border:1px solid #CCC; padding:3px 6px; border-radius:3px; font-size:5.5pt; color:#1E1E1E; display:flex; justify-content:space-between;">
+              <span>All Categories</span><span>▾</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:5.5pt; font-weight:bold; color:#555;">Search Keywords:</div>
+            <div style="background:#F5F5F5; border:1px solid #CCC; padding:3px 6px; border-radius:3px; font-size:5.5pt; color:#888; display:flex; align-items:center; gap:4px;">
+              <span>🔍</span> <span>Search events...</span>
+            </div>
+          </div>
+          <div style="display:flex; align-items:flex-end; height:100%;">
+            <span style="background:#E0E0E0; border:1px solid #CCC; color:#333; padding:4px 6px; border-radius:3px; font-size:5.5pt; font-weight:bold; width:100%; text-align:center;">Reset</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Events Timeline Schedule & Cards List -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px 12px;">
+        
+        <!-- Timeline Month Divider -->
+        <div style="border-bottom:1.5px solid #1E1E1E; padding-bottom:3px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="background:#1E1E1E; color:#FFF; font-size:5pt; font-weight:bold; padding:2px 6px; border-radius:2px;">CURRENT MONTH</span>
+            <span style="font-size:8pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif;">July 2026 Diocesan Events</span>
+          </div>
+          <span style="font-size:5.5pt; color:#666;">Showing 3 Scheduled Activities</span>
+        </div>
+
+        <!-- Event Row Item 1 (Featured Current Event) -->
+        <div style="background:#F9F9F9; border:1px solid #DDD; border-left:4px solid #1E1E1E; border-radius:4px; padding:8px; display:grid; grid-template-columns: 50px 1.1fr 2fr 100px; gap:8px; align-items:center; margin-bottom:6px;">
+          <!-- Date Badge Box -->
+          <div style="background:#1E1E1E; color:#FFF; border-radius:3px; padding:4px; text-align:center;">
+            <div style="font-size:5pt; font-weight:bold;">JUL</div>
+            <div style="font-size:10pt; font-weight:bold; line-height:1;">25</div>
+            <div style="font-size:4.5pt; color:#AAA;">2026</div>
+          </div>
+          
+          <!-- Event Media Placeholder -->
+          <div style="height:45px; background:#DDD; border:1px dashed #888; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:5pt; color:#555;">
+            [ Event Photo ]
+          </div>
+
+          <!-- Event Details Body -->
+          <div>
+            <div style="display:flex; gap:6px; align-items:center; font-size:5pt;">
+              <span style="background:#E0E0E0; padding:1px 4px; border-radius:2px; font-weight:bold;">Worship &amp; Liturgy</span>
+              <span style="color:#666;">🕒 9:00 AM – 12:00 PM</span>
+            </div>
+            <div style="font-size:8pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin:2px 0;">
+              Feast of St. James the Apostle – Festival Holy Eucharist
+            </div>
+            <div style="font-size:5pt; color:#666;">📍 Cathedral of the Resurrection, Iloilo City</div>
+          </div>
+
+          <!-- Action Button -->
+          <div style="text-align:right;">
+            <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:3px; font-size:5.5pt; font-weight:bold; cursor:pointer;">
+              View Details →
+            </span>
+          </div>
+        </div>
+
+        <!-- Event Row Item 2 (Upcoming Event) -->
+        <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:8px; display:grid; grid-template-columns: 50px 1.1fr 2fr 100px; gap:8px; align-items:center; margin-bottom:6px;">
+          <!-- Date Badge Box -->
+          <div style="background:#E0E0E0; border:1px solid #CCC; color:#1E1E1E; border-radius:3px; padding:4px; text-align:center;">
+            <div style="font-size:5pt; font-weight:bold;">AUG</div>
+            <div style="font-size:10pt; font-weight:bold; line-height:1;">12</div>
+            <div style="font-size:4.5pt; color:#666;">2026</div>
+          </div>
+          
+          <!-- Event Media Placeholder -->
+          <div style="height:45px; background:#DDD; border:1px dashed #888; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:5pt; color:#555;">
+            [ Camp Photo ]
+          </div>
+
+          <!-- Event Details Body -->
+          <div>
+            <div style="display:flex; gap:6px; align-items:center; font-size:5pt;">
+              <span style="background:#E0E0E0; padding:1px 4px; border-radius:2px; font-weight:bold;">Youth &amp; Camps</span>
+              <span style="color:#666;">🕒 3-Day Youth Assembly</span>
+            </div>
+            <div style="font-size:8pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin:2px 0;">
+              Diocesan Youth Leadership Camp &amp; Summit 2026
+            </div>
+            <div style="font-size:5pt; color:#666;">📍 Camp Allen, Episcopal Youth Center, Cavite</div>
+          </div>
+
+          <!-- Action Button -->
+          <div style="text-align:right;">
+            <span style="background:#E0E0E0; color:#1E1E1E; border:1px solid #CCC; padding:3px 8px; border-radius:3px; font-size:5.5pt; font-weight:bold; cursor:pointer;">
+              View Details →
+            </span>
+          </div>
+        </div>
+
+        <!-- Event Row Item 3 (Upcoming Event) -->
+        <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:8px; display:grid; grid-template-columns: 50px 1.1fr 2fr 100px; gap:8px; align-items:center;">
+          <!-- Date Badge Box -->
+          <div style="background:#E0E0E0; border:1px solid #CCC; color:#1E1E1E; border-radius:3px; padding:4px; text-align:center;">
+            <div style="font-size:5pt; font-weight:bold;">OCT</div>
+            <div style="font-size:10pt; font-weight:bold; line-height:1;">15</div>
+            <div style="font-size:4.5pt; color:#666;">2026</div>
+          </div>
+          
+          <!-- Event Media Placeholder -->
+          <div style="height:45px; background:#DDD; border:1px dashed #888; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:5pt; color:#555;">
+            [ Synod Photo ]
+          </div>
+
+          <!-- Event Details Body -->
+          <div>
+            <div style="display:flex; gap:6px; align-items:center; font-size:5pt;">
+              <span style="background:#E0E0E0; padding:1px 4px; border-radius:2px; font-weight:bold;">Conventions</span>
+              <span style="color:#666;">🕒 Annual Convention</span>
+            </div>
+            <div style="font-size:8pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin:2px 0;">
+              46th Diocesan Synod &amp; Clergy Conference
+            </div>
+            <div style="font-size:5pt; color:#666;">📍 Cathedral of the Holy Trinity Complex, Quezon City</div>
+          </div>
+
+          <!-- Action Button -->
+          <div style="text-align:right;">
+            <span style="background:#E0E0E0; color:#1E1E1E; border:1px solid #CCC; padding:3px 8px; border-radius:3px; font-size:5.5pt; font-weight:bold; cursor:pointer;">
+              View Details →
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Section 5: Public Footer -->
+      <div style="background:#1E1E1E; color:#FFFFFF; padding:6px 12px; border-radius:4px; font-size:6pt; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Episcopal Diocese of Central Philippines</strong> &bull; Diocesan Office, Iloilo City, Philippines
+        </div>
+        <div style="color:#CCCCCC;">
+          © 2026 EDCP. All Rights Reserved.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 8 of 9: Public Events &amp; Calendar (events.html) Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- PAGE 9: MINISTRIES & PROGRAMS (ministries.html) WIREFRAME -->
+  <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1E1E1E; padding-bottom:6px; margin-bottom:10px;">
+    <div>
+      <div class="page-title">EDCP Public Viewer — Page Wireframe (Page 9 of 9)</div>
+      <div class="page-sub">Public Website Interface &bull; Ministries &amp; Programs Page (<code style="background:#E0E0E0; padding:1px 4px; border-radius:3px;">ministries.html</code>)</div>
+    </div>
+    <div style="text-align:right;">
+      <span style="background:#1E1E1E; color:#FFF; font-size:7pt; padding:3px 8px; border-radius:3px; font-weight:600;">PUBLIC VIEW &bull; MINISTRIES &amp; PROGRAMS</span>
+    </div>
+  </div>
+
+  <div class="figma-frame">
+    <div class="wf-grid">
+      
+      <!-- Section 1: Header Bar & Top Navigation -->
+      <div class="wf-block" style="background:#F9F9F9; border:1px solid #CCCCCC; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:24px; height:24px; background:#D0D0D0; border:1px dashed #666; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:6pt; font-weight:bold;">SEAL</div>
+          <div>
+            <div style="font-size:7.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.1;">Episcopal Diocese of Central Philippines</div>
+            <div style="font-size:5.5pt; color:#666;">Official Diocesan Public Portal</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; font-size:7pt; color:#333; font-weight:600; align-items:center;">
+          <span>Home</span>
+          <span>About Us ▾</span>
+          <span>Churches</span>
+          <span>Announcements ▾</span>
+          <span style="font-weight:bold; text-decoration:underline;">Ministries (Active)</span>
+          <span>Resources ▾</span>
+          <span>Gallery</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:3px; font-size:6.5pt;">Contact Us</span>
+        </div>
+      </div>
+
+      <!-- Section 2: Hero Header Banner & Metrics Ribbon Block -->
+      <div class="wf-block" style="height: 75px; background:#D0D0D0; border:1px solid #BBBBBB; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; text-align:center; position:relative;">
+        <div style="font-size:5.5pt; text-transform:uppercase; letter-spacing:0.06em; font-weight:bold; color:#555;">Diocesan Service &amp; Witness</div>
+        <div style="font-size:12pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-top:1px;">Ministries &amp; Programs</div>
+        <div style="font-size:6pt; color:#444;">Empowering faith communities, serving the marginalized, and supporting health and education ministries.</div>
+        
+        <!-- Metrics Ribbon -->
+        <div style="display:flex; justify-content:center; gap:14px; margin-top:4px; font-size:5.5pt; border-top:1px solid #BBB; padding-top:3px;">
+          <span><strong>6+</strong> Diocesan Organizations</span>
+          <span>&bull;</span>
+          <span><strong>6</strong> Educational Institutions</span>
+          <span>&bull;</span>
+          <span><strong>4</strong> Hospitals &amp; Healthcare Facilities</span>
+        </div>
+      </div>
+
+      <!-- Section 3: Section Navigation Sub-Tabs Bar -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:4px; padding:4px 8px; display:flex; justify-content:center; gap:12px; font-size:6pt; font-weight:bold;">
+        <span style="background:#1E1E1E; color:#FFF; padding:2px 8px; border-radius:3px;">Diocesan Organizations</span>
+        <span style="background:#F0F0F0; border:1px solid #CCC; padding:2px 8px; border-radius:3px; color:#333;">Educational Institutions (Table)</span>
+        <span style="background:#F0F0F0; border:1px solid #CCC; padding:2px 8px; border-radius:3px; color:#333;">Hospitals &amp; Healthcare (Table)</span>
+      </div>
+
+      <!-- Section 4: Diocesan Organizations Cards Grid (2x2 Sample Grid) -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px 12px;">
+        <div style="font-size:5.5pt; text-transform:uppercase; font-weight:bold; color:#666;">Organization &amp; Discipleship</div>
+        <div style="font-size:8.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-bottom:6px;">Diocesan Organizations &amp; Commissions</div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
+          
+          <!-- Org Card 1: EYM -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">Episcopal Youth Movement (EYM)</div>
+              <span style="background:#E0E0E0; font-size:4.5pt; padding:1px 4px; border-radius:2px; font-weight:bold;">Youth Fellowship</span>
+            </div>
+            <div style="font-size:5pt; color:#555; line-height:1.3;">Nurturing young people in Christian faith, leadership development, and service.</div>
+            <div style="font-size:4.5pt; color:#666; margin-top:4px;">📞 (+63 2) 8722-6180 &bull; ✉ youth@ecphilippines.org</div>
+          </div>
+
+          <!-- Org Card 2: ECW -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">Episcopal Church Women (ECW)</div>
+              <span style="background:#E0E0E0; font-size:4.5pt; padding:1px 4px; border-radius:2px; font-weight:bold;">Women's Ministry</span>
+            </div>
+            <div style="font-size:5pt; color:#555; line-height:1.3;">Empowers women through prayer, retreats, leadership, and charitable outreach.</div>
+            <div style="font-size:4.5pt; color:#666; margin-top:4px;">📞 (+63 2) 8722-6181 &bull; ✉ ecw@ecphilippines.org</div>
+          </div>
+
+          <!-- Org Card 3: BSA -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">Brotherhood of St. Andrew (BSA)</div>
+              <span style="background:#E0E0E0; font-size:4.5pt; padding:1px 4px; border-radius:2px; font-weight:bold;">Men's Ministry</span>
+            </div>
+            <div style="font-size:5pt; color:#555; line-height:1.3;">Lay fellowship dedicated to daily prayer, Bible study, and parish service.</div>
+            <div style="font-size:4.5pt; color:#666; margin-top:4px;">📞 (+63 2) 8722-6182 &bull; ✉ bsa@ecphilippines.org</div>
+          </div>
+
+          <!-- Org Card 4: E-CARE -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E;">Episcopal Care Dev. (E-CARE)</div>
+              <span style="background:#E0E0E0; font-size:4.5pt; padding:1px 4px; border-radius:2px; font-weight:bold;">Social Dev</span>
+            </div>
+            <div style="font-size:5pt; color:#555; line-height:1.3;">Social development agency executing self-reliance programs and relief.</div>
+            <div style="font-size:4.5pt; color:#666; margin-top:4px;">📞 (+63 2) 8722-6185 &bull; ✉ ecare@ecphilippines.org</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 5: Educational Institutions Data Table Wireframe -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px 12px;">
+        <div style="font-size:5.5pt; text-transform:uppercase; font-weight:bold; color:#666;">Education &amp; Formation</div>
+        <div style="font-size:8.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-bottom:4px;">Diocesan Educational Institutions</div>
+
+        <table style="width:100%; border-collapse:collapse; font-size:5.5pt;">
+          <thead>
+            <tr style="background:#F0F0F0; border-bottom:1px solid #CCC;">
+              <th style="padding:3px; text-align:left;">Institution Name</th>
+              <th style="padding:3px; text-align:left;">Academic Levels</th>
+              <th style="padding:3px; text-align:left;">Location</th>
+              <th style="padding:3px; text-align:left;">Contact &amp; Website</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #EEE;">
+              <td style="padding:3px; font-weight:bold;">Trinity University of Asia</td>
+              <td style="padding:3px;">Higher Education &amp; Basic Ed (K–12)</td>
+              <td style="padding:3px;">Cathedral Heights, Quezon City</td>
+              <td style="padding:3px;">(+63 2) 8721-4581 &bull; tua.edu.ph</td>
+            </tr>
+            <tr style="border-bottom:1px solid #EEE;">
+              <td style="padding:3px; font-weight:bold;">St. Andrew's Theological Seminary (SATS)</td>
+              <td style="padding:3px;">Master of Divinity &amp; Theology</td>
+              <td style="padding:3px;">Cathedral Heights, Quezon City</td>
+              <td style="padding:3px;">(+63 2) 8722-6187 &bull; ecphilippines.org</td>
+            </tr>
+            <tr>
+              <td style="padding:3px; font-weight:bold;">St. Luke's College of Nursing</td>
+              <td style="padding:3px;">BS Nursing &amp; Health Sciences</td>
+              <td style="padding:3px;">E. Rodriguez Sr. Ave, Quezon City</td>
+              <td style="padding:3px;">(+63 2) 8723-0101 &bull; tua.edu.ph</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section 6: Public Footer -->
+      <div style="background:#1E1E1E; color:#FFFFFF; padding:6px 12px; border-radius:4px; font-size:6pt; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Episcopal Diocese of Central Philippines</strong> &bull; Diocesan Office, Iloilo City, Philippines
+        </div>
+        <div style="color:#CCCCCC;">
+          © 2026 EDCP. All Rights Reserved.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 9 of 10: Public Ministries &amp; Programs (ministries.html) Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- PAGE 10: ECP CONSTITUTION & CANONS (constitution_canons.html) WIREFRAME -->
+  <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1E1E1E; padding-bottom:6px; margin-bottom:10px;">
+    <div>
+      <div class="page-title">EDCP Public Viewer — Page Wireframe (Page 10 of 10)</div>
+      <div class="page-sub">Public Website Interface &bull; ECP Constitution &amp; Canons Page (<code style="background:#E0E0E0; padding:1px 4px; border-radius:3px;">constitution_canons.html</code>)</div>
+    </div>
+    <div style="text-align:right;">
+      <span style="background:#1E1E1E; color:#FFF; font-size:7pt; padding:3px 8px; border-radius:3px; font-weight:600;">PUBLIC VIEW &bull; CONSTITUTION &amp; CANONS</span>
+    </div>
+  </div>
+
+  <div class="figma-frame">
+    <div class="wf-grid">
+      
+      <!-- Section 1: Header Bar & Top Navigation -->
+      <div class="wf-block" style="background:#F9F9F9; border:1px solid #CCCCCC; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:24px; height:24px; background:#D0D0D0; border:1px dashed #666; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:6pt; font-weight:bold;">SEAL</div>
+          <div>
+            <div style="font-size:7.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.1;">Episcopal Diocese of Central Philippines</div>
+            <div style="font-size:5.5pt; color:#666;">Official Diocesan Public Portal</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; font-size:7pt; color:#333; font-weight:600; align-items:center;">
+          <span>Home</span>
+          <span>About Us ▾</span>
+          <span>Churches</span>
+          <span>Announcements ▾</span>
+          <span>Ministries</span>
+          <span style="font-weight:bold; text-decoration:underline;">Resources ▾ (Active: Constitution)</span>
+          <span>Gallery</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:3px; font-size:6.5pt;">Contact Us</span>
+        </div>
+      </div>
+
+      <!-- Section 2: Hero Header Banner Block & Download Actions Bar -->
+      <div class="wf-block" style="height: 80px; background:#D0D0D0; border:1px solid #BBBBBB; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; text-align:center; position:relative;">
+        <div style="font-size:5.5pt; text-transform:uppercase; letter-spacing:0.06em; font-weight:bold; color:#555;">Official Ecclesiastical Governance &amp; Law</div>
+        <div style="font-size:12pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-top:1px;">ECP Constitution and Canons</div>
+        <div style="font-size:5.5pt; color:#444;">The supreme governing documents and articles of faith — <em>As amended by the 12th Provincial Synod (2024)</em>.</div>
+        
+        <!-- Action Download Buttons Row -->
+        <div style="display:flex; justify-content:center; gap:8px; margin-top:4px;">
+          <span style="background:#1E1E1E; color:#FFF; padding:2px 8px; border-radius:3px; font-size:5.5pt; font-weight:bold;">📥 Download PDF File</span>
+          <span style="background:#FFFFFF; border:1px solid #1E1E1E; color:#1E1E1E; padding:2px 8px; border-radius:3px; font-size:5.5pt; font-weight:bold;">📄 Download Text Version</span>
+          <span style="background:#F0F0F0; border:1px solid #CCC; color:#333; padding:2px 8px; border-radius:3px; font-size:5.5pt; font-weight:bold;">🖨 Print Document</span>
+        </div>
+      </div>
+
+      <!-- Section 3: Document Live Search & Filter Bar Row -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:4px; padding:6px 10px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="flex:1.5; background:#F5F5F5; border:1px solid #CCC; border-radius:3px; padding:3px 8px; font-size:5.5pt; color:#888; display:flex; align-items:center; gap:6px;">
+          <span>🔍</span> <span>Search by Article, Canon, or keyword (e.g. Synod, Prime Bishop, Standing Committee)...</span>
+        </div>
+        <span style="font-size:5.5pt; color:#555; font-weight:600; margin-left:10px;">Showing complete Constitution &amp; Canons text</span>
+      </div>
+
+      <!-- Section 4: Split Reader Layout (Table of Contents Sidebar + Main Reader) -->
+      <div style="display:grid; grid-template-columns: 1.1fr 2.8fr; gap:10px; align-items:flex-start;">
+        
+        <!-- Left Column: Table of Contents Sidebar -->
+        <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; border-bottom:1px solid #DDD; padding-bottom:3px;">Document Contents</div>
+          
+          <!-- Preamble Link -->
+          <div style="font-size:5.5pt; font-weight:bold; color:#1E1E1E; background:#F0F0F0; padding:2px 4px; border-radius:2px;">Preamble</div>
+
+          <!-- Constitution Articles Group -->
+          <div style="font-size:5.5pt; display:flex; flex-direction:column; gap:2px;">
+            <div style="font-size:5pt; font-weight:bold; text-transform:uppercase; color:#666; margin-top:2px;">The Constitution</div>
+            <div style="color:#1E1E1E; padding-left:4px;">Art. I — Church Province</div>
+            <div style="color:#1E1E1E; padding-left:4px;">Art. II — The Ministry</div>
+            <div style="color:#1E1E1E; padding-left:4px;">Art. III — Provincial Synod</div>
+            <div style="color:#1E1E1E; padding-left:4px;">Art. IV — Prime Bishop</div>
+            <div style="color:#1E1E1E; padding-left:4px;">Art. V — Bishops</div>
+            <div style="color:#1E1E1E; padding-left:4px;">Art. VI — Executive Council</div>
+            <div style="color:#1E1E1E; padding-left:4px;">Art. VII — Dioceses</div>
+          </div>
+
+          <!-- Canons Titles Group -->
+          <div style="font-size:5.5pt; display:flex; flex-direction:column; gap:2px; margin-top:2px;">
+            <div style="font-size:5pt; font-weight:bold; text-transform:uppercase; color:#666;">The Canons</div>
+            <div style="color:#1E1E1E; padding-left:4px;">Title I — Organization &amp; Admin</div>
+            <div style="color:#1E1E1E; padding-left:4px;">Title II — Worship &amp; Laity</div>
+            <div style="color:#1E1E1E; padding-left:4px;">Title III — The Ministry</div>
+            <div style="color:#1E1E1E; padding-left:4px;">Title IV — Discipline</div>
+          </div>
+        </div>
+
+        <!-- Right Column: Document Content Reader -->
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          
+          <!-- Preamble Block -->
+          <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:10px;">
+            <span style="background:#1E1E1E; color:#FFF; font-size:4.5pt; padding:1px 5px; border-radius:2px; font-weight:bold;">Foundational Declaration</span>
+            <div style="font-size:9pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin:2px 0 4px 0;">PREAMBLE</div>
+            <div style="font-size:5.5pt; color:#333; line-height:1.4;">
+              We, The Episcopal Church in the Philippines, declare our unanimous intention to be one Household of Faith, bound together by the common tradition of doctrine, discipline, and worship which we have most thankfully received...
+            </div>
+          </div>
+
+          <!-- Article I Block -->
+          <div class="wf-block" style="background:#F9F9F9; border:1px solid #CCC; border-radius:6px; padding:10px;">
+            <div style="font-size:8.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-bottom:4px;">ARTICLE I. OF THE CHURCH PROVINCE</div>
+            
+            <div style="font-size:5.5pt; color:#333; margin-bottom:4px;">
+              <strong style="color:#1E1E1E;">Section 1. Canonical Status &amp; Anglican Communion:</strong><br>
+              This Province of the Church, known as the Episcopal Church in the Philippines, is a constituent member of the Anglican Communion, upholding and propagating the historic Faith and Order.
+            </div>
+
+            <div style="font-size:5.5pt; color:#333;">
+              <strong style="color:#1E1E1E;">Section 2. Five Marks of Mission:</strong><br>
+              To proclaim the good news of the Kingdom; to baptize and nurture believers; to respond to human needs with loving service; and to safeguard creation.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Section 5: Public Footer -->
+      <div style="background:#1E1E1E; color:#FFFFFF; padding:6px 12px; border-radius:4px; font-size:6pt; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Episcopal Diocese of Central Philippines</strong> &bull; Diocesan Office, Iloilo City, Philippines
+        </div>
+        <div style="color:#CCCCCC;">
+          © 2026 EDCP. All Rights Reserved.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 10 of 11: Public ECP Constitution &amp; Canons (constitution_canons.html) Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- PAGE 11: THE CATECHISM (catechism.html) WIREFRAME -->
+  <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1E1E1E; padding-bottom:6px; margin-bottom:10px;">
+    <div>
+      <div class="page-title">EDCP Public Viewer — Page Wireframe (Page 11 of 11)</div>
+      <div class="page-sub">Public Website Interface &bull; The Catechism Page (<code style="background:#E0E0E0; padding:1px 4px; border-radius:3px;">catechism.html</code>)</div>
+    </div>
+    <div style="text-align:right;">
+      <span style="background:#1E1E1E; color:#FFF; font-size:7pt; padding:3px 8px; border-radius:3px; font-weight:600;">PUBLIC VIEW &bull; THE CATECHISM</span>
+    </div>
+  </div>
+
+  <div class="figma-frame">
+    <div class="wf-grid">
+      
+      <!-- Section 1: Header Bar & Top Navigation -->
+      <div class="wf-block" style="background:#F9F9F9; border:1px solid #CCCCCC; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:24px; height:24px; background:#D0D0D0; border:1px dashed #666; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:6pt; font-weight:bold;">SEAL</div>
+          <div>
+            <div style="font-size:7.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.1;">Episcopal Diocese of Central Philippines</div>
+            <div style="font-size:5.5pt; color:#666;">Official Diocesan Public Portal</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; font-size:7pt; color:#333; font-weight:600; align-items:center;">
+          <span>Home</span>
+          <span>About Us ▾</span>
+          <span>Churches</span>
+          <span>Announcements ▾</span>
+          <span>Ministries</span>
+          <span style="font-weight:bold; text-decoration:underline;">Resources ▾ (Active: Catechism)</span>
+          <span>Gallery</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:3px; font-size:6.5pt;">Contact Us</span>
+        </div>
+      </div>
+
+      <!-- Section 2: Hero Header Banner Block & Download Actions Bar -->
+      <div class="wf-block" style="height: 80px; background:#D0D0D0; border:1px solid #BBBBBB; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; text-align:center; position:relative;">
+        <div style="font-size:5.5pt; text-transform:uppercase; letter-spacing:0.06em; font-weight:bold; color:#555;">An Outline of the Faith</div>
+        <div style="font-size:12pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-top:1px;">The Catechism</div>
+        <div style="font-size:5.5pt; color:#444;">A commentary and instruction providing a brief summary of Church teaching with Q&amp;A and scripture references.</div>
+        
+        <!-- Action Download Buttons Row -->
+        <div style="display:flex; justify-content:center; gap:8px; margin-top:4px;">
+          <span style="background:#1E1E1E; color:#FFF; padding:2px 8px; border-radius:3px; font-size:5.5pt; font-weight:bold;">📥 Download PDF Version</span>
+          <span style="background:#FFFFFF; border:1px solid #1E1E1E; color:#1E1E1E; padding:2px 8px; border-radius:3px; font-size:5.5pt; font-weight:bold;">📄 Download Text Version</span>
+          <span style="background:#F0F0F0; border:1px solid #CCC; color:#333; padding:2px 8px; border-radius:3px; font-size:5.5pt; font-weight:bold;">🖨 Print Catechism</span>
+        </div>
+      </div>
+
+      <!-- Section 3: Topic Search & Filter Bar Row -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:4px; padding:6px 10px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="flex:1.5; background:#F5F5F5; border:1px solid #CCC; border-radius:3px; padding:3px 8px; font-size:5.5pt; color:#888; display:flex; align-items:center; gap:6px;">
+          <span>🔍</span> <span>Search Q&amp;A topics or scripture references (e.g. Sacraments, Baptism, Grace, Commandments)...</span>
+        </div>
+        <span style="font-size:5.5pt; color:#555; font-weight:600; margin-left:10px;">Showing complete Outline of the Faith</span>
+      </div>
+
+      <!-- Section 4: Split Reader Layout (Outline Topics Sidebar + Q&A Cards Body) -->
+      <div style="display:grid; grid-template-columns: 1.1fr 2.8fr; gap:10px; align-items:flex-start;">
+        
+        <!-- Left Column: Topic Index Sidebar -->
+        <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px; display:flex; flex-direction:column; gap:4px;">
+          <div style="font-size:6.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; border-bottom:1px solid #DDD; padding-bottom:3px;">Outline Topics</div>
+          
+          <div style="font-size:5.5pt; display:flex; flex-direction:column; gap:2px;">
+            <div style="font-weight:bold; color:#1E1E1E; background:#F0F0F0; padding:2px 4px; border-radius:2px;">1. Human Nature</div>
+            <div style="color:#1E1E1E; padding-left:4px;">2. God The Father</div>
+            <div style="color:#1E1E1E; padding-left:4px;">3. The Old Covenant</div>
+            <div style="color:#1E1E1E; padding-left:4px;">4. The Ten Commandments</div>
+            <div style="color:#1E1E1E; padding-left:4px;">5. Sin and Redemption</div>
+            <div style="color:#1E1E1E; padding-left:4px;">6. God The Son</div>
+            <div style="color:#1E1E1E; padding-left:4px;">7. The New Covenant</div>
+            <div style="color:#1E1E1E; padding-left:4px;">8. The Creeds</div>
+            <div style="color:#1E1E1E; padding-left:4px;">9. The Holy Spirit</div>
+            <div style="color:#1E1E1E; padding-left:4px;">10. The Holy Scriptures</div>
+            <div style="color:#1E1E1E; padding-left:4px;">11. The Church</div>
+            <div style="color:#1E1E1E; padding-left:4px;">12. The Ministry</div>
+            <div style="color:#1E1E1E; padding-left:4px;">13. Prayer &amp; Worship</div>
+            <div style="color:#1E1E1E; padding-left:4px;">14. The Sacraments</div>
+            <div style="color:#1E1E1E; padding-left:4px;">15. The Christian Hope</div>
+          </div>
+        </div>
+
+        <!-- Right Column: Q&A Interactive Topic Card Reader -->
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          
+          <!-- Topic 01 Card Block -->
+          <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #EEE; padding-bottom:4px; margin-bottom:6px;">
+              <div style="font-size:9pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif;">Human Nature</div>
+              <span style="background:#1E1E1E; color:#FFF; font-size:4.5pt; padding:1px 5px; border-radius:2px; font-weight:bold;">Topic 01</span>
+            </div>
+
+            <!-- Q&A Items List -->
+            <div style="font-size:5.5pt; display:flex; flex-direction:column; gap:5px;">
+              <div style="border-bottom:1px dashed #EEE; padding-bottom:3px;">
+                <div style="font-weight:bold; color:#1E1E1E;"><span style="color:#666;">Q.</span> What are we by nature?</div>
+                <div style="color:#333; margin-top:1px;"><span style="color:#666;">A.</span> We are part of God’s Creation, made in the image of God.</div>
+              </div>
+
+              <div style="border-bottom:1px dashed #EEE; padding-bottom:3px;">
+                <div style="font-weight:bold; color:#1E1E1E;"><span style="color:#666;">Q.</span> What does it mean to be created in the image of God?</div>
+                <div style="color:#333; margin-top:1px;"><span style="color:#666;">A.</span> It means that we are free to make choices: to love, to create, to reason, and to live in harmony with God.</div>
+              </div>
+
+              <div>
+                <div style="font-weight:bold; color:#1E1E1E;"><span style="color:#666;">Q.</span> What help is there for us?</div>
+                <div style="color:#333; margin-top:1px;"><span style="color:#666;">A.</span> Our help is in God, who revealed himself through the prophets and in Jesus Christ.</div>
+              </div>
+            </div>
+
+            <!-- Supporting Scripture Accordion Block -->
+            <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; padding:4px 6px; margin-top:6px; font-size:5pt; color:#555; display:flex; justify-content:space-between; align-items:center;">
+              <span>📖 Supporting Scripture Passages (Genesis 1:26-28, Psalm 8, Romans 3:23)</span>
+              <span>▾</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Section 5: Public Footer -->
+      <div style="background:#1E1E1E; color:#FFFFFF; padding:6px 12px; border-radius:4px; font-size:6pt; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Episcopal Diocese of Central Philippines</strong> &bull; Diocesan Office, Iloilo City, Philippines
+        </div>
+        <div style="color:#CCCCCC;">
+          © 2026 EDCP. All Rights Reserved.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 11 of 12: Public The Catechism (catechism.html) Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- PAGE 12: PHOTO GALLERY (gallery.html) WIREFRAME -->
+  <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1E1E1E; padding-bottom:6px; margin-bottom:10px;">
+    <div>
+      <div class="page-title">EDCP Public Viewer — Page Wireframe (Page 12 of 12)</div>
+      <div class="page-sub">Public Website Interface &bull; Photo Gallery Page (<code style="background:#E0E0E0; padding:1px 4px; border-radius:3px;">gallery.html</code>)</div>
+    </div>
+    <div style="text-align:right;">
+      <span style="background:#1E1E1E; color:#FFF; font-size:7pt; padding:3px 8px; border-radius:3px; font-weight:600;">PUBLIC VIEW &bull; PHOTO GALLERY</span>
+    </div>
+  </div>
+
+  <div class="figma-frame">
+    <div class="wf-grid">
+      
+      <!-- Section 1: Header Bar & Top Navigation -->
+      <div class="wf-block" style="background:#F9F9F9; border:1px solid #CCCCCC; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:24px; height:24px; background:#D0D0D0; border:1px dashed #666; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:6pt; font-weight:bold;">SEAL</div>
+          <div>
+            <div style="font-size:7.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.1;">Episcopal Diocese of Central Philippines</div>
+            <div style="font-size:5.5pt; color:#666;">Official Diocesan Public Portal</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; font-size:7pt; color:#333; font-weight:600; align-items:center;">
+          <span>Home</span>
+          <span>About Us ▾</span>
+          <span>Churches</span>
+          <span>Announcements ▾</span>
+          <span>Ministries</span>
+          <span>Resources ▾</span>
+          <span style="font-weight:bold; text-decoration:underline;">Gallery (Active)</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:3px; font-size:6.5pt;">Contact Us</span>
+        </div>
+      </div>
+
+      <!-- Section 2: Hero Header Banner Block -->
+      <div class="wf-block" style="height: 70px; background:#D0D0D0; border:1px solid #BBBBBB; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; text-align:center; position:relative;">
+        <div style="font-size:5.5pt; text-transform:uppercase; letter-spacing:0.06em; font-weight:bold; color:#555;">Visual Archives</div>
+        <div style="font-size:12pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-top:1px;">Diocesan Photo Gallery</div>
+        <div style="font-size:6pt; color:#444;">Documenting the life, worship, outreach, and fellowship of the Episcopal Diocese of Central Philippines.</div>
+      </div>
+
+      <!-- Section 3: Album Filter Tabs Bar Row -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:4px; padding:4px 8px; display:flex; justify-content:center; gap:8px; font-size:5.5pt; font-weight:bold;">
+        <span style="background:#1E1E1E; color:#FFF; padding:2px 8px; border-radius:3px;">All Photos (12)</span>
+        <span style="background:#F0F0F0; border:1px solid #CCC; padding:2px 8px; border-radius:3px; color:#333;">Conventions (3)</span>
+        <span style="background:#F0F0F0; border:1px solid #CCC; padding:2px 8px; border-radius:3px; color:#333;">Worship &amp; Liturgy (3)</span>
+        <span style="background:#F0F0F0; border:1px solid #CCC; padding:2px 8px; border-radius:3px; color:#333;">Outreach &amp; Service (2)</span>
+        <span style="background:#F0F0F0; border:1px solid #CCC; padding:2px 8px; border-radius:3px; color:#333;">Youth &amp; Education (2)</span>
+        <span style="background:#F0F0F0; border:1px solid #CCC; padding:2px 8px; border-radius:3px; color:#333;">Parish Life (2)</span>
+      </div>
+
+      <!-- Section 4: Featured Collections Albums Grid (4 Cards Grid) -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px 12px;">
+        <div style="font-size:5.5pt; text-transform:uppercase; font-weight:bold; color:#666;">Featured Collections</div>
+        <div style="font-size:8.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-bottom:6px;">Photo Albums Overview</div>
+
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px;">
+          
+          <!-- Album 1: Conventions -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; overflow:hidden;">
+            <div style="height:50px; background:#D5D5D5; border-bottom:1px solid #CCC; display:flex; align-items:center; justify-content:center; font-size:5pt; color:#444; position:relative;">
+              <span style="position:absolute; top:2px; right:2px; background:#1E1E1E; color:#FFF; font-size:4pt; padding:1px 4px; border-radius:2px;">3 Photos</span>
+              [ Convention Cover ]
+            </div>
+            <div style="padding:5px; font-size:5pt;">
+              <div style="font-weight:bold; color:#1E1E1E;">Diocesan Conventions</div>
+              <div style="color:#666; font-size:4.5pt; margin-top:2px;">Annual gathering highlights and synod meetings.</div>
+            </div>
+          </div>
+
+          <!-- Album 2: Worship -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; overflow:hidden;">
+            <div style="height:50px; background:#D5D5D5; border-bottom:1px solid #CCC; display:flex; align-items:center; justify-content:center; font-size:5pt; color:#444; position:relative;">
+              <span style="position:absolute; top:2px; right:2px; background:#1E1E1E; color:#FFF; font-size:4pt; padding:1px 4px; border-radius:2px;">3 Photos</span>
+              [ Worship Cover ]
+            </div>
+            <div style="padding:5px; font-size:5pt;">
+              <div style="font-weight:bold; color:#1E1E1E;">Worship &amp; Liturgy</div>
+              <div style="color:#666; font-size:4.5pt; margin-top:2px;">Solemn Eucharist, consecrations, and feast days.</div>
+            </div>
+          </div>
+
+          <!-- Album 3: Outreach -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; overflow:hidden;">
+            <div style="height:50px; background:#D5D5D5; border-bottom:1px solid #CCC; display:flex; align-items:center; justify-content:center; font-size:5pt; color:#444; position:relative;">
+              <span style="position:absolute; top:2px; right:2px; background:#1E1E1E; color:#FFF; font-size:4pt; padding:1px 4px; border-radius:2px;">2 Photos</span>
+              [ Outreach Cover ]
+            </div>
+            <div style="padding:5px; font-size:5pt;">
+              <div style="font-weight:bold; color:#1E1E1E;">Outreach &amp; Missions</div>
+              <div style="color:#666; font-size:4.5pt; margin-top:2px;">Community health, relief, and service projects.</div>
+            </div>
+          </div>
+
+          <!-- Album 4: Youth -->
+          <div style="background:#F9F9F9; border:1px solid #DDD; border-radius:4px; overflow:hidden;">
+            <div style="height:50px; background:#D5D5D5; border-bottom:1px solid #CCC; display:flex; align-items:center; justify-content:center; font-size:5pt; color:#444; position:relative;">
+              <span style="position:absolute; top:2px; right:2px; background:#1E1E1E; color:#FFF; font-size:4pt; padding:1px 4px; border-radius:2px;">2 Photos</span>
+              [ Youth Cover ]
+            </div>
+            <div style="padding:5px; font-size:5pt;">
+              <div style="font-weight:bold; color:#1E1E1E;">Youth &amp; Formation</div>
+              <div style="color:#666; font-size:4.5pt; margin-top:2px;">Youth camps, summits, and Bible studies.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 5: Photo Gallery Thumbnail Grid with Lightbox Trigger Preview -->
+      <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:8px 12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <div style="font-size:7.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif;">Diocesan Image Archive (4x2 Thumbnail Grid)</div>
+          <span style="font-size:5pt; color:#666;">Showing 12 of 12 photographs</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px;">
+          <div style="height:40px; background:#E0E0E0; border:1px dashed #999; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:4.5pt; color:#444;">📷 Photo 1 (Convention)</div>
+          <div style="height:40px; background:#E0E0E0; border:1px dashed #999; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:4.5pt; color:#444;">📷 Photo 2 (Worship)</div>
+          <div style="height:40px; background:#E0E0E0; border:1px dashed #999; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:4.5pt; color:#444;">📷 Photo 3 (Outreach)</div>
+          <div style="height:40px; background:#E0E0E0; border:1px dashed #999; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:4.5pt; color:#444;">📷 Photo 4 (Youth Camp)</div>
+        </div>
+      </div>
+
+      <!-- Section 6: Public Footer -->
+      <div style="background:#1E1E1E; color:#FFFFFF; padding:6px 12px; border-radius:4px; font-size:6pt; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Episcopal Diocese of Central Philippines</strong> &bull; Diocesan Office, Iloilo City, Philippines
+        </div>
+        <div style="color:#CCCCCC;">
+          © 2026 EDCP. All Rights Reserved.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 12 of 13: Public Photo Gallery (gallery.html) Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- PAGE 13: CONTACT US (contact.html) WIREFRAME -->
+  <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1E1E1E; padding-bottom:6px; margin-bottom:10px;">
+    <div>
+      <div class="page-title">EDCP Public Viewer — Page Wireframe (Page 13 of 13)</div>
+      <div class="page-sub">Public Website Interface &bull; Contact Us &amp; Online Inquiry Page (<code style="background:#E0E0E0; padding:1px 4px; border-radius:3px;">contact.html</code>)</div>
+    </div>
+    <div style="text-align:right;">
+      <span style="background:#1E1E1E; color:#FFF; font-size:7pt; padding:3px 8px; border-radius:3px; font-weight:600;">PUBLIC VIEW &bull; CONTACT US</span>
+    </div>
+  </div>
+
+  <div class="figma-frame">
+    <div class="wf-grid">
+      
+      <!-- Section 1: Header Bar & Top Navigation -->
+      <div class="wf-block" style="background:#F9F9F9; border:1px solid #CCCCCC; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="width:24px; height:24px; background:#D0D0D0; border:1px dashed #666; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:6pt; font-weight:bold;">SEAL</div>
+          <div>
+            <div style="font-size:7.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; line-height:1.1;">Episcopal Diocese of Central Philippines</div>
+            <div style="font-size:5.5pt; color:#666;">Official Diocesan Public Portal</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; font-size:7pt; color:#333; font-weight:600; align-items:center;">
+          <span>Home</span>
+          <span>About Us ▾</span>
+          <span>Churches</span>
+          <span>Announcements ▾</span>
+          <span>Ministries</span>
+          <span>Resources ▾</span>
+          <span>Gallery</span>
+          <span style="background:#1E1E1E; color:#FFF; padding:3px 8px; border-radius:3px; font-size:6.5pt; font-weight:bold;">Contact Us (Active)</span>
+        </div>
+      </div>
+
+      <!-- Section 2: Hero Header Banner Block -->
+      <div class="wf-block" style="height: 70px; background:#D0D0D0; border:1px solid #BBBBBB; padding:8px 12px; display:flex; flex-direction:column; justify-content:center; text-align:center; position:relative;">
+        <div style="font-size:5.5pt; text-transform:uppercase; letter-spacing:0.06em; font-weight:bold; color:#555;">Get in Touch</div>
+        <div style="font-size:12pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif; margin-top:1px;">Contact Us &amp; Online Inquiry</div>
+        <div style="font-size:6pt; color:#444;">Submit online inquiries and pastoral requests directly to the Administrator Dashboard.</div>
+      </div>
+
+      <!-- Section 3: Split Layout (Left Information Cards + Right Online Inquiry Form) -->
+      <div style="display:grid; grid-template-columns: 1.2fr 2.2fr; gap:10px; align-items:flex-start;">
+        
+        <!-- Left Column: Diocesan Contact Information Card -->
+        <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:10px; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-size:8.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif;">Diocesan Headquarters</div>
+          <div style="font-size:5.5pt; color:#555;">Central administrative offices of the Diocese.</div>
+
+          <div style="font-size:5.5pt; display:flex; flex-direction:column; gap:6px; margin-top:2px;">
+            <div style="display:flex; gap:6px;">
+              <span>📍</span>
+              <div>
+                <strong style="color:#1E1E1E;">Diocesan Center:</strong><br>
+                <span style="color:#444;">Cathedral Complex, Gen. Luna St., Iloilo City 5000</span>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:6px;">
+              <span>🏛</span>
+              <div>
+                <strong style="color:#1E1E1E;">Primatial Center:</strong><br>
+                <span style="color:#444;">Cathedral Heights, E. Rodriguez Sr. Ave, Quezon City</span>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:6px;">
+              <span>📞</span>
+              <div>
+                <strong style="color:#1E1E1E;">Telephone Contacts:</strong><br>
+                <span style="color:#444;">(+63 33) 337-1290 / (+63 2) 8723-0441</span>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:6px;">
+              <span>✉</span>
+              <div>
+                <strong style="color:#1E1E1E;">Email Addresses:</strong><br>
+                <span style="color:#444;">diocesan.office@edcp.ph &bull; inquiries@edcp.ph</span>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:6px;">
+              <span>🕒</span>
+              <div>
+                <strong style="color:#1E1E1E;">Office Hours:</strong><br>
+                <span style="color:#444;">Monday – Friday: 8:00 AM – 5:00 PM (PST)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Online Inquiry Form Card Wireframe -->
+        <div class="wf-block" style="background:#FFFFFF; border:1px solid #CCC; border-radius:6px; padding:10px; display:flex; flex-direction:column; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-size:8.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif;">Send Us a Message</div>
+            <span style="background:#1E1E1E; color:#FFF; font-size:4.5pt; padding:1px 5px; border-radius:2px; font-weight:bold;">ONLINE FORM</span>
+          </div>
+          <div style="font-size:5.5pt; color:#555;">Messages are automatically forwarded to the Administrator Dashboard.</div>
+
+          <!-- Form Fields Grid Wireframe -->
+          <div style="display:flex; flex-direction:column; gap:6px; margin-top:2px;">
+            
+            <!-- Row 1: Full Name & Email -->
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
+              <div>
+                <div style="font-size:5.5pt; font-weight:bold; color:#333;">Full Name *</div>
+                <div style="background:#F5F5F5; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:5.5pt; color:#888;">e.g. Juan dela Cruz</div>
+              </div>
+              <div>
+                <div style="font-size:5.5pt; font-weight:bold; color:#333;">Email Address *</div>
+                <div style="background:#F5F5F5; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:5.5pt; color:#888;">e.g. juan@example.com</div>
+              </div>
+            </div>
+
+            <!-- Row 2: Contact Number & Subject -->
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
+              <div>
+                <div style="font-size:5.5pt; font-weight:bold; color:#333;">Contact Number *</div>
+                <div style="background:#F5F5F5; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:5.5pt; color:#888;">e.g. (+63) 917 123 4567</div>
+              </div>
+              <div>
+                <div style="font-size:5.5pt; font-weight:bold; color:#333;">Subject *</div>
+                <div style="background:#F9F9F9; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:5.5pt; color:#1E1E1E; display:flex; justify-content:space-between;">
+                  <span>Select subject...</span><span>▾</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 3: Message Textarea -->
+            <div>
+              <div style="font-size:5.5pt; font-weight:bold; color:#333;">Your Message *</div>
+              <div style="height:35px; background:#F5F5F5; border:1px solid #CCC; padding:4px 6px; border-radius:3px; font-size:5.5pt; color:#888;">
+                Type your inquiry or message here...
+              </div>
+            </div>
+
+            <!-- Submit Button Bar -->
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
+              <span style="font-size:5pt; color:#666;">* Direct dashboard integration</span>
+              <span style="background:#1E1E1E; color:#FFF; padding:4px 12px; border-radius:3px; font-size:6pt; font-weight:bold;">
+                ✉ Send Message
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Section 4: Public Footer -->
+      <div style="background:#1E1E1E; color:#FFFFFF; padding:6px 12px; border-radius:4px; font-size:6pt; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Episcopal Diocese of Central Philippines</strong> &bull; Diocesan Office, Iloilo City, Philippines
+        </div>
+        <div style="color:#CCCCCC;">
+          © 2026 EDCP. All Rights Reserved.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 13 of 14: Public Contact Us (contact.html) Wireframe</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- PAGE 14: SHARED DIOCESAN FOOTER (footer.html) WIREFRAME -->
+  <div class="page-header" style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #1E1E1E; padding-bottom:6px; margin-bottom:10px;">
+    <div>
+      <div class="page-title">EDCP Public Viewer — Page Wireframe (Page 14 of 14)</div>
+      <div class="page-sub">Public Website Interface &bull; Shared Diocesan Footer Component (<code style="background:#E0E0E0; padding:1px 4px; border-radius:3px;">footer.html</code>)</div>
+    </div>
+    <div style="text-align:right;">
+      <span style="background:#1E1E1E; color:#FFF; font-size:7pt; padding:3px 8px; border-radius:3px; font-weight:600;">PUBLIC VIEW &bull; FOOTER COMPONENT</span>
+    </div>
+  </div>
+
+  <div class="figma-frame">
+    <div class="wf-grid">
+      
+      <!-- Section 1: Header Context Bar -->
+      <div class="wf-block" style="background:#F9F9F9; border:1px solid #CCCCCC; padding:8px 12px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-size:7.5pt; font-weight:bold; color:#1E1E1E; font-family:Georgia, serif;">
+          Shared Diocesan Footer Component (<code style="font-size:7pt; background:#E0E0E0; padding:1px 4px; border-radius:3px;">footer.html</code> &amp; <code style="font-size:7pt; background:#E0E0E0; padding:1px 4px; border-radius:3px;">footer.css</code>)
+        </div>
+        <span style="font-size:6pt; background:#1E1E1E; color:#FFF; padding:2px 6px; border-radius:2px; font-weight:bold;">STANDALONE &amp; REUSABLE COMPONENT</span>
+      </div>
+
+      <!-- Section 2: Full Detailed Reusable Footer Wireframe Block -->
+      <div class="wf-block" style="background:#1E1E1E; color:#FFFFFF; border-radius:6px; padding:14px; display:flex; flex-direction:column; gap:12px;">
+        
+        <!-- Footer Top Row (3 Columns Layout) -->
+        <div style="display:grid; grid-template-columns: 1.2fr 2fr 1.3fr; gap:14px; border-bottom:1px solid #333333; padding-bottom:12px;">
+          
+          <!-- Column 1: Brand & Social -->
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <div style="width:22px; height:22px; background:#444; border:1px dashed #888; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:5pt; font-weight:bold; color:#FFF;">SEAL</div>
+              <div style="font-size:7.5pt; font-weight:bold; font-family:Georgia, serif; line-height:1.1; color:#FFF;">Episcopal Diocese of<br>Central Philippines</div>
+            </div>
+            <div style="font-size:5.5pt; color:#BBB; line-height:1.3;">A community of faith serving Central Philippines in mission and unity.</div>
+            <div style="background:#2D2D2D; border:1px solid #444; padding:3px 6px; border-radius:3px; font-size:5pt; color:#FFF; display:flex; align-items:center; gap:4px; width:fit-content; margin-top:2px;">
+              <span>🌐 Official Facebook Page</span>
+            </div>
+          </div>
+
+          <!-- Column 2: Quick Navigation Grid (2 Columns) -->
+          <div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#FFF; font-family:Georgia, serif; border-bottom:1px solid #333; padding-bottom:2px; margin-bottom:6px;">Quick Navigation</div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4px; font-size:5.5pt; color:#CCC;">
+              <div>• Home</div>
+              <div>• News &amp; Statements</div>
+              <div>• History of the Diocese</div>
+              <div>• Events Calendar</div>
+              <div>• Vision &amp; Mission</div>
+              <div>• Ministries &amp; Programs</div>
+              <div>• Bishop's Profile</div>
+              <div>• ECP Constitution &amp; Canons</div>
+              <div>• Succession of Bishops</div>
+              <div>• The Catechism</div>
+              <div>• Churches Directory</div>
+              <div>• Contact Us</div>
+            </div>
+          </div>
+
+          <!-- Column 3: Diocesan Secretariat Contacts -->
+          <div>
+            <div style="font-size:6.5pt; font-weight:bold; color:#FFF; font-family:Georgia, serif; border-bottom:1px solid #333; padding-bottom:2px; margin-bottom:6px;">Diocesan Secretariat</div>
+            <div style="font-size:5.5pt; color:#CCC; display:flex; flex-direction:column; gap:4px;">
+              <div>📍 Cathedral Complex, Gen. Luna St., Iloilo City 5000</div>
+              <div>📞 (+63 33) 337-1290 &bull; (+63 2) 8723-0441</div>
+              <div>✉ diocesan.office@edcp.ph</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer Bottom Legal Ribbon -->
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:5.5pt; color:#AAA;">
+          <div>&copy; 2026 Episcopal Diocese of Central Philippines. All Rights Reserved.</div>
+          <div>A Jurisdiction of the Episcopal Church in the Philippines &bull; Anglican Communion</div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wireframe-legend">
+    <span>Episcopal Diocese of Central Philippines</span>
+    <span>Page 14 of 14: Shared Diocesan Footer Component (footer.html) Wireframe</span>
+  </div>
+
+</body>
+</html>

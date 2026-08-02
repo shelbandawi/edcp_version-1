@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Succession of Bishops — Episcopal Diocese of Central Philippines</title>
+  <meta name="description"
+    content="A historical account of the Bishops who have served as chief shepherds of the Episcopal Diocese of Central Philippines from its founding to the present day.">
+  <meta name="keywords" content="Bishops, Succession, Episcopal Diocese, Central Philippines, ECP, Diocese History">
+  <meta property="og:title" content="Succession of Bishops — Episcopal Diocese of Central Philippines">
+  <meta property="og:description"
+    content="Explore the full line of Bishops who have led the Episcopal Diocese of Central Philippines.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="bishop_succession.css">
+</head>
+
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="ecp-nav">
+    <div class="ecp-nav__inner">
+      <a href="index.html" class="ecp-brand">
+        <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-brand__seal">
+        <span class="ecp-brand__text">
+          <span class="ecp-brand__name">Episcopal Diocese of<br>Central Philippines</span>
+        </span>
+      </a>
+
+      <button class="ecp-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="ecp-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="ecp-menu" id="ecp-menu">
+        <ul class="ecp-menu__list">
+          <li class="ecp-menu__item">
+            <a href="index.html" class="ecp-menu__link ecp-menu__link--active">Home</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              About Us <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="history.html" class="ecp-dropdown__link">History of the Diocese</a></li>
+              <li><a href="vision_mission.html" class="ecp-dropdown__link">Vision and Mission</a></li>
+              <li><a href="bishop.html" class="ecp-dropdown__link">Bishop's Profile</a></li>
+              <li><a href="bishop_succession.html" class="ecp-dropdown__link">Succession of Bishops</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="churches.html" class="ecp-menu__link">Churches</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              Announcements <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="news.html" class="ecp-dropdown__link">News</a></li>
+              <li><a href="events.html" class="ecp-dropdown__link">Events</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="ministries.html" class="ecp-menu__link">Ministries &amp; Programs</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              Resources <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="constitution_canons.html" class="ecp-dropdown__link">ECP Constitution and Canons</a></li>
+              <li><a href="catechism.html" class="ecp-dropdown__link">Catechism</a></li>
+              <li><a href="#" class="ecp-dropdown__link">Downloadable Forms</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="gallery.html" class="ecp-menu__link">Gallery</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--cta">
+            <a href="contact.html" class="ecp-btn">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main id="main-content">
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="bs-hero" aria-label="Succession of Bishops page header">
+      <div class="bs-hero__bg" style="background-image: url('succession_hero.png');" aria-hidden="true">
+        <div class="bs-hero__overlay" aria-hidden="true"></div>
+      </div>
+      <div class="bs-hero__inner">
+        <nav class="bs-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-hidden="true">›</li>
+            <li><a href="#">About Us</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">Succession of Bishops</li>
+          </ol>
+        </nav>
+        <p class="bs-hero__eyebrow">Leadership Through the Ages</p>
+        <h1 class="bs-hero__title">Succession of Bishops</h1>
+        <p class="bs-hero__subtitle">A faithful record of the bishops who have shepherded the Episcopal Diocese of
+          Central Philippines from its founding to the present day.</p>
+        <!-- Quick stat bar -->
+        <div class="bs-hero__stats" aria-label="Diocese leadership at a glance">
+          <div class="bs-hero__stat">
+            <span class="bs-hero__stat-num" id="countBishops">9</span>
+            <span class="bs-hero__stat-lbl">Bishops in Succession</span>
+          </div>
+          <div class="bs-hero__stat-divider" aria-hidden="true"></div>
+          <div class="bs-hero__stat">
+            <span class="bs-hero__stat-num">120+</span>
+            <span class="bs-hero__stat-lbl">Years of Episcopal Leadership</span>
+          </div>
+          <div class="bs-hero__stat-divider" aria-hidden="true"></div>
+          <div class="bs-hero__stat">
+            <span class="bs-hero__stat-num">1</span>
+            <span class="bs-hero__stat-lbl">Unbroken Apostolic Line</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== INTRO ===== -->
+    <section class="bs-intro" aria-label="About the apostolic succession">
+      <div class="bs-intro__inner">
+        <div class="bs-intro__cross" aria-hidden="true">
+          <span class="bs-intro__cross-v"></span>
+          <span class="bs-intro__cross-h"></span>
+        </div>
+        <p class="bs-label">The Apostolic Line</p>
+        <p class="bs-intro__text">
+          The Episcopal Diocese of Central Philippines has been blessed with faithful and devoted leaders since its
+          establishment. Each bishop, called and consecrated in the apostolic tradition of the Anglican Communion, has
+          carried forward the mission of the Church — preaching the Gospel, administering the Sacraments, and caring for
+          the flock entrusted to their charge. This page honours those who have served as chief shepherds of this
+          Diocese.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== CURRENT BISHOP (FEATURED) ===== -->
+    <section class="bs-current" aria-labelledby="currentBishopHeading">
+      <div class="bs-current__inner">
+
+        <div class="bs-current__badge-row">
+          <span class="bs-current__live-dot" aria-hidden="true"></span>
+          <span class="bs-current__badge">Current Diocesan Bishop</span>
+        </div>
+
+        <div class="bs-current__layout">
+          <!-- Photo -->
+          <div class="bs-current__photo-col">
+            <div class="bs-current__photo-frame">
+              <img src="bishop.png"
+                alt="The Right Reverend [Bishop Name], current Bishop of the Episcopal Diocese of Central Philippines"
+                class="bs-current__photo">
+              <div class="bs-current__photo-border" aria-hidden="true"></div>
+              <div class="bs-current__ordinal" aria-label="9th Bishop">IX</div>
+            </div>
+          </div>
+
+          <!-- Details -->
+          <div class="bs-current__details">
+            <p class="bs-label bs-label--gold">In Office</p>
+            <h2 class="bs-current__name" id="currentBishopHeading">The Rt. Rev. [Bishop Name]</h2>
+            <p class="bs-current__title">9th Bishop of the Episcopal Diocese of Central Philippines</p>
+
+            <div class="bs-current__meta">
+              <div class="bs-current__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span><strong>Installed:</strong> [Installation Date]</span>
+              </div>
+              <div class="bs-current__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span><strong>Years in Office:</strong> <span id="yearsInOffice">—</span></span>
+              </div>
+              <div class="bs-current__meta-item">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                </svg>
+                <span><strong>Diocese:</strong> Central Philippines</span>
+              </div>
+            </div>
+
+            <p class="bs-current__desc">
+              The Right Reverend [Bishop Name] serves as the ninth and current Diocesan Bishop of the Episcopal Diocese
+              of Central Philippines. Since his installation, he has led the Diocese with pastoral wisdom and apostolic
+              zeal, overseeing significant growth in congregations, strengthening diocesan programs, and deepening the
+              Diocese's commitment to mission and service across Central Philippines.
+            </p>
+
+            <a href="bishop.html" class="bs-current__link">
+              View Full Bishop's Profile
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== PREVIOUS BISHOPS GRID ===== -->
+    <section class="bs-predecessors" aria-labelledby="predecessorsHeading">
+      <div class="bs-predecessors__inner">
+
+        <div class="bs-predecessors__header">
+          <div class="bs-predecessors__header-text">
+            <p class="bs-label">The Full Succession</p>
+            <h2 class="bs-heading" id="predecessorsHeading">Our Predecessors in the Faith</h2>
+            <p class="bs-predecessors__sub">Listed in reverse chronological order — most recent predecessor first.</p>
+          </div>
+        </div>
+
+        <!-- Decorative horizontal rule with cross -->
+        <div class="bs-rule" aria-hidden="true">
+          <span class="bs-rule__line"></span>
+          <svg class="bs-rule__cross" viewBox="0 0 24 24">
+            <path d="M12 2v20M2 12h20" />
+          </svg>
+          <span class="bs-rule__line"></span>
+        </div>
+
+        <div class="bs-grid" id="bishopsGrid">
+
+          <!-- Bishop 8 (most recent predecessor) -->
+          <article class="bs-card bs-card-animate" aria-labelledby="bishop8name">
+            <div class="bs-card__ordinal-wrap" aria-hidden="true">
+              <span class="bs-card__roman">VIII</span>
+            </div>
+            <div class="bs-card__body">
+              <span class="bs-card__ordinal-label">8th Bishop</span>
+              <h3 class="bs-card__name" id="bishop8name">The Rt. Rev. [Bishop Name VIII]</h3>
+              <div class="bs-card__years">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>2005 – 2018</span>
+              </div>
+              <p class="bs-card__desc">Served the Diocese during a period of institutional strengthening and expanded outreach. He oversaw the construction of new church buildings across multiple jurisdictions and deepened the Diocese's engagement with the wider Anglican Communion.</p>
+            </div>
+            <div class="bs-card__footer">
+              <span class="bs-card__tenure">13 years served</span>
+              <button class="bs-card__read-more"
+                data-name="The Rt. Rev. [Bishop Name VIII]"
+                data-ordinal="8th Bishop"
+                data-years="2005 – 2018" data-tenure="13 years served"
+                data-photo="bishop_hero.png"
+                data-desc="Served the Episcopal Diocese of Central Philippines during a period of landmark institutional growth, spiritual renewal, and expanded community outreach. During his episcopate, he spearheaded the construction and consecration of modern parish facilities across multiple diocesan districts, established robust youth formation initiatives, and deepened the Diocese’s international partnership within the wider Anglican Communion. His vision emphasized sustainable ministry, lay empowerment, and active ecumenical collaboration."
+              >Read More &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Bishop 7 -->
+          <article class="bs-card bs-card-animate" aria-labelledby="bishop7name">
+            <div class="bs-card__ordinal-wrap" aria-hidden="true">
+              <span class="bs-card__roman">VII</span>
+            </div>
+            <div class="bs-card__body">
+              <span class="bs-card__ordinal-label">7th Bishop</span>
+              <h3 class="bs-card__name" id="bishop7name">The Rt. Rev. [Bishop Name VII]</h3>
+              <div class="bs-card__years">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>1992 – 2005</span>
+              </div>
+              <p class="bs-card__desc">A devoted pastor and theologian, he guided the Diocese through a time of significant social change in the Philippines. He championed programs for the marginalized and helped establish new mission stations in underserved communities.</p>
+            </div>
+            <div class="bs-card__footer">
+              <span class="bs-card__tenure">13 years served</span>
+              <button class="bs-card__read-more"
+                data-name="The Rt. Rev. [Bishop Name VII]"
+                data-ordinal="7th Bishop"
+                data-years="1992 – 2005" data-tenure="13 years served"
+                data-photo=""
+                data-desc="A dedicated pastor, scholar, and theologian, he shepherded the Diocese through a dynamic era of socio-economic change in the Philippines. He actively championed ministry for rural and marginalized communities, expanding agricultural and educational missions. Under his leadership, several new mission stations were planted in underserved areas, and comprehensive clergy continuing education programs were established to prepare future church leaders."
+              >Read More &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Bishop 6 -->
+          <article class="bs-card bs-card-animate" aria-labelledby="bishop6name">
+            <div class="bs-card__ordinal-wrap" aria-hidden="true">
+              <span class="bs-card__roman">VI</span>
+            </div>
+            <div class="bs-card__body">
+              <span class="bs-card__ordinal-label">6th Bishop</span>
+              <h3 class="bs-card__name" id="bishop6name">The Rt. Rev. [Bishop Name VI]</h3>
+              <div class="bs-card__years">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>1978 – 1992</span>
+              </div>
+              <p class="bs-card__desc">Led the Diocese in the post-martial law era, working tirelessly to restore and renew congregational life across Central Philippines. His tenure was marked by a deepened commitment to youth ministry and clergy formation programs.</p>
+            </div>
+            <div class="bs-card__footer">
+              <span class="bs-card__tenure">14 years served</span>
+              <button class="bs-card__read-more"
+                data-name="The Rt. Rev. [Bishop Name VI]"
+                data-ordinal="6th Bishop"
+                data-years="1978 – 1992" data-tenure="14 years served"
+                data-photo=""
+                data-desc="Guided the Diocese during the post-martial law era with unwavering courage, pastoral care, and moral clarity. He focused on restoring and rebuilding congregational vitality throughout Central Philippines, launching extensive diocesan youth leadership camps and social action ministries. He also played a key role in strengthening national diocesan networks following the autonomy of the Episcopal Church in the Philippines."
+              >Read More &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Bishop 5 -->
+          <article class="bs-card bs-card-animate" aria-labelledby="bishop5name">
+            <div class="bs-card__ordinal-wrap" aria-hidden="true">
+              <span class="bs-card__roman">V</span>
+            </div>
+            <div class="bs-card__body">
+              <span class="bs-card__ordinal-label">5th Bishop</span>
+              <h3 class="bs-card__name" id="bishop5name">The Rt. Rev. [Bishop Name V]</h3>
+              <div class="bs-card__years">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>1964 – 1978</span>
+              </div>
+              <p class="bs-card__desc">Presided over the Diocese during a transformative era of Filipino church autonomy. He played a central role in the eventual establishment of the Episcopal Church in the Philippines as an autonomous province of the Anglican Communion.</p>
+            </div>
+            <div class="bs-card__footer">
+              <span class="bs-card__tenure">14 years served</span>
+              <button class="bs-card__read-more"
+                data-name="The Rt. Rev. [Bishop Name V]"
+                data-ordinal="5th Bishop"
+                data-years="1964 – 1978" data-tenure="14 years served"
+                data-photo=""
+                data-desc="Presided over the Diocese during a historic transition toward full indigenous leadership and church autonomy. A key architect in the movement that led to the Episcopal Church in the Philippines becoming an autonomous Province of the Anglican Communion, he worked tirelessly to empower local clergy, foster self-reliance among parishes, and establish enduring diocesan administrative structures."
+              >Read More &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Bishop 4 -->
+          <article class="bs-card bs-card-animate" aria-labelledby="bishop4name">
+            <div class="bs-card__ordinal-wrap" aria-hidden="true">
+              <span class="bs-card__roman">IV</span>
+            </div>
+            <div class="bs-card__body">
+              <span class="bs-card__ordinal-label">4th Bishop</span>
+              <h3 class="bs-card__name" id="bishop4name">The Rt. Rev. [Bishop Name IV]</h3>
+              <div class="bs-card__years">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>1950 – 1964</span>
+              </div>
+              <p class="bs-card__desc">Served the Diocese in the post-war period of national reconstruction, guiding the Church through the healing of communities devastated by the Second World War. He prioritised the rebuilding of damaged church properties and the restoration of congregational life.</p>
+            </div>
+            <div class="bs-card__footer">
+              <span class="bs-card__tenure">14 years served</span>
+              <button class="bs-card__read-more"
+                data-name="The Rt. Rev. [Bishop Name IV]"
+                data-ordinal="4th Bishop"
+                data-years="1950 – 1964" data-tenure="14 years served"
+                data-photo=""
+                data-desc="Shepherded the Diocese through the crucial post-World War II reconstruction period, focusing on healing, reconciliation, and physical restoration. He directed the rebuilding of damaged cathedral complexes, parochial schools, and healthcare facilities destroyed during the war. His episcopate re-energized diocesan life, restored parish infrastructure, and expanded healthcare missions."
+              >Read More &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Bishop 3 -->
+          <article class="bs-card bs-card-animate" aria-labelledby="bishop3name">
+            <div class="bs-card__ordinal-wrap" aria-hidden="true">
+              <span class="bs-card__roman">III</span>
+            </div>
+            <div class="bs-card__body">
+              <span class="bs-card__ordinal-label">3rd Bishop</span>
+              <h3 class="bs-card__name" id="bishop3name">The Rt. Rev. [Bishop Name III]</h3>
+              <div class="bs-card__years">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>1930 – 1950</span>
+              </div>
+              <p class="bs-card__desc">Oversaw the Diocese during the Commonwealth period and through the turbulent years of the Second World War, maintaining the unity of the Church and the faithfulness of the clergy and laity under extraordinarily challenging circumstances.</p>
+            </div>
+            <div class="bs-card__footer">
+              <span class="bs-card__tenure">20 years served</span>
+              <button class="bs-card__read-more"
+                data-name="The Rt. Rev. [Bishop Name III]"
+                data-ordinal="3rd Bishop"
+                data-years="1930 – 1950" data-tenure="20 years served"
+                data-photo=""
+                data-desc="Led the Diocese with remarkable fortitude through the Commonwealth era and the perilous years of the Second World War. Under his courageous pastoral oversight, clergy and laity maintained faithful worship and covert community service despite wartime occupation and severe hardship. Following liberation, he laid the groundwork for diocesan post-war emergency relief and spiritual renewal."
+              >Read More &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Bishop 2 -->
+          <article class="bs-card bs-card-animate" aria-labelledby="bishop2name">
+            <div class="bs-card__ordinal-wrap" aria-hidden="true">
+              <span class="bs-card__roman">II</span>
+            </div>
+            <div class="bs-card__body">
+              <span class="bs-card__ordinal-label">2nd Bishop</span>
+              <h3 class="bs-card__name" id="bishop2name">The Rt. Rev. [Bishop Name II]</h3>
+              <div class="bs-card__years">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>1916 – 1930</span>
+              </div>
+              <p class="bs-card__desc">Built upon the missionary foundations laid by his predecessor, establishing new parishes and schools across the Visayas region. His episcopate saw a substantial growth in the number of baptised Episcopalians in Central Philippines.</p>
+            </div>
+            <div class="bs-card__footer">
+              <span class="bs-card__tenure">14 years served</span>
+              <button class="bs-card__read-more"
+                data-name="The Rt. Rev. [Bishop Name II]"
+                data-ordinal="2nd Bishop"
+                data-years="1916 – 1930" data-tenure="14 years served"
+                data-photo=""
+                data-desc="Expanded upon the early missionary foundations by establishing vibrant parishes, mission stations, and educational institutions throughout the Visayas and Luzon regions. His visionary leadership saw a dramatic increase in baptized membership, the ordination of pioneering Filipino clergy, and the establishment of enduring diocesan educational programs."
+              >Read More &rarr;</button>
+            </div>
+          </article>
+
+          <!-- Bishop 1 (first bishop — founding) -->
+          <article class="bs-card bs-card bs-card--founder bs-card-animate" aria-labelledby="bishop1name">
+            <div class="bs-card__founding-banner" aria-hidden="true">Founding Bishop</div>
+            <div class="bs-card__ordinal-wrap" aria-hidden="true">
+              <span class="bs-card__roman">I</span>
+            </div>
+            <div class="bs-card__body">
+              <span class="bs-card__ordinal-label">1st Bishop</span>
+              <h3 class="bs-card__name" id="bishop1name">The Rt. Rev. [Bishop Name I]</h3>
+              <div class="bs-card__years">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>1902 – 1916</span>
+              </div>
+              <p class="bs-card__desc">The founding Bishop of the Diocese, who laid the cornerstone of the Episcopal presence in Central Philippines. A tireless missionary and church-planter, he established the first parishes, schools, and mission stations that would form the enduring foundation of the Diocese.</p>
+            </div>
+            <div class="bs-card__footer">
+              <span class="bs-card__tenure">14 years served</span>
+              <button class="bs-card__read-more"
+                data-name="The Rt. Rev. [Bishop Name I]"
+                data-ordinal="1st Bishop — Founding Bishop"
+                data-years="1902 – 1916" data-tenure="14 years served"
+                data-photo="bishop_ceremony.png"
+                data-desc="The pioneer founding Bishop of the Diocese, who laid the cornerstone of Anglican witness and ministry in Central Philippines. An indefatigable church-planter and missionary strategist, he established the initial network of parishes, schools, and medical missions that continue to serve as the spiritual and institutional bedrock of the Diocese today."
+              >Read More &rarr;</button>
+            </div>
+          </article>
+
+        </div>
+        <!-- /.bs-grid -->
+
+      </div>
+    </section>
+
+    <!-- ===== CLOSING TRIBUTE ===== -->
+    <section class="bs-tribute" aria-labelledby="tributeHeading">
+      <div class="bs-tribute__inner">
+        <img src="seal.png" alt="" class="bs-tribute__seal" aria-hidden="true">
+        <p class="bs-label bs-label--light">In Memoriam</p>
+        <h2 class="bs-tribute__heading" id="tributeHeading">We Give Thanks for Their Faithful Witness</h2>
+        <p class="bs-tribute__text">
+          We honour the memory of all the bishops who have gone before us in the faith. May their lives of devoted
+          service inspire us to continue the mission of the Diocese with the same fidelity, courage, and love for God
+          and neighbour that they exemplified.
+        </p>
+        <blockquote class="bs-tribute__quote">
+          <p>"Well done, good and faithful servant."</p>
+          <cite>— Matthew 25:21</cite>
+        </blockquote>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== BISHOP MODAL ===== -->
+  <div class="bs-modal-overlay" id="bishopModal" role="dialog" aria-modal="true" aria-labelledby="modalBishopName" hidden>
+    <div class="bs-modal">
+      <button class="bs-modal__close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="bs-modal__header">
+        <div class="bs-modal__photo-wrap">
+          <img src="" alt="" class="bs-modal__photo" id="modalPhoto">
+          <span class="bs-modal__photo-placeholder" id="modalPhotoPlaceholder" aria-hidden="true">✝</span>
+        </div>
+      </div>
+      <div class="bs-modal__body">
+        <div class="bs-modal__title-group">
+          <span class="bs-modal__ordinal-label" id="modalOrdinalLabel"></span>
+          <h3 class="bs-modal__name" id="modalBishopName"></h3>
+        </div>
+        <div class="bs-modal__meta">
+          <div class="bs-modal__meta-row">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <strong>Term</strong>
+            <span id="modalYears"></span>
+          </div>
+          <div class="bs-modal__meta-row">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <strong>Service</strong>
+            <span id="modalTenure"></span>
+          </div>
+        </div>
+        <div>
+          <span class="bs-modal__desc-label">About this Bishop</span>
+          <p class="bs-modal__desc" id="modalDesc"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="ecp-footer" role="contentinfo">
+    <div class="ecp-footer__top">
+      <div class="ecp-footer__inner">
+
+        <!-- Brand -->
+        <div class="ecp-footer__brand">
+          <a href="index.html" class="ecp-footer__logo">
+            <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-footer__seal">
+            <span class="ecp-footer__name">Episcopal Diocese of<br>Central Philippines</span>
+          </a>
+          <p class="ecp-footer__tagline">A community of faith serving Central Philippines in mission and unity.</p>
+
+          <a href="#" class="ecp-social" aria-label="Visit our Facebook page" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" class="ecp-social__icon" aria-hidden="true">
+              <path d="M15.12 8.5H13V7c0-.69.46-.85.78-.85h1.3V4.02L13.1 4C10.9 4 10 5.6 10 7.13V8.5H8.5v2.4H10V20h3v-9.1h1.94l.3-2.4z"/>
+            </svg>
+            <span class="ecp-social__label">Official Facebook Page</span>
+          </a>
+        </div>
+
+        <!-- Quick Links (Spacious 2-Column Grid) -->
+        <div class="ecp-footer__col ecp-footer__col--wide">
+          <h4 class="ecp-footer__heading">Quick Navigation</h4>
+          <ul class="ecp-footer__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="churches.html">Churches Directory</a></li>
+            <li><a href="history.html">History of the Diocese</a></li>
+            <li><a href="news.html">News &amp; Statements</a></li>
+            <li><a href="vision_mission.html">Vision &amp; Mission</a></li>
+            <li><a href="events.html">Events Calendar</a></li>
+            <li><a href="bishop.html">Bishop's Profile</a></li>
+            <li><a href="ministries.html">Ministries &amp; Programs</a></li>
+            <li><a href="bishop_succession.html">Succession of Bishops</a></li>
+            <li><a href="constitution_canons.html">ECP Constitution &amp; Canons</a></li>
+            <li><a href="catechism.html">The Catechism</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="ecp-footer__col">
+          <h4 class="ecp-footer__heading">Diocesan Secretariat</h4>
+          <ul class="ecp-footer__contact">
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              </div>
+              <span>Cathedral of the Resurrection Complex, Gen. Luna St., Iloilo City, Iloilo 5000</span>
+            </li>
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.9 21 3 12.1 3 1c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+              </div>
+              <span>(+63 33) 337-1290 &bull; (+63 2) 8723-0441</span>
+            </li>
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2-8 6-8-6z"/></svg>
+              </div>
+              <span>diocesan.office@edcp.ph</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="ecp-footer__bottom">
+      <div class="ecp-footer__bottom-inner">
+        <p>&copy; <span id="ecp-year">2026</span> Episcopal Diocese of Central Philippines. All Rights Reserved.</p>
+        <span class="ecp-footer__affiliation">A Jurisdiction of the Episcopal Church in the Philippines &bull; Anglican Communion</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="navbar.js"></script>
+  <script src="footer.js"></script>
+  <script src="bishop_succession.js"></script>
+</body>
+
+</html>

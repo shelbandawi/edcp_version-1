@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Explore the ministries, programs, educational institutions, and healthcare missions of the Episcopal Diocese of Central Philippines.">
+  <title>Ministries &amp; Programs — Episcopal Diocese of Central Philippines</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Shared Component Styles -->
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="footer.css">
+
+  <!-- Page Specific Styles -->
+  <link rel="stylesheet" href="ministries.css">
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <header class="ecp-nav">
+    <div class="ecp-nav__inner">
+      <a href="index.html" class="ecp-brand">
+        <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-brand__seal">
+        <span class="ecp-brand__text">
+          <span class="ecp-brand__name">Episcopal Diocese of<br>Central Philippines</span>
+        </span>
+      </a>
+
+      <button class="ecp-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="ecp-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="ecp-menu" id="ecp-menu">
+        <ul class="ecp-menu__list">
+          <li class="ecp-menu__item">
+            <a href="index.html" class="ecp-menu__link ecp-menu__link--active">Home</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              About Us <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="history.html" class="ecp-dropdown__link">History of the Diocese</a></li>
+              <li><a href="vision_mission.html" class="ecp-dropdown__link">Vision and Mission</a></li>
+              <li><a href="bishop.html" class="ecp-dropdown__link">Bishop's Profile</a></li>
+              <li><a href="bishop_succession.html" class="ecp-dropdown__link">Succession of Bishops</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="churches.html" class="ecp-menu__link">Churches</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              Announcements <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="news.html" class="ecp-dropdown__link">News</a></li>
+              <li><a href="events.html" class="ecp-dropdown__link">Events</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="ministries.html" class="ecp-menu__link">Ministries &amp; Programs</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              Resources <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="constitution_canons.html" class="ecp-dropdown__link">ECP Constitution and Canons</a></li>
+              <li><a href="catechism.html" class="ecp-dropdown__link">Catechism</a></li>
+              <li><a href="#" class="ecp-dropdown__link">Downloadable Forms</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="gallery.html" class="ecp-menu__link">Gallery</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--cta">
+            <a href="contact.html" class="ecp-btn">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- ===== HERO HEADER SECTION ===== -->
+  <section class="min-hero">
+    <div class="min-hero__inner">
+      <div class="min-hero__badge">Diocesan Service &amp; Witness</div>
+      <h1 class="min-hero__title">Ministries &amp; Programs</h1>
+      <p class="min-hero__subtitle">
+        Empowering faith communities, serving the marginalized, promoting holistic education, and supporting health
+        ministries under the Episcopal Church in the Philippines.
+      </p>
+
+      <!-- Quick Metrics Ribbon -->
+      <div class="min-metrics">
+        <div class="min-metric-item">
+          <span class="min-metric-num">6+</span>
+          <span class="min-metric-label">Diocesan Organizations</span>
+        </div>
+        <div class="min-metric-divider" aria-hidden="true"></div>
+        <div class="min-metric-item">
+          <span class="min-metric-num">6</span>
+          <span class="min-metric-label">Educational Institutions</span>
+        </div>
+        <div class="min-metric-divider" aria-hidden="true"></div>
+        <div class="min-metric-item">
+          <span class="min-metric-num">4</span>
+          <span class="min-metric-label">Hospitals &amp; Clinics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== QUICK NAVIGATION TABS ===== -->
+  <nav class="min-nav-bar" aria-label="Page Sections Navigation">
+    <div class="min-nav-bar__inner">
+      <a href="#organizations" class="min-nav-link min-nav-link--active">Diocesan Organizations</a>
+      <a href="#schools" class="min-nav-link">Educational Institutions (Table)</a>
+      <a href="#hospitals" class="min-nav-link">Hospitals &amp; Healthcare (Table)</a>
+    </div>
+  </nav>
+
+
+  <!-- ===== MAIN CONTENT CONTAINER ===== -->
+  <main class="min-container">
+
+    <!-- =========================================================
+         SECTION 1: DIOCESAN ORGANIZATIONS & MINISTRIES
+    ========================================================= -->
+    <section id="organizations" class="min-section min-animate">
+      <div class="min-section-header">
+        <span class="min-section-tag">Organization &amp; Discipleship</span>
+        <h2 class="min-section-title">Diocesan Organizations &amp; Commissions</h2>
+        <p class="min-section-desc">
+          Official auxiliary bodies, youth movements, women’s guilds, lay fellowships, and social development programs
+          operating across the diocese.
+        </p>
+      </div>
+
+      <div class="min-grid">
+
+        <!-- Ministry Card 1: EYM -->
+        <article class="min-card">
+          <div class="min-card__header">
+            <div>
+              <span class="min-card__tag">Youth Fellowship</span>
+              <h3 class="min-card__name">Episcopal Youth Movement (EYM)</h3>
+            </div>
+          </div>
+          <p class="min-card__desc">
+            The official youth arm of the Episcopal Church in the Philippines, nurturing young people in Christian
+            faith, leadership development, community service, and spiritual growth.
+          </p>
+          <div class="min-card__contacts">
+            <div class="min-contact-row">
+              <span><strong>Phone:</strong> (+63 2) 8722-6180 / (+63 33) 320-1234</span>
+            </div>
+            <div class="min-contact-row">
+              <span><strong>Email:</strong> <a href="mailto:youth@ecphilippines.org">youth@ecphilippines.org</a></span>
+            </div>
+            <div class="min-contact-row">
+              <span><strong>Website:</strong> <a href="https://ecphilippines.org/ministries/" target="_blank"
+                  rel="noopener">ecphilippines.org/ministries/eym</a></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Ministry Card 2: ECW -->
+        <article class="min-card">
+          <div class="min-card__header">
+            <div>
+              <span class="min-card__tag">Women's Ministry</span>
+              <h3 class="min-card__name">Episcopal Church Women (ECW)</h3>
+            </div>
+          </div>
+          <p class="min-card__desc">
+            Empowers women across all archdeaconries through prayer, scripture study, spiritual retreats, leadership
+            development, and charitable outreach to vulnerable families and children.
+          </p>
+          <div class="min-card__contacts">
+            <div class="min-contact-row">
+              <span><strong>Phone:</strong> (+63 2) 8722-6181</span>
+            </div>
+            <div class="min-contact-row">
+              <span><strong>Email:</strong> <a href="mailto:ecw@ecphilippines.org">ecw@ecphilippines.org</a></span>
+            </div>
+            <div class="min-contact-row">
+              <span><strong>Website:</strong> <a href="https://ecphilippines.org/ministries/" target="_blank"
+                  rel="noopener">ecphilippines.org/ministries/ecw</a></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Ministry Card 3: BSA -->
+        <article class="min-card">
+          <div class="min-card__header">
+            <div>
+              <span class="min-card__tag">Men's Ministry</span>
+              <h3 class="min-card__name">Brotherhood of St. Andrew (BSA)</h3>
+            </div>
+          </div>
+          <p class="min-card__desc">
+            A lay fellowship dedicated to bringing men and young boys into Christian faith through daily prayer, Bible
+            study, parish service, and brotherhood mentorship.
+          </p>
+          <div class="min-card__contacts">
+            <div class="min-contact-row">
+              <span><strong>Phone:</strong> (+63 2) 8722-6182</span>
+            </div>
+            <div class="min-contact-row">
+              <span><strong>Email:</strong> <a href="mailto:bsa@ecphilippines.org">bsa@ecphilippines.org</a></span>
+            </div>
+            <div class="min-contact-row">
+              <span><strong>Website:</strong> <a href="https://ecphilippines.org/ministries/" target="_blank"
+                  rel="noopener">ecphilippines.org/ministries/bsa</a></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Ministry Card 4: E-CARE -->
+        <article class="min-card">
+          <div class="min-card__header">
+            <div>
+              <span class="min-card__tag">Social Development</span>
+              <h3 class="min-card__name">Episcopal Care Community Development (E-CARE)</h3>
+            </div>
+          </div>
+          <p class="min-card__desc">
+            The social development and disaster management agency of the Episcopal Church, executing community
+            self-reliance programs, agricultural initiatives, micro-loans, and disaster relief.
+          </p>
+          <div class="min-card__contacts">
+            <div class="min-contact-row">
+              <span><strong>Phone:</strong> (+63 2) 8722-6185</span>
+            </div>
+            <div class="min-contact-row">
+              <span><strong>Email:</strong> <a href="mailto:ecare@ecphilippines.org">ecare@ecphilippines.org</a></span>
+            </div>
+            <div class="min-contact-row">
+              <span><strong>Website:</strong> <a href="https://ecphilippines.org/ministries/" target="_blank"
+                  rel="noopener">ecphilippines.org/ministries/ecare</a></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Ministry Card 5: Christian Education -->
+        <article class="min-card">
+          <div class="min-card__header">
+            <div>
+              <span class="min-card__tag">Formation &amp; Liturgy</span>
+              <h3 class="min-card__name">Christian Education &amp; Liturgical Commission</h3>
+            </div>
+          </div>
+          <p class="min-card__desc">
+            Directs Sunday School curriculum development, catechism instruction, liturgical music guidelines, lay reader
+            licensing, and ongoing adult theological education across the diocese.
+          </p>
+          <div class="min-card__contacts">
+            <div class="min-contact-row">
+              <span><strong>Phone:</strong> (+63 33) 320-4567</span>
+            </div>
+            <div class="min-contact-row">
+              <span><strong>Email:</strong> <a
+                  href="mailto:christianed@ecphilippines.org">christianed@ecphilippines.org</a></span>
+            </div>
+            <div class="min-contact-row">
+              <span><strong>Website:</strong> <em>Not Available</em></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Ministry Card 6: Lay Ministry -->
+        <article class="min-card">
+          <div class="min-card__header">
+            <div>
+              <span class="min-card__tag">Lay Leadership</span>
+              <h3 class="min-card__name">Diocesan Lay Ministers &amp; Readers Association</h3>
+            </div>
+          </div>
+          <p class="min-card__desc">
+            Organizes, trains, and certifies lay readers, chalice ministers, and altar guild members serving alongside
+            parish clergy in Holy Eucharist and liturgical services.
+          </p>
+          <div class="min-card__contacts">
+            <div class="min-contact-row">
+              <span><strong>Phone:</strong> (+63 33) 320-8910</span>
+            </div>
+            <div class="min-contact-row">
+              <span><strong>Email:</strong> <a
+                  href="mailto:layministry@ecphilippines.org">layministry@ecphilippines.org</a></span>
+            </div>
+            <div class="min-contact-row">
+              <span><strong>Website:</strong> <em>Not Available</em></span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SECTION 2: LIST OF SCHOOLS (TABLE FORM)
+    ========================================================= -->
+    <section id="schools" class="min-section min-animate">
+      <div class="min-section-header">
+        <span class="min-section-tag">Education &amp; Formation</span>
+        <h2 class="min-section-title">Diocesan Educational Institutions</h2>
+        <p class="min-section-desc">
+          Official schools, seminaries, and universities founded by or affiliated with the Episcopal Church in the
+          Philippines.
+        </p>
+      </div>
+
+      <div class="min-table-wrapper">
+        <table class="min-table" aria-label="List of Diocesan Educational Institutions">
+          <thead>
+            <tr>
+              <th scope="col">Institution Name</th>
+              <th scope="col">Academic Levels</th>
+              <th scope="col">Location &amp; Address</th>
+              <th scope="col">Contact Number</th>
+              <th scope="col">Email &amp; Website</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="min-table__title">
+                <strong>Trinity University of Asia</strong>
+                <span class="min-badge min-badge--gold">University</span>
+              </td>
+              <td>Higher Education &amp; Basic Ed (K–12)</td>
+              <td>Cathedral Heights, 275 E. Rodriguez Sr. Ave, Quezon City</td>
+              <td>(+63 2) 8721-4581</td>
+              <td>
+                <a href="mailto:info@tua.edu.ph">info@tua.edu.ph</a><br>
+                <a href="https://tua.edu.ph" target="_blank" rel="noopener" class="min-link">tua.edu.ph &rarr;</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="min-table__title">
+                <strong>St. Andrew's Theological Seminary (SATS)</strong>
+                <span class="min-badge min-badge--red">Seminary</span>
+              </td>
+              <td>Master of Divinity &amp; Theological Studies</td>
+              <td>Cathedral Heights, E. Rodriguez Sr. Ave, Quezon City</td>
+              <td>(+63 2) 8722-6187</td>
+              <td>
+                <a href="mailto:sats@ecphilippines.org">sats@ecphilippines.org</a><br>
+                <a href="https://ecphilippines.org" target="_blank" rel="noopener" class="min-link">ecphilippines.org
+                  &rarr;</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="min-table__title">
+                <strong>Episcopal Diocesan School of Iloilo</strong>
+                <span class="min-badge min-badge--blue">Basic Ed</span>
+              </td>
+              <td>Kindergarten, Elementary &amp; High School</td>
+              <td>Resurrection Cathedral Complex, Gen. Luna St., Iloilo City</td>
+              <td>(+63 33) 337-1290</td>
+              <td>
+                <a href="mailto:edsi@ecphilippines.org">edsi@ecphilippines.org</a><br>
+                <span class="min-na">Website N/A</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="min-table__title">
+                <strong>Brent International School Manila</strong>
+                <span class="min-badge min-badge--gold">International</span>
+              </td>
+              <td>International K–12 &amp; IB Diploma</td>
+              <td>Brentville International Community, Biñan, Laguna</td>
+              <td>(+63 2) 8778-0714</td>
+              <td>
+                <a href="mailto:admissions@brent.edu.ph">admissions@brent.edu.ph</a><br>
+                <a href="https://brent.edu.ph" target="_blank" rel="noopener" class="min-link">brent.edu.ph &rarr;</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="min-table__title">
+                <strong>St. Stephen's High School</strong>
+                <span class="min-badge min-badge--blue">Academy</span>
+              </td>
+              <td>Preschool, Grade School &amp; Senior High</td>
+              <td>1227 G. Masangkay St., Sta. Cruz, Manila</td>
+              <td>(+63 2) 8254-8071</td>
+              <td>
+                <a href="mailto:info@sshs.edu.ph">info@sshs.edu.ph</a><br>
+                <a href="https://sshs.edu.ph" target="_blank" rel="noopener" class="min-link">sshs.edu.ph &rarr;</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="min-table__title">
+                <strong>Episcopal Academy of Antique</strong>
+                <span class="min-badge min-badge--blue">Basic Ed</span>
+              </td>
+              <td>Primary &amp; Junior High School</td>
+              <td>St. Peter Parish Compound, San Jose de Buenavista, Antique</td>
+              <td>(+63 36) 540-8812</td>
+              <td>
+                <a href="mailto:eaa@ecphilippines.org">eaa@ecphilippines.org</a><br>
+                <span class="min-na">Website N/A</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SECTION 3: LIST OF HOSPITALS (TABLE FORM)
+    ========================================================= -->
+    <section id="hospitals" class="min-section min-animate">
+      <div class="min-section-header">
+        <span class="min-section-tag">Health &amp; Healing Ministry</span>
+        <h2 class="min-section-title">Diocesan Hospitals &amp; Medical Facilities</h2>
+        <p class="min-section-desc">
+          Medical institutions, teaching hospitals, and community clinics delivering Christ-centered healthcare services
+          across the region.
+        </p>
+      </div>
+
+      <div class="min-table-wrapper">
+        <table class="min-table" aria-label="List of Diocesan Hospitals and Healthcare Facilities">
+          <thead>
+            <tr>
+              <th scope="col">Facility Name</th>
+              <th scope="col">Facility Type</th>
+              <th scope="col">Location &amp; Address</th>
+              <th scope="col">Contact Number</th>
+              <th scope="col">Email &amp; Website</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="min-table__title">
+                <strong>St. Luke's Medical Center — Quezon City</strong>
+                <span class="min-badge min-badge--red">Medical Center</span>
+              </td>
+              <td>Tertiary Teaching Hospital &amp; Research Center</td>
+              <td>279 E. Rodriguez Sr. Ave, Cathedral Heights, Quezon City</td>
+              <td>(+63 2) 8723-0101</td>
+              <td>
+                <a href="mailto:info@stlukes.com.ph">info@stlukes.com.ph</a><br>
+                <a href="https://stlukes.com.ph" target="_blank" rel="noopener" class="min-link">stlukes.com.ph
+                  &rarr;</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="min-table__title">
+                <strong>St. Luke's Medical Center — Global City</strong>
+                <span class="min-badge min-badge--red">Medical Center</span>
+              </td>
+              <td>Tertiary Medical Center &amp; Specialty Care</td>
+              <td>32nd St. cor. 5th Ave, Bonifacio Global City, Taguig</td>
+              <td>(+63 2) 8789-7700</td>
+              <td>
+                <a href="mailto:info.bgc@stlukes.com.ph">info.bgc@stlukes.com.ph</a><br>
+                <a href="https://stlukes.com.ph" target="_blank" rel="noopener" class="min-link">stlukes.com.ph
+                  &rarr;</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="min-table__title">
+                <strong>Episcopal Community Health Clinic &amp; Mobile Mission</strong>
+                <span class="min-badge min-badge--green">Community Clinic</span>
+              </td>
+              <td>Outpatient Clinic &amp; Rural Health Mission</td>
+              <td>Resurrection Cathedral Compound, Gen. Luna St., Iloilo City</td>
+              <td>(+63 33) 338-4420</td>
+              <td>
+                <a href="mailto:health@ecphilippines.org">health@ecphilippines.org</a><br>
+                <span class="min-na">Website N/A</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="min-table__title">
+                <strong>St. Theodore's Episcopal Hospital Outreach</strong>
+                <span class="min-badge min-badge--green">Rural Outreach</span>
+              </td>
+              <td>Primary Clinic &amp; Maternal Care Station</td>
+              <td>Regional Mission Compound, Mountain Province / Visayas Outreach</td>
+              <td>(+63 74) 424-0192</td>
+              <td>
+                <a href="mailto:sttheodores@ecphilippines.org">sttheodores@ecphilippines.org</a><br>
+                <span class="min-na">Website N/A</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         SECTION 4: INQUIRIES & PARTNERSHIPS
+    ========================================================= -->
+    <section class="min-cta min-animate">
+      <div class="min-cta__inner">
+        <h2 class="min-cta__title">Inquiries &amp; Ministry Support</h2>
+        <p class="min-cta__text">
+          To partner with our diocesan programs, request ministry assistance, or inquire about admissions and medical
+          services, please contact the Diocesan Administrative Center.
+        </p>
+        <div class="min-cta__actions">
+          <a href="index.html#contact" class="min-cta-btn min-cta-btn--primary">Contact Diocesan Office</a>
+          <a href="mailto:secretariat@ecphilippines.org" class="min-cta-btn min-cta-btn--secondary">Email
+            Secretariat</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ===== FOOTER SECTION ===== -->
+  <footer class="ecp-footer" role="contentinfo">
+    <div class="ecp-footer__top">
+      <div class="ecp-footer__inner">
+
+        <!-- Brand -->
+        <div class="ecp-footer__brand">
+          <a href="index.html" class="ecp-footer__logo">
+            <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-footer__seal">
+            <span class="ecp-footer__name">Episcopal Diocese of<br>Central Philippines</span>
+          </a>
+          <p class="ecp-footer__tagline">A community of faith serving Central Philippines in mission and unity.</p>
+
+          <a href="#" class="ecp-social" aria-label="Visit our Facebook page" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" class="ecp-social__icon" aria-hidden="true">
+              <path d="M15.12 8.5H13V7c0-.69.46-.85.78-.85h1.3V4.02L13.1 4C10.9 4 10 5.6 10 7.13V8.5H8.5v2.4H10V20h3v-9.1h1.94l.3-2.4z"/>
+            </svg>
+            <span class="ecp-social__label">Official Facebook Page</span>
+          </a>
+        </div>
+
+        <!-- Quick Links (Spacious 2-Column Grid) -->
+        <div class="ecp-footer__col ecp-footer__col--wide">
+          <h4 class="ecp-footer__heading">Quick Navigation</h4>
+          <ul class="ecp-footer__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="churches.html">Churches Directory</a></li>
+            <li><a href="history.html">History of the Diocese</a></li>
+            <li><a href="news.html">News &amp; Statements</a></li>
+            <li><a href="vision_mission.html">Vision &amp; Mission</a></li>
+            <li><a href="events.html">Events Calendar</a></li>
+            <li><a href="bishop.html">Bishop's Profile</a></li>
+            <li><a href="ministries.html">Ministries &amp; Programs</a></li>
+            <li><a href="bishop_succession.html">Succession of Bishops</a></li>
+            <li><a href="constitution_canons.html">ECP Constitution &amp; Canons</a></li>
+            <li><a href="catechism.html">The Catechism</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="ecp-footer__col">
+          <h4 class="ecp-footer__heading">Diocesan Secretariat</h4>
+          <ul class="ecp-footer__contact">
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              </div>
+              <span>Cathedral of the Resurrection Complex, Gen. Luna St., Iloilo City, Iloilo 5000</span>
+            </li>
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.9 21 3 12.1 3 1c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+              </div>
+              <span>(+63 33) 337-1290 &bull; (+63 2) 8723-0441</span>
+            </li>
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2-8 6-8-6z"/></svg>
+              </div>
+              <span>diocesan.office@edcp.ph</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="ecp-footer__bottom">
+      <div class="ecp-footer__bottom-inner">
+        <p>&copy; <span id="ecp-year">2026</span> Episcopal Diocese of Central Philippines. All Rights Reserved.</p>
+        <span class="ecp-footer__affiliation">A Jurisdiction of the Episcopal Church in the Philippines &bull; Anglican Communion</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="navbar.js"></script>
+  <script src="footer.js"></script>
+  <script src="ministries.js"></script>
+</body>
+
+</html>

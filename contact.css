@@ -1,0 +1,480 @@
+/* =========================================================
+   Episcopal Diocese of Central Philippines — Contact Us
+   Design System: Crimson (#A6192E), Gold (#C8972A), Dark Burgundy (#3E0A11), Cream (#FAF8F5)
+   ========================================================= */
+
+:root {
+  --con-red: #A6192E;
+  --con-red-dark: #7A1220;
+  --con-red-tint: rgba(166, 25, 46, 0.07);
+  --con-gold: #C8972A;
+  --con-gold-tint: rgba(200, 151, 42, 0.12);
+  --con-cream: #FAF8F5;
+  --con-cream-card: #FFFFFF;
+  --con-dark-burgundy: #3E0A11;
+  --con-ink: #1A0F0F;
+  --con-ink-muted: #5C5252;
+  --con-border: #E8E2D8;
+
+  --con-font-serif: 'Cormorant Garamond', Georgia, serif;
+  --con-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --con-max-w: 1240px;
+  --con-radius: 12px;
+  --con-radius-sm: 8px;
+  --con-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Global Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--con-cream);
+  color: var(--con-ink);
+  font-family: var(--con-font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -------------------------------------------------------
+   HERO SECTION
+------------------------------------------------------- */
+.con-hero {
+  position: relative;
+  background-color: var(--con-dark-burgundy);
+  color: #FFFFFF;
+  padding: 60px 24px 68px;
+  overflow: hidden;
+}
+
+.con-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: contrast(1.1) brightness(0.35);
+  opacity: 0.35;
+}
+
+.con-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(62, 10, 17, 0.85) 0%, rgba(62, 10, 17, 0.96) 100%);
+}
+
+.con-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--con-max-w);
+  margin: 0 auto;
+}
+
+.con-breadcrumb ol {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.con-breadcrumb a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.con-breadcrumb a:hover {
+  color: var(--con-gold);
+  text-decoration: underline;
+}
+
+.con-hero__eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--con-gold);
+  margin-bottom: 8px;
+}
+
+.con-hero__title {
+  font-family: var(--con-font-serif);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 700;
+  margin: 0 0 12px;
+  line-height: 1.15;
+  color: #FFFFFF;
+}
+
+.con-hero__subtitle {
+  font-size: 1.08rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 66ch;
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* -------------------------------------------------------
+   MAIN SECTION & TWO-COLUMN LAYOUT
+------------------------------------------------------- */
+.con-main-section {
+  padding: 56px 24px 80px;
+}
+
+.con-container {
+  max-width: var(--con-max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* -------------------------------------------------------
+   LEFT COLUMN: CONTACT INFO CARD
+------------------------------------------------------- */
+.con-info-card {
+  background: var(--con-dark-burgundy);
+  color: #FFFFFF;
+  border-radius: var(--con-radius);
+  padding: 36px 32px;
+  box-shadow: 0 8px 30px rgba(62, 10, 17, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.con-info-card::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  bottom: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--con-gold);
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.con-info-title {
+  font-family: var(--con-font-serif);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 10px;
+}
+
+.con-info-lead {
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 28px;
+  line-height: 1.5;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 20px;
+}
+
+.con-info-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.con-info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 0.9rem;
+}
+
+.con-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--con-gold-tint);
+  border: 1px solid rgba(200, 151, 42, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.con-icon {
+  width: 18px;
+  height: 18px;
+  stroke: var(--con-gold);
+  fill: none;
+  stroke-width: 2;
+}
+
+.con-info-list strong {
+  display: block;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--con-gold);
+  margin-bottom: 2px;
+}
+
+.con-info-list span {
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.45;
+}
+
+/* -------------------------------------------------------
+   RIGHT COLUMN: ONLINE INQUIRY FORM CARD
+------------------------------------------------------- */
+.con-form-card {
+  background: var(--con-cream-card);
+  border: 1px solid var(--con-border);
+  border-radius: var(--con-radius);
+  padding: 40px 44px;
+  box-shadow: 0 4px 20px rgba(26, 15, 15, 0.03);
+}
+
+.con-form-header {
+  margin-bottom: 28px;
+}
+
+.con-form-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--con-red-tint);
+  color: var(--con-red);
+  margin-bottom: 8px;
+}
+
+.con-form-title {
+  font-family: var(--con-font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--con-dark-burgundy);
+  margin: 0 0 10px;
+}
+
+.con-form-desc {
+  font-size: 0.96rem;
+  color: var(--con-ink-muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* Success Banner */
+.con-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: var(--con-radius-sm);
+  margin-bottom: 24px;
+  font-size: 0.92rem;
+}
+
+.con-alert--success {
+  background: rgba(46, 91, 55, 0.08);
+  border: 1px solid rgba(46, 91, 55, 0.25);
+  color: #1E4626;
+}
+
+.con-alert-icon {
+  width: 22px;
+  height: 22px;
+  stroke: #2E5B37;
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.con-alert strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 2px;
+  color: #1E4626;
+}
+
+.con-alert p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Form Controls */
+.con-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.con-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 640px) {
+  .con-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.con-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.con-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--con-dark-burgundy);
+}
+
+.con-req {
+  color: var(--con-red);
+}
+
+.con-input,
+.con-select,
+.con-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: var(--con-font-sans);
+  font-size: 0.92rem;
+  border: 1px solid var(--con-border);
+  border-radius: var(--con-radius-sm);
+  background: var(--con-cream);
+  color: var(--con-ink);
+  outline: none;
+  transition: all 0.2s var(--con-ease);
+}
+
+.con-select {
+  appearance: none;
+  background: var(--con-cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%20%235C5252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center;
+  background-size: 14px;
+  padding-right: 36px;
+}
+
+.con-input:focus,
+.con-select:focus,
+.con-textarea:focus {
+  border-color: var(--con-red);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(166, 25, 46, 0.12);
+}
+
+.con-input--error,
+.con-select--error,
+.con-textarea--error {
+  border-color: var(--con-red) !important;
+  background: rgba(166, 25, 46, 0.03) !important;
+}
+
+.con-error-msg {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--con-red);
+}
+
+/* Actions & Admin Note */
+.con-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 10px;
+  flex-wrap: wrap;
+}
+
+.con-btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  font-family: var(--con-font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--con-red);
+  color: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s var(--con-ease);
+  box-shadow: 0 4px 14px rgba(166, 25, 46, 0.25);
+}
+
+.con-btn-submit:hover {
+  background: var(--con-red-dark);
+  box-shadow: 0 6px 20px rgba(166, 25, 46, 0.35);
+  transform: translateY(-2px);
+}
+
+.con-btn-icon {
+  width: 18px;
+  height: 18px;
+  stroke: #FFFFFF;
+  fill: none;
+  stroke-width: 2;
+}
+
+.con-admin-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--con-ink-muted);
+}
+
+.con-note-icon {
+  width: 16px;
+  height: 16px;
+  stroke: var(--con-gold);
+  fill: none;
+  stroke-width: 2;
+}
+
+/* -------------------------------------------------------
+   RESPONSIVE DESIGN
+------------------------------------------------------- */
+@media (max-width: 992px) {
+  .con-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .con-form-card {
+    padding: 24px 20px;
+  }
+
+  .con-hero {
+    padding: 44px 16px 52px;
+  }
+
+  .con-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .con-btn-submit {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EDCP Public Viewer Database Mapping & Data Flow Documentation</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 15mm 15mm 15mm 15mm;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #2B0D14;
+      background: #FFFFFF;
+      margin: 0;
+      padding: 0;
+      font-size: 10.5pt;
+      line-height: 1.5;
+    }
+
+    /* Cover Header Banner */
+    .header-banner {
+      background: linear-gradient(135deg, #1F080D 0%, #3B0D14 100%);
+      color: #FFFFFF;
+      padding: 24px 30px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      border-left: 8px solid #C8972A;
+      box-shadow: 0 4px 12px rgba(31, 8, 13, 0.12);
+    }
+    .header-banner h1 {
+      font-family: Georgia, serif;
+      font-size: 21pt;
+      margin: 0 0 6px 0;
+      color: #F7E9C8;
+      font-weight: 700;
+    }
+    .header-banner p {
+      margin: 0;
+      font-size: 10.5pt;
+      color: #E2D0B6;
+    }
+    .meta-badges {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(200, 151, 42, 0.25);
+      color: #F7E9C8;
+      border: 1px solid rgba(200, 151, 42, 0.5);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Summary Box */
+    .summary-card {
+      background: #FAF7F2;
+      border: 1px solid #E6DBCB;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 25px;
+    }
+    .summary-card h2 {
+      font-size: 13pt;
+      margin: 0 0 8px 0;
+      color: #A6192E;
+      font-family: Georgia, serif;
+    }
+    .summary-card p {
+      margin: 0 0 8px 0;
+      font-size: 9.5pt;
+      color: #4A3A3D;
+    }
+
+    /* Section Headers */
+    .section-title {
+      font-family: Georgia, serif;
+      font-size: 14pt;
+      color: #A6192E;
+      border-bottom: 2px solid #A6192E;
+      padding-bottom: 4px;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      page-break-after: avoid;
+    }
+    .table-sub {
+      font-size: 9pt;
+      font-weight: 600;
+      color: #665659;
+      margin-top: -4px;
+      margin-bottom: 10px;
+      page-break-after: avoid;
+    }
+
+    /* Data Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 9pt;
+      page-break-inside: auto;
+    }
+    tr {
+      page-break-inside: avoid;
+      page-break-after: auto;
+    }
+    th {
+      background: #2B0D14;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 8.5pt;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #EAE3D9;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background: #FDFBF7;
+    }
+    .code-span {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8.5pt;
+      background: #F1ECE4;
+      color: #8B1225;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .col-name {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-weight: 700;
+      color: #2B0D14;
+    }
+    .sql-query {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8pt;
+      color: #1A5276;
+      font-weight: 600;
+    }
+    .action-select {
+      background: #E8F8F5;
+      color: #117864;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 8pt;
+    }
+    .action-insert {
+      background: #FEF9E7;
+      color: #B7950B;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 8pt;
+    }
+
+    /* Footer */
+    .doc-footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 8.5pt;
+      color: #88777A;
+      border-top: 1px solid #E6DBCB;
+      padding-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Banner -->
+  <div class="header-banner">
+    <h1>Episcopal Diocese of Central Philippines</h1>
+    <p>Public Website (Guest / Visitor) Database Mapping & Query Flow Architecture</p>
+    <div class="meta-badges">
+      <span class="badge">Scope: Guest Visitor Pages</span>
+      <span class="badge">Target Database: edcp_database</span>
+      <span class="badge">Public Pages: 13</span>
+      <span class="badge">Date: July 2026</span>
+    </div>
+  </div>
+
+  <!-- Summary Box -->
+  <div class="summary-card">
+    <h2>🌐 Public Website Data Flow Overview</h2>
+    <p>This document details the exact SQL query mapping between <strong><code>edcp_database.sql</code></strong> and the <strong>13 public visitor pages</strong> (e.g. <code>index.html</code>, <code>churches.html</code>, <code>news.html</code>, etc.).</p>
+    <p><strong>Query Operations:</strong>
+      • <span class="action-select">SQL SELECT</span> — Fetches dynamic text, images, dates, timelines, and downloadable links published by the Diocesan Admin to render on visitor screens.<br>
+      • <span class="action-insert">SQL INSERT</span> — Saves new visitor submissions (e.g., Contact Form messages on <code>contact.html</code>) directly into the database.
+    </p>
+  </div>
+
+  <!-- Page 1 -->
+  <h3 class="section-title">1. Homepage (index.html)</h3>
+  <div class="table-sub">Public URL: index.html | Tables Queried: homepage_hero_slides, news_articles, events, diocese_info</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Public UI Component</th>
+        <th style="width: 25%;">Target Database Table</th>
+        <th style="width: 25%;">SQL Column Fetched</th>
+        <th style="width: 25%;">SQL Operation & Filter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Hero Slider Carousel</td>
+        <td class="col-name">homepage_hero_slides</td>
+        <td><span class="code-span">title, message, picture_url, btn_text, btn_link</span></td>
+        <td><span class="action-select">SELECT</span> WHERE is_active=1 ORDER BY slide_order ASC</td>
+      </tr>
+      <tr>
+        <td>Latest News Cards</td>
+        <td class="col-name">news_articles</td>
+        <td><span class="code-span">title, category, publication_date, picture_url, news_content</span></td>
+        <td><span class="action-select">SELECT</span> ORDER BY publication_date DESC LIMIT 3</td>
+      </tr>
+      <tr>
+        <td>Upcoming Events Schedule</td>
+        <td class="col-name">events</td>
+        <td><span class="code-span">event_name, event_date, start_time_formatted, venue_location</span></td>
+        <td><span class="action-select">SELECT</span> WHERE event_date >= CURRENT_DATE ORDER BY event_date ASC LIMIT 4</td>
+      </tr>
+      <tr>
+        <td>Header & Footer Branding</td>
+        <td class="col-name">diocese_info</td>
+        <td><span class="code-span">logo_url, address, contact_number, email_address</span></td>
+        <td><span class="action-select">SELECT</span> WHERE id=1</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page 2 -->
+  <h3 class="section-title">2. Bishop's Profile & Message (bishop.html)</h3>
+  <div class="table-sub">Public URL: bishop.html | Tables Queried: bishop_profile, bishop_message, bishop_service_milestones</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Public UI Component</th>
+        <th style="width: 25%;">Target Database Table</th>
+        <th style="width: 25%;">SQL Column Fetched</th>
+        <th style="width: 25%;">SQL Operation & Filter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Bishop Profile & Facts</td>
+        <td class="col-name">bishop_profile</td>
+        <td><span class="code-span">bishop_name, picture_url, ordination_year, installation_date, office_number, biography_content</span></td>
+        <td><span class="action-select">SELECT</span> WHERE id=1</td>
+      </tr>
+      <tr>
+        <td>Pastoral Letter Card</td>
+        <td class="col-name">bishop_message</td>
+        <td><span class="code-span">salutation, scripture_quote, message_body</span></td>
+        <td><span class="action-select">SELECT</span> WHERE id=1</td>
+      </tr>
+      <tr>
+        <td>Service & Formation Timeline</td>
+        <td class="col-name">bishop_service_milestones</td>
+        <td><span class="code-span">service_year, title, description</span></td>
+        <td><span class="action-select">SELECT</span> ORDER BY sort_order ASC, id ASC</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page 3 -->
+  <h3 class="section-title">3. Succession Line of Bishops (bishop_succession.html)</h3>
+  <div class="table-sub">Public URL: bishop_succession.html | Table Queried: bishop_succession</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Public UI Component</th>
+        <th style="width: 25%;">Target Database Table</th>
+        <th style="width: 25%;">SQL Column Fetched</th>
+        <th style="width: 25%;">SQL Operation & Filter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Succession Cards Line</td>
+        <td class="col-name">bishop_succession</td>
+        <td><span class="code-span">ordinal_rank, bishop_name, picture_url, installation_date, year_start, year_end, years_in_service, biography</span></td>
+        <td><span class="action-select">SELECT</span> ORDER BY ordinal_rank ASC</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page 4 -->
+  <h3 class="section-title">4. History of the Diocese (history.html)</h3>
+  <div class="table-sub">Public URL: history.html | Tables Queried: diocesan_history, history_milestones</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Public UI Component</th>
+        <th style="width: 25%;">Target Database Table</th>
+        <th style="width: 25%;">SQL Column Fetched</th>
+        <th style="width: 25%;">SQL Operation & Filter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Main Historical Narrative</td>
+        <td class="col-name">diocesan_history</td>
+        <td><span class="code-span">title, period_years, hero_image, body_content</span></td>
+        <td><span class="action-select">SELECT</span> WHERE id=1</td>
+      </tr>
+      <tr>
+        <td>Chronological Milestones Timeline</td>
+        <td class="col-name">history_milestones</td>
+        <td><span class="code-span">milestone_year, title, description</span></td>
+        <td><span class="action-select">SELECT</span> ORDER BY milestone_year ASC</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page 5 -->
+  <h3 class="section-title">5. Vision & Mission (vision_mission.html)</h3>
+  <div class="table-sub">Public URL: vision_mission.html | Table Queried: vision_mission</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Public UI Component</th>
+        <th style="width: 25%;">Target Database Table</th>
+        <th style="width: 25%;">SQL Column Fetched</th>
+        <th style="width: 25%;">SQL Operation & Filter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Vision & Mission Statements</td>
+        <td class="col-name">vision_mission</td>
+        <td><span class="code-span">vision_headline, vision_elaboration, mission_headline, mission_body, scripture_quote, scripture_reference</span></td>
+        <td><span class="action-select">SELECT</span> WHERE id=1</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page 6 -->
+  <h3 class="section-title">6. Churches Directory & Map (churches.html)</h3>
+  <div class="table-sub">Public URL: churches.html | Tables Queried: churches, church_worship_schedules</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Public UI Component</th>
+        <th style="width: 25%;">Target Database Table</th>
+        <th style="width: 25%;">SQL Column Fetched</th>
+        <th style="width: 25%;">SQL Operation & Filter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Parish & Cathedral Cards</td>
+        <td class="col-name">churches</td>
+        <td><span class="code-span">church_name, category, full_address, contact_number, email, parish_priest, picture_url, description, latitude, longitude</span></td>
+        <td><span class="action-select">SELECT</span> WHERE category LIKE :category_filter ORDER BY church_name ASC</td>
+      </tr>
+      <tr>
+        <td>Worship Schedule List</td>
+        <td class="col-name">church_worship_schedules</td>
+        <td><span class="code-span">day_of_week, start_time, finish_time, service_title</span></td>
+        <td><span class="action-select">SELECT</span> WHERE church_id = :church_id ORDER BY FIELD(day_of_week, 'Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday')</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page 7 -->
+  <h3 class="section-title">7. Ministries & Programs (ministries.html)</h3>
+  <div class="table-sub">Public URL: ministries.html | Table Queried: ministries</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Public UI Component</th>
+        <th style="width: 25%;">Target Database Table</th>
+        <th style="width: 25%;">SQL Column Fetched</th>
+        <th style="width: 25%;">SQL Operation & Filter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Organizations / Schools / Hospitals Tabs</td>
+        <td class="col-name">ministries</td>
+        <td><span class="code-span">category, tag, name, description, address, phone, email, website_url</span></td>
+        <td><span class="action-select">SELECT</span> WHERE category = :active_tab ORDER BY name ASC</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page 8 -->
+  <h3 class="section-title">8. News & Pastoral Statements (news.html)</h3>
+  <div class="table-sub">Public URL: news.html | Table Queried: news_articles</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Public UI Component</th>
+        <th style="width: 25%;">Target Database Table</th>
+        <th style="width: 25%;">SQL Column Fetched</th>
+        <th style="width: 25%;">SQL Operation & Filter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>News Article Grid & Modal</td>
+        <td class="col-name">news_articles</td>
+        <td><span class="code-span">id, title, category, publication_date, picture_url, news_content</span></td>
+        <td><span class="action-select">SELECT</span> WHERE title LIKE :search_query ORDER BY publication_date DESC</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page 9 -->
+  <h3 class="section-title">9. Events Calendar & Schedule (events.html)</h3>
+  <div class="table-sub">Public URL: events.html | Table Queried: events</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Public UI Component</th>
+        <th style="width: 25%;">Target Database Table</th>
+        <th style="width: 25%;">SQL Column Fetched</th>
+        <th style="width: 25%;">SQL Operation & Filter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Events List & Calendar Grid</td>
+        <td class="col-name">events</td>
+        <td><span class="code-span">event_name, event_date, start_time_formatted, end_time_formatted, venue_location, description, organizer, category, picture_url</span></td>
+        <td><span class="action-select">SELECT</span> WHERE category LIKE :cat_filter ORDER BY event_date ASC</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page 10 -->
+  <h3 class="section-title">10. Photo Gallery (gallery.html)</h3>
+  <div class="table-sub">Public URL: gallery.html | Tables Queried: photo_albums, album_photos</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Public UI Component</th>
+        <th style="width: 25%;">Target Database Table</th>
+        <th style="width: 25%;">SQL Column Fetched</th>
+        <th style="width: 25%;">SQL Operation & Filter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Photo Album Cards Grid</td>
+        <td class="col-name">photo_albums</td>
+        <td><span class="code-span">id, album_title, category, event_date, location, cover_image_url, photo_count</span></td>
+        <td><span class="action-select">SELECT</span> ORDER BY event_date DESC</td>
+      </tr>
+      <tr>
+        <td>Album Lightbox Photo Viewer</td>
+        <td class="col-name">album_photos</td>
+        <td><span class="code-span">photo_url, caption</span></td>
+        <td><span class="action-select">SELECT</span> WHERE album_id = :album_id ORDER BY id ASC</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page 11 -->
+  <h3 class="section-title">11. ECP Constitution & Canons (constitution_canons.html)</h3>
+  <div class="table-sub">Public URL: constitution_canons.html | Tables Queried: constitution_meta, constitution_canons</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Public UI Component</th>
+        <th style="width: 25%;">Target Database Table</th>
+        <th style="width: 25%;">SQL Column Fetched</th>
+        <th style="width: 25%;">SQL Operation & Filter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Revision Meta & PDF Downloads</td>
+        <td class="col-name">constitution_meta</td>
+        <td><span class="code-span">latest_revision_info, original_enactment_year, pdf_file_url, txt_file_url</span></td>
+        <td><span class="action-select">SELECT</span> WHERE id=1</td>
+      </tr>
+      <tr>
+        <td>Interactive Reader & Articles</td>
+        <td class="col-name">constitution_canons</td>
+        <td><span class="code-span">document_type, article_or_title_number, title, section_number, content</span></td>
+        <td><span class="action-select">SELECT</span> WHERE document_type = :doc_type ORDER BY sort_order ASC</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page 12 -->
+  <h3 class="section-title">12. Catechism & Outline of Faith (catechism.html)</h3>
+  <div class="table-sub">Public URL: catechism.html | Tables Queried: catechism_meta, catechism_topics, catechism_qa, catechism_scriptures</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Public UI Component</th>
+        <th style="width: 25%;">Target Database Table</th>
+        <th style="width: 25%;">SQL Column Fetched</th>
+        <th style="width: 25%;">SQL Operation & Filter</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Document Meta & Downloads</td>
+        <td class="col-name">catechism_meta</td>
+        <td><span class="code-span">source_doc_reference, structure_overview, pdf_file_url, txt_file_url</span></td>
+        <td><span class="action-select">SELECT</span> WHERE id=1</td>
+      </tr>
+      <tr>
+        <td>Topic Accordions / Navigation</td>
+        <td class="col-name">catechism_topics</td>
+        <td><span class="code-span">id, topic_code, topic_title</span></td>
+        <td><span class="action-select">SELECT</span> ORDER BY sort_order ASC</td>
+      </tr>
+      <tr>
+        <td>Point-by-Point Q&A List</td>
+        <td class="col-name">catechism_qa</td>
+        <td><span class="code-span">sequence_code, question, answer</span></td>
+        <td><span class="action-select">SELECT</span> WHERE topic_id = :topic_id ORDER BY sort_order ASC</td>
+      </tr>
+      <tr>
+        <td>Supporting Scripture Passages</td>
+        <td class="col-name">catechism_scriptures</td>
+        <td><span class="code-span">citation, explanation</span></td>
+        <td><span class="action-select">SELECT</span> WHERE topic_id = :topic_id ORDER BY id ASC</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Page 13 -->
+  <h3 class="section-title">13. Contact Us Form & Office Info (contact.html)</h3>
+  <div class="table-sub">Public URL: contact.html | Tables Queried: diocese_info (SELECT) & messages_inquiries (INSERT)</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 25%;">Public UI Component</th>
+        <th style="width: 25%;">Target Database Table</th>
+        <th style="width: 25%;">SQL Column Mapped</th>
+        <th style="width: 25%;">SQL Operation & Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Office Contact Info Card</td>
+        <td class="col-name">diocese_info</td>
+        <td><span class="code-span">address, contact_number, email_address</span></td>
+        <td><span class="action-select">SELECT</span> WHERE id=1</td>
+      </tr>
+      <tr>
+        <td>Visitor Name Field</td>
+        <td class="col-name">messages_inquiries</td>
+        <td><span class="code-span">sender_name</span></td>
+        <td><span class="action-insert">INSERT</span> Visitor Full Name</td>
+      </tr>
+      <tr>
+        <td>Visitor Email Field</td>
+        <td class="col-name">messages_inquiries</td>
+        <td><span class="code-span">sender_email</span></td>
+        <td><span class="action-insert">INSERT</span> Visitor Email Address</td>
+      </tr>
+      <tr>
+        <td>Visitor Phone Field</td>
+        <td class="col-name">messages_inquiries</td>
+        <td><span class="code-span">sender_phone</span></td>
+        <td><span class="action-insert">INSERT</span> Visitor Phone Number</td>
+      </tr>
+      <tr>
+        <td>Inquiry Category Dropdown</td>
+        <td class="col-name">messages_inquiries</td>
+        <td><span class="code-span">category</span></td>
+        <td><span class="action-insert">INSERT</span> Topic Category Tag</td>
+      </tr>
+      <tr>
+        <td>Subject Field</td>
+        <td class="col-name">messages_inquiries</td>
+        <td><span class="code-span">subject</span></td>
+        <td><span class="action-insert">INSERT</span> Subject Line Header</td>
+      </tr>
+      <tr>
+        <td>Message Body Textarea</td>
+        <td class="col-name">messages_inquiries</td>
+        <td><span class="code-span">message_body</span></td>
+        <td><span class="action-insert">INSERT</span> Full Message Narrative</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="doc-footer">
+    © 2026 Episcopal Diocese of Central Philippines. All Rights Reserved. Generated by Antigravity AI Assistant.
+  </div>
+
+</body>
+</html>

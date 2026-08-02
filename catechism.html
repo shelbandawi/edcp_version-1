@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="The official Catechism of the Episcopal Church in the Philippines — An Outline of the Faith including questions, answers, and scripture references. Downloadable resources available.">
+  <meta name="keywords"
+    content="ECP Catechism, Episcopal Catechism, Outline of Faith, Anglican Doctrine, Sacraments, Creeds, Ten Commandments, Christian Hope">
+  <meta property="og:title" content="The Catechism — Episcopal Diocese of Central Philippines">
+  <meta property="og:description"
+    content="Explore the Catechism and Outline of Faith of the Episcopal Church in the Philippines. Complete instruction, Q&amp;A format, and scriptural references.">
+  <meta property="og:type" content="website">
+
+  <title>The Catechism — Episcopal Diocese of Central Philippines</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Shared Component Styles -->
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="footer.css">
+
+  <!-- Page Specific Styles -->
+  <link rel="stylesheet" href="catechism.css">
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <header class="ecp-nav">
+    <div class="ecp-nav__inner">
+      <a href="index.html" class="ecp-brand">
+        <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-brand__seal">
+        <span class="ecp-brand__text">
+          <span class="ecp-brand__name">Episcopal Diocese of<br>Central Philippines</span>
+        </span>
+      </a>
+
+      <button class="ecp-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="ecp-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="ecp-menu" id="ecp-menu">
+        <ul class="ecp-menu__list">
+          <li class="ecp-menu__item">
+            <a href="index.html" class="ecp-menu__link">Home</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              About Us <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="history.html" class="ecp-dropdown__link">History of the Diocese</a></li>
+              <li><a href="vision_mission.html" class="ecp-dropdown__link">Vision and Mission</a></li>
+              <li><a href="bishop.html" class="ecp-dropdown__link">Bishop's Profile</a></li>
+              <li><a href="bishop_succession.html" class="ecp-dropdown__link">Succession of Bishops</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="churches.html" class="ecp-menu__link">Churches</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown" aria-expanded="false">
+              Announcements <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="news.html" class="ecp-dropdown__link">News</a></li>
+              <li><a href="events.html" class="ecp-dropdown__link">Events</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="ministries.html" class="ecp-menu__link">Ministries &amp; Programs</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--has-dropdown">
+            <button class="ecp-menu__link ecp-menu__link--dropdown ecp-menu__link--active" aria-expanded="false">
+              Resources <span class="ecp-caret" aria-hidden="true"></span>
+            </button>
+            <ul class="ecp-dropdown">
+              <li><a href="constitution_canons.html" class="ecp-dropdown__link">ECP Constitution and Canons</a></li>
+              <li><a href="catechism.html" class="ecp-dropdown__link ecp-dropdown__link--active">Catechism</a></li>
+              <li><a href="#" class="ecp-dropdown__link">Downloadable Forms</a></li>
+            </ul>
+          </li>
+          <li class="ecp-menu__item">
+            <a href="gallery.html" class="ecp-menu__link">Gallery</a>
+          </li>
+          <li class="ecp-menu__item ecp-menu__item--cta">
+            <a href="contact.html" class="ecp-btn">Contact Us</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main id="main-content">
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="cat-hero" aria-label="Page Header">
+      <div class="cat-hero__bg" style="background-image: url('vision_mission_hero.png');" aria-hidden="true">
+        <div class="cat-hero__overlay" aria-hidden="true"></div>
+      </div>
+      <div class="cat-hero__inner">
+        <nav class="cat-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-hidden="true">›</li>
+            <li><a href="#">Resources</a></li>
+            <li aria-hidden="true">›</li>
+            <li aria-current="page">Catechism</li>
+          </ol>
+        </nav>
+        <p class="cat-hero__eyebrow">An Outline of the Faith</p>
+        <h1 class="cat-hero__title">The Catechism</h1>
+        <p class="cat-hero__subtitle">
+          A commentary and instruction designed to provide a brief summary of the Church’s teaching and Christian faith, providing point-by-point questions, answers, and supporting Holy Scriptures.
+        </p>
+
+        <!-- Download Action Buttons -->
+        <div class="cat-hero__actions">
+          <button id="downloadPdfBtn" class="cat-btn cat-btn--primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download PDF Version
+          </button>
+          <button id="downloadTxtBtn" class="cat-btn cat-btn--secondary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Download Text Version
+          </button>
+          <button id="printDocBtn" class="cat-btn cat-btn--ghost">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print Catechism
+          </button>
+        </div>
+
+        <!-- Quick Meta Info -->
+        <div class="cat-hero__meta">
+          <div class="cat-meta-item">
+            <strong>Source Document:</strong> The Book of Common Prayer
+          </div>
+          <span class="cat-meta-dot">&bull;</span>
+          <div class="cat-meta-item">
+            <strong>Structure:</strong> 15 Core Teaching Topics
+          </div>
+          <span class="cat-meta-dot">&bull;</span>
+          <div class="cat-meta-item">
+            <strong>Church:</strong> Episcopal Church in the Philippines
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TOOLBAR & SEARCH SECTION ===== -->
+    <section class="cat-toolbar" aria-label="Catechism Search">
+      <div class="cat-toolbar__inner">
+        <div class="cat-search-box">
+          <svg viewBox="0 0 24 24" class="cat-search-icon" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="catSearchInput" class="cat-search-input" placeholder="Search Q&amp;A topics or scripture references (e.g. Sacraments, Baptism, Grace, Commandments, Prayer)..." aria-label="Search Catechism questions and answers">
+          <button id="clearSearchBtn" class="cat-search-clear" title="Clear search" hidden>&times;</button>
+        </div>
+        <div class="cat-search-status" id="searchStatus">
+          Showing complete Outline of the Faith
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MAIN CATECHISM CONTENT SECTION ===== -->
+    <section class="cat-main-section">
+      <div class="cat-container">
+
+        <!-- Sidebar Navigation Index -->
+        <aside class="cat-toc-sidebar" aria-label="Catechism Index">
+          <div class="cat-toc-card">
+            <h3 class="cat-toc-title">Outline Topics</h3>
+            
+            <nav class="cat-toc-nav">
+              <a href="#human-nature" class="cat-toc-link cat-toc-link--active">1. Human Nature</a>
+              <a href="#god-the-father" class="cat-toc-link">2. God The Father</a>
+              <a href="#old-covenant" class="cat-toc-link">3. The Old Covenant</a>
+              <a href="#ten-commandments" class="cat-toc-link">4. The Ten Commandments</a>
+              <a href="#sin-and-redemption" class="cat-toc-link">5. Sin and Redemption</a>
+              <a href="#god-the-son" class="cat-toc-link">6. God The Son</a>
+              <a href="#new-covenant" class="cat-toc-link">7. The New Covenant</a>
+              <a href="#creeds" class="cat-toc-link">8. The Creeds</a>
+              <a href="#holy-spirit" class="cat-toc-link">9. The Holy Spirit</a>
+              <a href="#holy-scriptures" class="cat-toc-link">10. The Holy Scriptures</a>
+              <a href="#church" class="cat-toc-link">11. The Church</a>
+              <a href="#ministry" class="cat-toc-link">12. The Ministry</a>
+              <a href="#prayer-and-worship" class="cat-toc-link">13. Prayer &amp; Worship</a>
+              <a href="#sacraments" class="cat-toc-link">14. The Sacraments</a>
+              <a href="#holy-baptism" class="cat-toc-link cat-toc-link--sub">&bull; Holy Baptism</a>
+              <a href="#holy-eucharist" class="cat-toc-link cat-toc-link--sub">&bull; The Holy Eucharist</a>
+              <a href="#sacramental-rites" class="cat-toc-link cat-toc-link--sub">&bull; Other Sacramental Rites</a>
+              <a href="#christian-hope" class="cat-toc-link">15. The Christian Hope</a>
+            </nav>
+          </div>
+        </aside>
+
+        <!-- Main Catechism Q&A Body -->
+        <article class="cat-content-body" id="documentBody">
+
+          <!-- 1. HUMAN NATURE -->
+          <div class="cat-topic-card" id="human-nature">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 01</span>
+              <h2 class="cat-topic-title">Human Nature</h2>
+            </div>
+            
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What are we by nature?</p>
+                <p class="cat-a"><span>A.</span> We are part of God’s Creation, made in the image of God.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What does it mean to be created in the image of God?</p>
+                <p class="cat-a"><span>A.</span> It means that we are free to make choices: to love, to create, to reason, and to live in harmony with creation and with God.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Why then do we live apart from God and out of harmony with creation?</p>
+                <p class="cat-a"><span>A.</span> From the beginning, human beings have misused their freedom and made wrong choices.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Why do we not use our freedom as we should?</p>
+                <p class="cat-a"><span>A.</span> Because we rebel against God, and we put ourselves in the place of God.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What help is there for us?</p>
+                <p class="cat-a"><span>A.</span> Our help is in God.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> How did God first help us?</p>
+                <p class="cat-a"><span>A.</span> God first helped us by revealing himself and his will, through nature and history, through many seers and saints, and especially through the prophets of Israel.</p>
+              </div>
+            </div>
+
+            <!-- Scripture Passages Accordion -->
+            <details class="cat-passages">
+              <summary>
+                <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Supporting Scripture Passages
+              </summary>
+              <div class="cat-passages-body">
+                <ul>
+                  <li><em>Gen 1:26-27; 5:1-2; 2:15-25; Ps. 139:13; Rev. 4:11</em> – Humans are created in the image of God.</li>
+                  <li><em>Gen. 2:15-17</em> – God’s command vs. man’s choice</li>
+                  <li><em>Rom. 2:15-17; Eph. 2:1-3; Heb. 2:14-15</em> – Result of man’s disobedience</li>
+                  <li><em>Matt. 22:37; Josh. 24:15</em> – Human’s free choice to serve God</li>
+                  <li><em>1Cor. 6:19-20</em> – Human body is God’s temple</li>
+                  <li><em>Rom. 5:19</em> – Obedience of Christ paid Adam’s disobedience</li>
+                  <li><em>Ps. 33:20; 115:9; 121:1; Heb. 13:6</em> – Our help is in the name of the Lord</li>
+                  <li><em>Gal. 4:4-7</em> – Sons and daughters of God</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- 2. GOD THE FATHER -->
+          <div class="cat-topic-card" id="god-the-father">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 02</span>
+              <h2 class="cat-topic-title">God The Father</h2>
+            </div>
+
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What do we learn about God as creator from the revelation to Israel?</p>
+                <p class="cat-a"><span>A.</span> We learn that there is one God, the Father Almighty, creator of heaven and earth, of all that is seen and unseen.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What does this mean?</p>
+                <p class="cat-a"><span>A.</span> This means that the universe is good, that it is the work of a single loving God who creates, sustains, and directs it.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What does this mean about our place in the universe?</p>
+                <p class="cat-a"><span>A.</span> It means that the world belongs to its creator; and that we are called to enjoy it and care for it in accordance with God’s purpose.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What does this mean about human life?</p>
+                <p class="cat-a"><span>A.</span> It means that all people are worthy of respect and honor, because all are created in the image of God, and all can respond to the love of God.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> How was this revelation handed down to us?</p>
+                <p class="cat-a"><span>A.</span> This revelation was handed down to us through a community created by a covenant with God.</p>
+              </div>
+            </div>
+
+            <details class="cat-passages">
+              <summary>
+                <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Supporting Scripture Passages
+              </summary>
+              <div class="cat-passages-body">
+                <ul>
+                  <li><em>Isa. 66:1; Ps. 47:8</em> – God is in heaven and rules the earth</li>
+                  <li><em>Ps. 139:13; Neh. 9:6; Rev. 10:6; 4:11; Heb. 11:3</em> – Creator of everything</li>
+                  <li><em>1Tim. 4:4</em> – All creation is good</li>
+                  <li><em>1Cor. 8:6; Ps. 145:3; Acts 17:24; Eph. 3:20</em> – Mighty wonderful God</li>
+                  <li><em>Ps. 145:18; James 4:8</em> – God is a person whom you can know</li>
+                  <li><em>John 4:24</em> – God is spirit</li>
+                  <li><em>1Sam. 2:2; Lev. 11:44-45; Rev. 4:8; Isa. 5:16; 6:3</em> – God is Holy</li>
+                  <li><em>Eph. 4:15</em> – One God and Father</li>
+                  <li><em>Hos. 11:1; Jer. 3:19</em> – God is Israel’s father</li>
+                  <li><em>Isa. 49:15; Isa. 66:13</em> – God is a comforting, suckling mother</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- 3. THE OLD COVENANT -->
+          <div class="cat-topic-card" id="old-covenant">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 03</span>
+              <h2 class="cat-topic-title">The Old Covenant</h2>
+            </div>
+
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is meant by a covenant with God?</p>
+                <p class="cat-a"><span>A.</span> A covenant is a relationship initiated by God, to which a body of people responds in faith.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the Old Covenant?</p>
+                <p class="cat-a"><span>A.</span> The Old Covenant is the one given by God to the Hebrew people.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What did God promise them?</p>
+                <p class="cat-a"><span>A.</span> God promised that they would be his people to bring all the nations of the world to him.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What response did God require from the chosen people?</p>
+                <p class="cat-a"><span>A.</span> God required the chosen people to be faithful; to love justice, to do mercy, and to walk humbly with their God.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Where in the Old Testament is God’s will for us shown more clearly?</p>
+                <p class="cat-a"><span>A.</span> God’s will for us is shown most clearly in the Ten Commandments.</p>
+              </div>
+            </div>
+
+            <details class="cat-passages">
+              <summary>
+                <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Supporting Scripture Passages
+              </summary>
+              <div class="cat-passages-body">
+                <ul>
+                  <li><em>Gen. 9:9; 12:1-3, 15-17</em> – Covenant forged</li>
+                  <li><em>Matt. 23:23</em> – Basis of covenant law</li>
+                  <li><em>Exod. 19:5</em> – Promise of the covenant</li>
+                  <li><em>Gen. 22:15-18; Heb. 6:13-14</em> – God’s promise to Abraham</li>
+                  <li><em>1Chron. 16:15</em> – God remembers his covenant forever</li>
+                  <li><em>Deut. 26:5-9</em> – Jewish creed</li>
+                  <li><em>Deut. 15:5-6</em> – God’s covenant for blessings</li>
+                  <li><em>Acts 13:32</em> – Jesus was God’s promise</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- 4. THE TEN COMMANDMENTS -->
+          <div class="cat-topic-card" id="ten-commandments">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 04</span>
+              <h2 class="cat-topic-title">The Ten Commandments</h2>
+            </div>
+
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What are the Ten Commandments?</p>
+                <p class="cat-a"><span>A.</span> The Ten Commandments are the laws given to Moses and the people of Israel.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What do we learn from these commandments?</p>
+                <p class="cat-a"><span>A.</span> We learn two things: our duty to God and our duty to our neighbors.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is our duty to God?</p>
+                <div class="cat-a">
+                  <p><span>A.</span> Our duty is to believe and trust God:</p>
+                  <ol class="cat-sub-list">
+                    <li>To love and obey God and to bring others to know him;</li>
+                    <li>To put nothing in the place of God;</li>
+                    <li>To show God respect in thought, word, and deed;</li>
+                    <li>And to set aside regular times for worship, prayer, and the study of God’s ways.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is our duty to our neighbors?</p>
+                <div class="cat-a">
+                  <p><span>A.</span> Our duty to our neighbors is to love them as ourselves, and to do to other people as we wish them to do us:</p>
+                  <ol class="cat-sub-list">
+                    <li>To love, honor and help our parents and family; to honor those in authority, and to meet their just demands;</li>
+                    <li>To show respect for the life God has given us; to work and pray for peace; to bear no malice, prejudice, or hatred in our hearts, and to be kind to all creatures of God;</li>
+                    <li>To use all our bodily desires as God intended;</li>
+                    <li>To be honest and fair in our dealings; to seek justice, freedom, and the necessities of life for all people; and to use our talents and possessions as ones who must answer for them to God;</li>
+                    <li>To speak the truth, and not to mislead others by our silence;</li>
+                    <li>To resist temptations to envy, greed, and jealousy; to rejoice in other people's gifts and graces; and to do our duty for the love of God, who has called us into fellowship with him.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the purpose of the Ten Commandments?</p>
+                <p class="cat-a"><span>A.</span> The Ten Commandments were given to define our relationship with God and our neighbors.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Since we do not fully obey them, are they useful at all?</p>
+                <p class="cat-a"><span>A.</span> Since we do not fully obey them, we see more clearly our sin and our need for redemption.</p>
+              </div>
+            </div>
+
+            <details class="cat-passages">
+              <summary>
+                <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Supporting Scripture Passages
+              </summary>
+              <div class="cat-passages-body">
+                <ul>
+                  <li><em>Exod. 20:1-17; 34:28</em> – Delivery of the Law</li>
+                  <li><em>Deut. 5:6-21; 4:13</em> – Commandments reaffirmed</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- 5. SIN AND REDEMPTION -->
+          <div class="cat-topic-card" id="sin-and-redemption">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 05</span>
+              <h2 class="cat-topic-title">Sin and Redemption</h2>
+            </div>
+
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is sin?</p>
+                <p class="cat-a"><span>A.</span> Sin is seeking of our own will instead of the will of God, thus distorting our relationship with God, with other people, and with all creation.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> How does sin have power over us?</p>
+                <p class="cat-a"><span>A.</span> Sin has power over us because we lose our liberty when our relationship with God is distorted.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is redemption?</p>
+                <p class="cat-a"><span>A.</span> Redemption is the act of God which sets us free from the power of evil, sin and death.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> How did God prepare us for redemption?</p>
+                <p class="cat-a"><span>A.</span> God sent the prophets to call us back to him, to show us our need for redemption, and to announce the coming of the Messiah.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is meant by the Messiah?</p>
+                <p class="cat-a"><span>A.</span> The Messiah is one sent by God to free us from the power of sin, so that with the help of God we may live in harmony with God, within ourselves, with our neighbors, and with all creation.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Who do we believe is the Messiah?</p>
+                <p class="cat-a"><span>A.</span> The Messiah, or Christ, is Jesus of Nazareth, the only Son of God.</p>
+              </div>
+            </div>
+
+            <details class="cat-passages">
+              <summary>
+                <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Supporting Scripture Passages
+              </summary>
+              <div class="cat-passages-body">
+                <ul>
+                  <li><em>John 8:44; Rom. 3:10, 23; 1John 1:8</em> – Universal nature of sin</li>
+                  <li><em>1John 3:4; 5:17; James 4:17</em> – Wrongdoings &amp; sins of omission</li>
+                  <li><em>John 3:16; Isa. 53:5-6; Mk. 15:16-39; Acts 4:12; Rom. 5:8; Heb. 10:1; 1Pet. 2:24</em> – Jesus as Redeemer</li>
+                  <li><em>Matt. 26:26-28; Rom. 5:6-10; 1John 1:9; 2:1-2</em> – Forgiveness through Christ's blood</li>
+                  <li><em>Luke 13:3, 5; John 14:6; John 4:25, 42; 1Tim. 2:5-6</em> – Messiah and Mediator</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- 6. GOD THE SON -->
+          <div class="cat-topic-card" id="god-the-son">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 06</span>
+              <h2 class="cat-topic-title">God The Son</h2>
+            </div>
+
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What do we mean when we say that Jesus is the only Son of God?</p>
+                <p class="cat-a"><span>A.</span> We mean that Jesus is the only perfect image of the Father, and shows us the nature of God.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the nature of God?</p>
+                <p class="cat-a"><span>A.</span> God is love.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What do we mean when we say that Jesus was conceived by the power of the Holy Spirit and became incarnate from the Virgin Mary?</p>
+                <p class="cat-a"><span>A.</span> We mean that by God’s own act, his divine Son received our human nature from the Virgin Mary, his mother.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Why did he take our human nature?</p>
+                <p class="cat-a"><span>A.</span> The divine Son became human, so that in him, human beings might be adopted as children of God, and be made heirs of God’s kingdom.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the great importance of Jesus’ suffering and death?</p>
+                <p class="cat-a"><span>A.</span> By his obedience, even to suffering and death, Jesus made the offering which we could not make: in him we are freed from the power of sin and reconciled to God.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the significance of Jesus’ resurrection?</p>
+                <p class="cat-a"><span>A.</span> By his resurrection, Jesus overcame death and opened for us the way of eternal life.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What do we mean when we say that he descended to the dead?</p>
+                <p class="cat-a"><span>A.</span> We mean that he went to the departed and offered them also the benefits of redemption.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What do we mean when we say that he ascended into heaven and is seated at the right hand of the Father?</p>
+                <p class="cat-a"><span>A.</span> We mean that Jesus took our human nature into heaven where he now reigns with the Father and intercedes for us.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> How can we share in his victory over sin, suffering, and death?</p>
+                <p class="cat-a"><span>A.</span> We share in his victory when we are baptized into the New Covenant and become living members of Christ.</p>
+              </div>
+            </div>
+
+            <details class="cat-passages">
+              <summary>
+                <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Supporting Scripture Passages
+              </summary>
+              <div class="cat-passages-body">
+                <ul>
+                  <li><em>1Cor. 8:6; Luke 1:26-35; John 1:1, 14, 18</em> – Incarnation of Christ</li>
+                  <li><em>Matt. 20:28; Rom. 5:8; Col. 1:15; Heb. 10:19-22</em> – Image of God &amp; High Priest</li>
+                  <li><em>1Tim. 2:5; Heb. 9:15; Isa. 53:5-6; 1Pet. 2:24</em> – Mediator &amp; Savior</li>
+                  <li><em>1John 3:8; 5:11-12; John 14:1-3; 1John 4:9-10</em> – Eternal life &amp; Divine love</li>
+                  <li><em>Rom. 6:4; 2Cor. 5:21; Gal. 3:13; John 3:16; 10:30</em> – Redemption &amp; Resurrection</li>
+                  <li><em>1Cor. 15:3-20; John 11:24-25; Luke 24:49-51; Acts 1:9</em> – Resurrection &amp; Ascension</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- 7. THE NEW COVENANT -->
+          <div class="cat-topic-card" id="new-covenant">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 07</span>
+              <h2 class="cat-topic-title">The New Covenant</h2>
+            </div>
+
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the New Covenant?</p>
+                <p class="cat-a"><span>A.</span> The New Covenant is the new relationship with God given by Jesus Christ, the Messiah, to the apostles; and, through them, to all who believe in him.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What did the Messiah promise in the New Covenant?</p>
+                <p class="cat-a"><span>A.</span> Christ promised to bring us into the kingdom of God and give us life in all its fullness.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What response did Jesus require?</p>
+                <p class="cat-a"><span>A.</span> Christ commanded us to believe in him and keep his commandments.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What are the commandments taught by Christ?</p>
+                <p class="cat-a"><span>A.</span> Christ taught us the Summary of the Law and gave us the New Commandments.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the Summary of the Law?</p>
+                <p class="cat-a"><span>A.</span> You shall love the Lord your God with all your heart, with all your soul, and with all your mind. This is the first and great commandment. And the second is like it: You shall love your neighbor as yourself.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the New Commandment?</p>
+                <p class="cat-a"><span>A.</span> The New Commandment is that we love one another as Christ loved us.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Where may we find what Christians believe about Christ?</p>
+                <p class="cat-a"><span>A.</span> What Christians believe about Christ is found in the Scriptures and summed up in the creeds.</p>
+              </div>
+            </div>
+
+            <details class="cat-passages">
+              <summary>
+                <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Supporting Scripture Passages
+              </summary>
+              <div class="cat-passages-body">
+                <ul>
+                  <li><em>Mk. 16:16; Acts 2:21; Rom. 10:13</em> – Salvation through faith and baptism</li>
+                  <li><em>Rom. 5:1; John 15:4, 7, 12, 17</em> – Abiding in Christ &amp; New Commandment</li>
+                  <li><em>John 10:10; 6:39-40; 3:16; Matt. 28:19-20</em> – Abundant life &amp; Great Commission</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- 8. THE CREEDS -->
+          <div class="cat-topic-card" id="creeds">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 08</span>
+              <h2 class="cat-topic-title">The Creeds</h2>
+            </div>
+
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What are the creeds?</p>
+                <p class="cat-a"><span>A.</span> The creeds are the statements about our basic beliefs about God.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> How many creeds does this Church use in its worship?</p>
+                <p class="cat-a"><span>A.</span> This Church uses two creeds: The Apostles’ Creed and the Nicene Creed.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the Apostles’ Creed?</p>
+                <p class="cat-a"><span>A.</span> The Apostles’ Creed is the ancient creed of baptism; it is used in the Church’s daily worship to recall our Baptismal Covenant.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the Nicene Creed?</p>
+                <p class="cat-a"><span>A.</span> The Nicene Creed is the creed of the universal Church and is used at the Eucharist.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What, then, is the Athanasian Creed?</p>
+                <p class="cat-a"><span>A.</span> The Athanasian Creed is an ancient document proclaiming the nature of the Incarnation and of God as Trinity.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the Trinity?</p>
+                <p class="cat-a"><span>A.</span> The Trinity is one God: Father, Son, and Holy Spirit.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. THE HOLY SPIRIT -->
+          <div class="cat-topic-card" id="holy-spirit">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 09</span>
+              <h2 class="cat-topic-title">The Holy Spirit</h2>
+            </div>
+
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Who is the Holy Spirit?</p>
+                <p class="cat-a"><span>A.</span> The Holy Spirit is the Third Person of the Trinity, God at work in the world and in the Church even now.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> How is the Holy Spirit revealed in the Old Covenant?</p>
+                <p class="cat-a"><span>A.</span> The Holy Spirit is revealed in the Old Covenant as the giver of life, the one who spoke through the prophets.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> How is the Holy Spirit revealed in the New Covenant?</p>
+                <p class="cat-a"><span>A.</span> The Holy Spirit is revealed as the Lord who leads us into all truth and enables us to grow in the likeness of Christ.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> How do we recognize the presence of the Holy Spirit in our lives?</p>
+                <p class="cat-a"><span>A.</span> We recognize the presence of the Holy Spirit when we confess Jesus Christ as Lord and are brought into love and harmony with God, with ourselves, with our neighbors, and with all creation.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> How do we recognize the truths taught by the Holy Spirit?</p>
+                <p class="cat-a"><span>A.</span> We recognize truths to be taught by the Holy Spirit when they are in accord with the Scriptures.</p>
+              </div>
+            </div>
+
+            <details class="cat-passages">
+              <summary>
+                <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Supporting Scripture Passages
+              </summary>
+              <div class="cat-passages-body">
+                <ul>
+                  <li><em>John 16:17; 15:26; Luke 1:35; Matt. 5:16; Mk. 1:10; Acts 10:38</em> – Work &amp; Presence of Spirit</li>
+                  <li><em>1Cor. 15:45; Gen 1:2; Acts 2:1-21; 1Cor. 12:4-13</em> – Gifts of the Holy Spirit</li>
+                  <li><em>1Cor. 12:3; Rom. 8:15-16, 26; Eph. 4:30; Acts 1:8</em> – Empowering for mission</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- 10. THE HOLY SCRIPTURES -->
+          <div class="cat-topic-card" id="holy-scriptures">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 10</span>
+              <h2 class="cat-topic-title">The Holy Scriptures</h2>
+            </div>
+
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What are the Holy Scriptures?</p>
+                <p class="cat-a"><span>A.</span> The Holy Scriptures, commonly called the Bible, are the Books of the Old and New Testaments; other books, called the Apocrypha, are often included in the Bible.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the Old Testament?</p>
+                <p class="cat-a"><span>A.</span> The Old Testament consists of books written by the people of the Old Covenant, under the inspiration of the Holy Spirit, to show God at work in nature and history.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the New Testament?</p>
+                <p class="cat-a"><span>A.</span> The New Testament consists of books written by the people of the New Covenant, under the inspiration of the Holy Spirit, to set forth the life and teachings of Jesus and to proclaim the Good News of the Kingdom for all people.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the Apocrypha?</p>
+                <p class="cat-a"><span>A.</span> The Apocrypha is a collection of additional books written by people of the Old Covenant, and used in the Christian Church.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Why do we call the Holy Scriptures the Word of God?</p>
+                <p class="cat-a"><span>A.</span> We call them the Word of God because God inspired their human authors and because God still speaks to us through the Bible.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> How do we understand the meaning of the Bible?</p>
+                <p class="cat-a"><span>A.</span> We understand the meaning of the Bible by the help of the Holy Spirit, who guides the church in the true interpretation of the Scriptures.</p>
+              </div>
+            </div>
+
+            <details class="cat-passages">
+              <summary>
+                <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Supporting Scripture Passages
+              </summary>
+              <div class="cat-passages-body">
+                <ul>
+                  <li><em>2Tim. 3:16; 2Pet. 1:3-4; Heb. 11:3; Luke 8:11-15; Matt. 4:4</em> – Inspiration &amp; Food for soul</li>
+                  <li><em>Acts 17:11; Matt. 4:1-10; 2Cor. 2:17; 4:2; Luke 6:48</em> – Practice &amp; Truth</li>
+                  <li><em>Rom. 1:16; Heb. 2:1-4; 4:12; Josh. 1:8; Exod. 20:1-17</em> – Principles for right living</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- 11. THE CHURCH -->
+          <div class="cat-topic-card" id="church">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 11</span>
+              <h2 class="cat-topic-title">The Church</h2>
+            </div>
+
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the Church?</p>
+                <p class="cat-a"><span>A.</span> The Church is the community of the New Covenant.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> How is the Church described in the Bible?</p>
+                <p class="cat-a"><span>A.</span> The Church is described as the Body of which Jesus Christ is the Head and of which all baptized persons are members. It is called the People of God, the New Israel, a holy nation, a royal priesthood, and their pillar and ground of truth.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> How is the Church described in the creeds?</p>
+                <p class="cat-a"><span>A.</span> The Church is described as one, holy, catholic, and apostolic.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Why is the Church described as holy?</p>
+                <p class="cat-a"><span>A.</span> The Church is holy because the Holy Spirit dwells in it, consecrates its members, and guides them to do God’s work.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Why is the Church described as catholic?</p>
+                <p class="cat-a"><span>A.</span> The Church is catholic because it proclaims the whole Faith to all people, to the end of time.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Why is the Church described as apostolic?</p>
+                <p class="cat-a"><span>A.</span> The Church is apostolic because it continues in the teaching and fellowship of the apostles and is sent to carry out Christ’s mission to all people.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the mission of the Church?</p>
+                <p class="cat-a"><span>A.</span> The mission of the Church is to restore all people to unity with God and each other in Christ.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> How does the Church pursue its mission?</p>
+                <p class="cat-a"><span>A.</span> The Church pursues its mission as it prays and worships, proclaims the Gospel, and promotes justice, peace and love.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Through whom does the Church carry out its mission?</p>
+                <p class="cat-a"><span>A.</span> The Church carries out its mission through the ministry of all its members.</p>
+              </div>
+            </div>
+
+            <details class="cat-passages">
+              <summary>
+                <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Supporting Scripture Passages
+              </summary>
+              <div class="cat-passages-body">
+                <ul>
+                  <li><em>Matt. 16:18; 18:17; 1Cor. 12:13</em> – Founded upon Christ</li>
+                  <li><em>Eph. 5:23; Col. 1:18; Rom. 12:5; 1Cor. 12:12-31</em> – One body with many parts</li>
+                  <li><em>Eph. 2:20; 1Pet. 2:9; Acts 2:1-13; 2Cor. 5:18-19</em> – Royal priesthood &amp; Mission</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- 12. THE MINISTRY -->
+          <div class="cat-topic-card" id="ministry">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 12</span>
+              <h2 class="cat-topic-title">The Ministry</h2>
+            </div>
+
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Who are the ministers of the Church?</p>
+                <p class="cat-a"><span>A.</span> The ministers of the Church are lay persons, bishops, priests and deacons.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the ministry of the laity?</p>
+                <p class="cat-a"><span>A.</span> The ministry of lay persons is to represent Christ and his Church; to bear witness to him wherever they may be; and according to the gifts given to them, to carry on Christ’s work of reconciliation in the world; and to take their place in the life, worship and governance of the Church.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the ministry of the bishop?</p>
+                <p class="cat-a"><span>A.</span> The ministry of a bishop is to represent Christ and his Church, particularly as apostle, chief priest, and pastor of a diocese; to guard the faith, unity and discipline of the whole Church; to proclaim the Word of God; to act in Christ’s name for the reconciliation of the world and the building up of the Church; and to ordain others to continue Christ’s ministry.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the ministry of a priest or presbyter?</p>
+                <p class="cat-a"><span>A.</span> The ministry of a priest is to represent Christ and his Church, particularly as pastor to the people; to share with the bishop in the overseeing of the Church; to proclaim the Gospel; to administer the sacraments; and to bless and declare pardon in the name of God.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the ministry of a deacon?</p>
+                <p class="cat-a"><span>A.</span> The ministry of a deacon is to represent Christ and his Church, particularly as a servant to those in need; and to assist bishops and priests in the proclamation of the gospel and the administration of the sacraments.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the duty of all Christians?</p>
+                <p class="cat-a"><span>A.</span> The duty of all Christians is to follow Christ; to come together weekly for corporate worship; and to work, pray, and give for the spread of the Kingdom of God.</p>
+              </div>
+            </div>
+
+            <details class="cat-passages">
+              <summary>
+                <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Supporting Scripture Passages
+              </summary>
+              <div class="cat-passages-body">
+                <ul>
+                  <li><em>Matt. 28:19; Mark 16:15; Matt. 4:19; Luke 4:18-19</em> – Call to preach and heal</li>
+                  <li><em>2Tim. 4:1-2; Eph. 4:11-13; Acts 20:28; 1Tim. 5:17</em> – Ministerial gifts &amp; oversight</li>
+                  <li><em>1Pet. 5:1-5; 1Tim. 3:1-13; Tit. 1:5-9</em> – Qualifications of Bishops, Priests, Deacons</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- 13. PRAYER AND WORSHIP -->
+          <div class="cat-topic-card" id="prayer-and-worship">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 13</span>
+              <h2 class="cat-topic-title">Prayer and Worship</h2>
+            </div>
+
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is prayer?</p>
+                <p class="cat-a"><span>A.</span> Prayer is responding to God, by thought and by deeds, with or without words.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is Christian Prayer?</p>
+                <p class="cat-a"><span>A.</span> Christian prayer is response to God the Father, through Jesus Christ, in the power of the Holy Spirit.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What prayer did Christ teach us?</p>
+                <p class="cat-a"><span>A.</span> Our Lord gave us the example of prayer known as the Lord’s Prayer.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What are the principal kinds of prayer?</p>
+                <p class="cat-a"><span>A.</span> The principal kinds of prayer are adoration, praise, thanksgiving, penitence, oblation, intercession, and petition.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is adoration?</p>
+                <p class="cat-a"><span>A.</span> Adoration is the lifting up of the heart and mind to God, asking nothing but to enjoy God’s presence.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Why do we praise God?</p>
+                <p class="cat-a"><span>A.</span> We praise God, not to obtain anything, but because God’s Being draws praise from us.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> For what do we offer thanksgiving?</p>
+                <p class="cat-a"><span>A.</span> Thanksgiving is offered to God for all the blessings of this life, for our redemption, and for whatever draws us closer to God.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is penitence?</p>
+                <p class="cat-a"><span>A.</span> In penitence, we confess our sins and make restitution where possible with the intention to amend our lives.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is prayer of oblation?</p>
+                <p class="cat-a"><span>A.</span> Oblation is an offering of ourselves, our lives and labors, in union with Christ, for the purpose of God.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What are intercession and petition?</p>
+                <p class="cat-a"><span>A.</span> Intercession brings before God the need of others; in petition, we present our own needs, that God’s will may be done.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is corporate worship?</p>
+                <p class="cat-a"><span>A.</span> In corporate worship, we unite ourselves with others to acknowledge the holiness of God, to hear God’s Word, to offer prayer, and to celebrate the sacraments.</p>
+              </div>
+            </div>
+
+            <details class="cat-passages">
+              <summary>
+                <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Supporting Scripture Passages
+              </summary>
+              <div class="cat-passages-body">
+                <ul>
+                  <li><em>Matt. 6:9-13; Ps. 30:4; 47:1; 68:26; 92:1</em> – Lord’s Prayer &amp; Praise</li>
+                  <li><em>Matt. 5:44; Luke 6:28; Eph. 6:18; James 5:13</em> – Intercession &amp; Spirit</li>
+                  <li><em>John 4:24; Rom. 12:1; Heb. 13:15</em> – Worship in Spirit &amp; Truth</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+          <!-- 14. THE SACRAMENTS -->
+          <div class="cat-topic-card" id="sacraments">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 14</span>
+              <h2 class="cat-topic-title">The Sacraments</h2>
+            </div>
+
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What are the Sacraments?</p>
+                <p class="cat-a"><span>A.</span> The sacraments are outward and visible signs of inward and spiritual grace, given by Christ as sure and certain means by which we receive that grace.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is grace?</p>
+                <p class="cat-a"><span>A.</span> Grace is God’s favor towards us, unearned and undeserved; by grace God forgives our sins, enlightens our minds, stirs our hearts, and strengthens our wills.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What are the two great sacraments of the Gospel?</p>
+                <p class="cat-a"><span>A.</span> The two great sacraments given by Christ to his Church are Holy Baptism and Holy Eucharist.</p>
+              </div>
+            </div>
+
+            <!-- HOLY BAPTISM SUBSECTION -->
+            <div class="cat-sub-block" id="holy-baptism">
+              <h3 class="cat-sub-title">Holy Baptism</h3>
+              <div class="cat-qa-list">
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What is Holy Baptism?</p>
+                  <p class="cat-a"><span>A.</span> Holy Baptism is the sacrament by which God adopts us as his children and makes us members of Christ’s body, the Church, and inheritors of the Kingdom of God.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What is the outward and visible sign in Baptism?</p>
+                  <p class="cat-a"><span>A.</span> The outward and visible sign in Baptism is water, in which the person is baptized in the Name of the Father, and of the Son, and of the Holy Spirit.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What is the inward and spiritual grace in Baptism?</p>
+                  <p class="cat-a"><span>A.</span> The inward and spiritual grace in baptism is union with Christ in his death and resurrection, birth into God’s family the Church, forgiveness of sins, and new life in the Holy Spirit.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What is required of us in Baptism?</p>
+                  <p class="cat-a"><span>A.</span> It is required that we renounce Satan, repent of our sins, and accept Jesus as our Lord and Savior.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> Why then are infants baptized?</p>
+                  <p class="cat-a"><span>A.</span> Infants are baptized so that they can share citizenship in the Covenant, membership in Christ, and redemption by God.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> How are the promises for infants made and carried out?</p>
+                  <p class="cat-a"><span>A.</span> Promises are made for them by their parents and sponsors, who guarantee that the infants will be brought up within the Church, to know Christ and be able to follow him.</p>
+                </div>
+              </div>
+
+              <details class="cat-passages">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  Baptism Passages
+                </summary>
+                <div class="cat-passages-body">
+                  <ul>
+                    <li><em>Matt. 28:19; Gal. 2:20; 1Cor. 15:17; Eph. 2:5</em> – Trinitarian Baptism</li>
+                    <li><em>Rom. 6:2-4; Gal. 3:26-27; Rom. 8:14; Acts 2:38-41</em> – Adoption &amp; New Life</li>
+                    <li><em>Col. 2:11; 1Pet. 5:8-11; Acts 19:5-6; 16:15, 33</em> – Baptism of households</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <!-- HOLY EUCHARIST SUBSECTION -->
+            <div class="cat-sub-block" id="holy-eucharist">
+              <h3 class="cat-sub-title">The Holy Eucharist</h3>
+              <div class="cat-qa-list">
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What is the Holy Eucharist?</p>
+                  <p class="cat-a"><span>A.</span> The Holy Eucharist is the Sacrament commanded by Christ for the continual remembrance of his life, death, and resurrection, until his coming again.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> Why is the Eucharist called a sacrifice?</p>
+                  <p class="cat-a"><span>A.</span> Because the Eucharist, the Church’s sacrifice of praise and thanksgiving, is the way by which the sacrifice of Christ is made present, and in which he unites us to his one offering of himself.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> By what other names is the service known?</p>
+                  <p class="cat-a"><span>A.</span> The Holy Eucharist is called the Lord’s Supper, and Holy Communion; it is also known as the Divine Liturgy, the Mass, and the Great Offering.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What is the inward and spiritual grace given in the Eucharist?</p>
+                  <p class="cat-a"><span>A.</span> The inward and spiritual grace in the Holy Communion is the Body and Blood of Christ given to his people, and received by faith.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What are the benefits which we receive in the Lord’s Supper?</p>
+                  <p class="cat-a"><span>A.</span> The benefits we receive are the forgiveness of our sins, the strengthening of our union with Christ and one another, and the foretaste of the heavenly banquet which is our nourishment in eternal life.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What is required of us when we come to the Eucharist?</p>
+                  <p class="cat-a"><span>A.</span> It is required that we should examine our lives, repent of our sins, and be in love and charity with all people.</p>
+                </div>
+              </div>
+
+              <details class="cat-passages">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  Eucharist Passages
+                </summary>
+                <div class="cat-passages-body">
+                  <ul>
+                    <li><em>1Cor. 11:23-32; 10:16-20; 10:17</em> – Institution &amp; Sacred nature</li>
+                    <li><em>Matt. 26:17-30; Mk. 14:12-25; Luke 22:7-30; Acts 2:42; 20:4</em> – Breaking of Bread</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+
+            <!-- OTHER SACRAMENTAL RITES -->
+            <div class="cat-sub-block" id="sacramental-rites">
+              <h3 class="cat-sub-title">Other Sacramental Rites</h3>
+              <div class="cat-qa-list">
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What other sacramental rites evolved in the Church under the guidance of the Holy Spirit?</p>
+                  <p class="cat-a"><span>A.</span> Other sacramental rites which evolved in the Church include confirmation, ordination, holy matrimony, reconciliation of a penitent, and unction.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> How do they differ from the two sacraments of the Gospel?</p>
+                  <p class="cat-a"><span>A.</span> Although they are means of grace, they are not necessary for all persons in the same way that Baptism and the Eucharist are.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What is Confirmation?</p>
+                  <p class="cat-a"><span>A.</span> Confirmation is the rite in which we express a mature commitment to Christ, and receive strength from the Holy Spirit through prayer and the laying on of hands by a bishop.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What is required of those to be confirmed?</p>
+                  <p class="cat-a"><span>A.</span> It is required of those to be confirmed that they have been baptized, are sufficiently instructed in the Christian Faith, are penitent for their sins, and are ready to affirm their confession of Jesus Christ as Savior and Lord.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What is Ordination?</p>
+                  <p class="cat-a"><span>A.</span> Ordination is the rite in which God gives authority and the grace of the Holy Spirit to those being made bishops, priests, and deacons, through prayer and by laying on of hands by bishops.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What is Holy Matrimony?</p>
+                  <p class="cat-a"><span>A.</span> Holy Matrimony is Christian marriage, in which a woman and man enter into a life-long union, make their vows before God and the Church, and receive the grace and blessings of God to help them fulfill their vows.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What is Reconciliation of a Penitent?</p>
+                  <p class="cat-a"><span>A.</span> Reconciliation of a Penitent, or Penance, is the rite in which those who repent of their sins may confess them to God in the presence of a priest, and receive the assurance of pardon and the grace of absolution.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> What is the Unction of the Sick?</p>
+                  <p class="cat-a"><span>A.</span> Unction is the rite of anointing the sick with oil, or the laying on of hands, by which God’s grace is given for the healing of spirit, mind and body.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> Is God’s activity limited to these rites?</p>
+                  <p class="cat-a"><span>A.</span> God does not limit himself to these rites; they are patterns of countless ways by which God uses material things to reach out to us.</p>
+                </div>
+
+                <div class="cat-qa-item">
+                  <p class="cat-q"><span>Q.</span> How are the sacraments related to our Christian hope?</p>
+                  <p class="cat-a"><span>A.</span> Sacraments sustain our present hope and anticipate its future fulfillment.</p>
+                </div>
+              </div>
+
+              <details class="cat-passages">
+                <summary>
+                  <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  Sacramental Rites Passages
+                </summary>
+                <div class="cat-passages-body">
+                  <ul>
+                    <li><em>2Tim. 1:6; 4:14; Acts 6:6; 8:14-18</em> – Ordination &amp; Laying on of hands</li>
+                    <li><em>Gen. 2:18; Matt. 19:5-6; 1Cor. 7:1-40</em> – Teachings on Holy Matrimony</li>
+                    <li><em>James 5:16; 1John 1:9; Ps. 32:5; Luke 13:3</em> – Confession &amp; Absolution</li>
+                    <li><em>James 5:14-15; Acts 28:8; Exod. 15:26; 1Pet. 2:24</em> – Anointing &amp; Healing</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- 15. THE CHRISTIAN HOPE -->
+          <div class="cat-topic-card" id="christian-hope">
+            <div class="cat-topic-header">
+              <span class="cat-topic-badge">Topic 15</span>
+              <h2 class="cat-topic-title">The Christian Hope</h2>
+            </div>
+
+            <div class="cat-qa-list">
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the Christian hope?</p>
+                <p class="cat-a"><span>A.</span> The Christian hope is to live with confidence in newness and fullness of life, and to await the coming of Christ in glory, and the completion of God’s purpose for the world.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What do we mean by the coming of Christ in glory?</p>
+                <p class="cat-a"><span>A.</span> By the coming of Christ in glory, we mean that Christ will come, not in weakness but in power, and will make all things new.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What do we mean by heaven and hell?</p>
+                <p class="cat-a"><span>A.</span> By heaven, we mean eternal life in our enjoyment with God; by hell, we mean eternal death in our rejection of God.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> Why do we pray for the dead?</p>
+                <p class="cat-a"><span>A.</span> We pray for them because we still hold them in our love, and because we trust that in God’s presence those who have chosen to serve him will grow in his love, until they see him as he is.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What do we mean by the last judgment?</p>
+                <p class="cat-a"><span>A.</span> We believe that Christ will come in glory and judge the living and the dead.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What do we mean by the resurrection of the body?</p>
+                <p class="cat-a"><span>A.</span> We mean that God will raise us from the dead in the fullness of our being that we may live with Christ in the communion of the saints.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What is the communion of saints?</p>
+                <p class="cat-a"><span>A.</span> The communion of saints is the whole family of God, the living and the dead, those whom we love and those whom we hurt, bound together in Christ by sacrament, prayer, and praise.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What do we mean by everlasting life?</p>
+                <p class="cat-a"><span>A.</span> By everlasting life, we mean a new existence, in which we are united with all the people of God, in the joy of fully knowing and loving God and each other.</p>
+              </div>
+
+              <div class="cat-qa-item">
+                <p class="cat-q"><span>Q.</span> What, then, is our assurance as Christians?</p>
+                <p class="cat-a"><span>A.</span> Our assurance as Christians is that nothing, not even death, shall separate us from the love of God which is in Christ Jesus our Lord. Amen.</p>
+              </div>
+            </div>
+
+            <details class="cat-passages">
+              <summary>
+                <svg viewBox="0 0 24 24" class="cat-passages-icon" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Christian Hope Passages
+              </summary>
+              <div class="cat-passages-body">
+                <ul>
+                  <li><em>1Cor. 15:12-42, 53-54; 1Thess. 4:13; John 5:24</em> – Resurrection of the dead</li>
+                  <li><em>1Cor. 13:12; Phil. 1:23; Luke 13:29; Rev. 22:3</em> – Eternal life &amp; heavenly communion</li>
+                  <li><em>Matt. 25:23; Rom. 8:17, 31-39; Rev. 21:1-7</em> – Nothing separates us from God's love</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== CALL TO ACTION ===== -->
+    <section class="cat-cta-section" aria-label="Study & Learning Resources">
+      <div class="cat-cta-inner">
+        <h2 class="cat-cta-title">Desire Further Instruction or Pastoral Guidance?</h2>
+        <p class="cat-cta-desc">
+          The Catechism serves as a foundation for confirmation classes, baptismal preparation, and adult Christian study across all parishes of the Episcopal Diocese of Central Philippines.
+        </p>
+        <div class="cat-cta-buttons">
+          <a href="index.html#contact" class="cat-btn cat-btn--primary">Inquire with a Diocesan Priest</a>
+          <button id="ctaDownloadBtn" class="cat-btn cat-btn--secondary">Download Full Catechism Text</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="ecp-footer" role="contentinfo">
+    <div class="ecp-footer__top">
+      <div class="ecp-footer__inner">
+
+        <!-- Brand -->
+        <div class="ecp-footer__brand">
+          <a href="index.html" class="ecp-footer__logo">
+            <img src="seal.png" alt="Seal of the Episcopal Diocese of Central Philippines" class="ecp-footer__seal">
+            <span class="ecp-footer__name">Episcopal Diocese of<br>Central Philippines</span>
+          </a>
+          <p class="ecp-footer__tagline">A community of faith serving Central Philippines in mission and unity.</p>
+
+          <a href="#" class="ecp-social" aria-label="Visit our Facebook page" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" class="ecp-social__icon" aria-hidden="true">
+              <path d="M15.12 8.5H13V7c0-.69.46-.85.78-.85h1.3V4.02L13.1 4C10.9 4 10 5.6 10 7.13V8.5H8.5v2.4H10V20h3v-9.1h1.94l.3-2.4z"/>
+            </svg>
+            <span class="ecp-social__label">Official Facebook Page</span>
+          </a>
+        </div>
+
+        <!-- Quick Links (Spacious 2-Column Grid) -->
+        <div class="ecp-footer__col ecp-footer__col--wide">
+          <h4 class="ecp-footer__heading">Quick Navigation</h4>
+          <ul class="ecp-footer__list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="churches.html">Churches Directory</a></li>
+            <li><a href="history.html">History of the Diocese</a></li>
+            <li><a href="news.html">News &amp; Statements</a></li>
+            <li><a href="vision_mission.html">Vision &amp; Mission</a></li>
+            <li><a href="events.html">Events Calendar</a></li>
+            <li><a href="bishop.html">Bishop's Profile</a></li>
+            <li><a href="ministries.html">Ministries &amp; Programs</a></li>
+            <li><a href="bishop_succession.html">Succession of Bishops</a></li>
+            <li><a href="constitution_canons.html">ECP Constitution &amp; Canons</a></li>
+            <li><a href="catechism.html">The Catechism</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="ecp-footer__col">
+          <h4 class="ecp-footer__heading">Diocesan Secretariat</h4>
+          <ul class="ecp-footer__contact">
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M12 2C8.14 2 5 5.14 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.86-3.14-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              </div>
+              <span>Cathedral of the Resurrection Complex, Gen. Luna St., Iloilo City, Iloilo 5000</span>
+            </li>
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.9 21 3 12.1 3 1c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+              </div>
+              <span>(+63 33) 337-1290 &bull; (+63 2) 8723-0441</span>
+            </li>
+            <li>
+              <div class="ecp-footer__icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="ecp-footer__icon"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 2-8 6-8-6z"/></svg>
+              </div>
+              <span>diocesan.office@edcp.ph</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="ecp-footer__bottom">
+      <div class="ecp-footer__bottom-inner">
+        <p>&copy; <span id="ecp-year">2026</span> Episcopal Diocese of Central Philippines. All Rights Reserved.</p>
+        <span class="ecp-footer__affiliation">A Jurisdiction of the Episcopal Church in the Philippines &bull; Anglican Communion</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="navbar.js"></script>
+  <script src="footer.js"></script>
+  <script src="catechism.js"></script>
+</body>
+
+</html>
